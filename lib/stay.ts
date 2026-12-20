@@ -47,7 +47,7 @@ const HW_COUNTRY: Record<string, string> = {
   'United Kingdom': 'england',
 };
 
-export function stayLinks(city: StayCity): StayLink[] {
+export function stayLinks(city: StayCity, home?: { code: string; currency: string }): StayLink[] {
   const q = encodeURIComponent(`${city.name}, ${city.country}`);
   const citySlug = slug(city.name);
   const continent = CONTINENT[city.country] ?? 'asia';
@@ -63,7 +63,7 @@ export function stayLinks(city: StayCity): StayLink[] {
     {
       name: 'Booking.com',
       note: 'hotels',
-      href: `https://www.booking.com/searchresults.html?ss=${q}`,
+      href: `https://www.booking.com/searchresults.html?ss=${q}${home ? `&selected_currency=${home.currency}` : ''}`,
     },
     {
       name: 'Agoda',
@@ -74,7 +74,9 @@ export function stayLinks(city: StayCity): StayLink[] {
     },
   ];
 
-  if (city.country === 'India' || city.region === 'India') {
+  // Goibibo is an India site. Only show it to India visitors (or when the
+  // visitor country is not known yet, which defaults to India).
+  if ((city.country === 'India' || city.region === 'India') && (!home || home.code === 'IN')) {
     links.push({
       name: 'Goibibo',
       note: 'India deals',
