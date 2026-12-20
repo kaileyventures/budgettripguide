@@ -665,3 +665,39 @@ footer nav:last-child a:hover{background:transparent;border-color:transparent}
  .footbase{padding:13px 0 4px;font-size:11.5px}
  .foot-huge{font-size:11.7vw;transform:translateY(.14em)}
 }
+
+/* Mobile compact lists, plan actions, luxury photo */
+.view-all-cities{display:none}
+.plan-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.plan-actions .btn{margin:0}
+.luxury-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:36px;align-items:center}
+.luxury-copy{display:grid;justify-items:start;gap:14px}
+.luxury-copy h2,.luxury-copy .sub{margin:0}
+.luxury-img{width:100%;height:280px;object-fit:cover;display:block;border-radius:16px;background:var(--sand)}
+@media(max-width:860px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+ .grid:not(.show-all) .card-extra{display:none}
+ .cardlink{display:block;height:100%}
+ .card img{width:100%;height:78px;min-height:0;object-fit:cover}
+ .card .pad{padding:10px 11px 2px;min-width:0}
+ .card h3{font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card .meta{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cardchips{display:none}
+ .card .price{padding:5px 11px 11px;margin:0;text-align:left}
+ .card .price b{display:inline;font-size:15.5px}
+ .card .price span{font-size:11.5px}
+ .view-all-cities{display:block;width:100%;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+ .infogrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .infocard{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:11px;border-radius:12px}
+ .infocard:last-child:nth-child(odd){grid-column:1/-1}
+ .infoicon{width:30px;height:30px;border-radius:9px}
+ .infoicon .vicon{width:17px;height:17px}
+ .infocard h4{font-size:13px;line-height:1.25;margin:1px 0 4px;gap:5px}
+ .infocard h4 .tag{font-size:10.5px;padding:2px 6px}
+ .infocard p{font-size:12.5px;line-height:1.42;-webkit-line-clamp:5;overflow-wrap:anywhere}
+ .plan-actions{gap:12px}
+ .plan-actions .btn{flex:1 1 0;text-align:center;padding-inline:12px}
+ .luxury-row{grid-template-columns:1fr;gap:18px}
+ .luxury-copy{gap:10px}
+ .luxury-img{height:190px;border-radius:14px;order:-1}
+}

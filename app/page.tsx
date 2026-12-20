@@ -167,10 +167,21 @@ export default function Home() {
       </section>
 
       <section className="band">
-        <div className="band-row">
-          <h2>Want luxury?</h2>
-          <p className="sub">Priced next to budget, every city.</p>
-          <a className="btn" href="#cities">See prices</a>
+        <div className="band-row luxury-row">
+          <div className="luxury-copy">
+            <h2>Want luxury?</h2>
+            <p className="sub">Priced next to budget, every city.</p>
+            <a className="btn" href="#cities">See prices</a>
+          </div>
+          <SafeImage
+            className="luxury-img"
+            src={cities.find((c) => c.slug === 'bali')?.img ?? cities[0].img}
+            alt="Bali temple gate with mountains behind"
+            width={1000}
+            height={620}
+            sizes="(max-width: 860px) 100vw, 42vw"
+            loading="lazy"
+          />
         </div>
       </section>
     </div>
