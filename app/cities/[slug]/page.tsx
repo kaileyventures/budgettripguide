@@ -9,7 +9,8 @@ import { StayRow } from '@/components/Chrome';
 import { CountryUpdate } from '@/components/Updates';
 import { jsonLd, SITE } from '@/lib/seo';
 import SafeImage from '@/components/SafeImage';
-import { InfoGrid } from '@/components/Visual';
+import { InfoGrid, ScamList } from '@/components/Visual';
+import { scams } from '@/lib/scams';
 import { HomeAdviceLink, Money, PriceNote } from '@/components/Locale';
 
 export function generateStaticParams() {
@@ -177,9 +178,9 @@ export default async function CityPage({
         <h2>Solo travel</h2>
         <InfoGrid items={[
           { icon: 'user', label: `Solo in ${c.name}`, text: c.solo },
-          { icon: 'shield', label: 'Scam to skip', text: c.scam },
           ...(info ? [{ icon: 'alert', label: 'Emergency', text: info.emergency }, { icon: 'bag', label: 'Pack', text: info.packing }] : []),
         ]} />
+        <ScamList cityName={c.name} items={scams[c.slug] ?? []} />
       </section>
 
       <div id="updates">
