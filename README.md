@@ -52,12 +52,14 @@ official source before you travel.
 
 ## Cities
 
-20 cities in all. Hidden gems are marked with ◆.
+28 cities in all. Hidden gems are marked with ◆.
 
 **India:** Jaipur · Goa · Manali · Agra · Bundi ◆ · Orchha ◆ · Majuli ◆ · Ziro ◆
 
 **International:** Bangkok · Hanoi · Bali · Kathmandu · Dubai · Singapore ·
-Kuala Lumpur · Colombo · Pai ◆ · Kampot ◆ · Ninh Binh ◆ · Ella ◆
+Kuala Lumpur · Colombo · Pai ◆ · Kampot ◆ · Ninh Binh ◆ · Ella ◆ ·
+Luang Prabang ◆ · Yogyakarta ◆ · Da Lat ◆ · Pokhara ◆ · Sigiriya ◆ ·
+Tbilisi ◆ · Almaty ◆ · Chefchaouen ◆
 
 Each city has its own page, for example
 [budgettripguide.pages.dev/cities/bangkok](https://budgettripguide.pages.dev/cities/bangkok),
