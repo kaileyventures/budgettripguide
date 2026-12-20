@@ -1,7 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import './globals.css';
 import { Header } from '@/components/Chrome';
+import Parallax from '@/components/Parallax';
 import { Fraunces, Inter } from 'next/font/google';
 
 const display = Fraunces({
@@ -14,6 +15,8 @@ const body = Inter({
   variable: '--font-body',
   display: 'swap',
 });
+
+export const viewport: Viewport = { themeColor: '#123c2e' };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://budgettripguide.pages.dev'),
@@ -37,6 +40,9 @@ export const metadata: Metadata = {
     type: 'website',
   },
   robots: { index: true, follow: true },
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'BudgetTripGuide', statusBarStyle: 'default' },
 };
 
 export default function RootLayout({
@@ -48,6 +54,7 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <Header />
+        <Parallax />
         <main>{children}</main>
         <footer>
           <div className="wrap">

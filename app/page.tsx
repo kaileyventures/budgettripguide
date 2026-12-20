@@ -5,7 +5,7 @@ export default function Home(){const agra=cities.find(c=>c.slug==='agra')!;
  <div className="hero"><div><h1>Travel far. Spend like you mean it.</h1>
  <p className="lede">Budget first planning for India and the world. Estimated per day costs, day by day itineraries, live currency rates, and the solo traveller problems solved before they happen.</p>
  <p><a className="btn" href="#planner">Make my itinerary</a><a className="btn ghost" href="#cities">Browse cities</a></p></div>
- <div className="heroimg"><Image src={agra.img} alt="Taj Mahal, Agra at sunrise" width={1200} height={800} priority/><div className="stub"><span>Agra, 2 days, budget</span><b>{inr(agra.perDay*2)}</b><span>stay, food, travel, sights</span></div></div></div>
+ <div className="heroimg" data-parallax="0.045"><Image src={agra.img} alt="Taj Mahal, Agra at sunrise" width={1200} height={800} priority/><div className="stub"><span>Agra, 2 days, budget</span><b>{inr(agra.perDay*2)}</b><span>stay, food, travel, sights</span></div></div></div>
 
  <section id="start"><h2>Start here</h2><p className="sub">Three clear paths. Pick one, everything else is one tap away.</p><div className="paths">
  <a className="path" href="#cities"><span className="meta">1 · Know the cost</span><b>Pick a city, see the total</b><span>Per day cost and 2, 3 and 5 day totals on every city page, budget and luxury side by side.</span><span className="go">Browse cities</span></a>

@@ -131,3 +131,34 @@ footer nav a:hover{color:var(--gold)}
 @media(max-width:860px){footer{padding:44px 0 0}.footgrid{grid-template-columns:1fr 1fr;gap:32px 24px;padding-bottom:32px}.footbrand{grid-column:1/-1}}
 .filters{flex-wrap:wrap}
 @media(max-width:860px){.filters button{padding:7px 14px;font-size:14px}}
+
+/* Modern select, stepper, parallax */
+.select{position:relative}
+.select-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;transition:border-color .18s,box-shadow .18s}
+.select-btn:hover{border-color:var(--gold)}
+.select-btn.open{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
+.select-value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.select-chev{flex:none;color:var(--muted);transition:transform .18s}
+.select-btn.open .select-chev{transform:rotate(180deg);color:var(--gold)}
+.select-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.22);max-height:308px;overflow-y:auto;overscroll-behavior:contain}
+.select-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--ink)}
+.select-opt.active{background:var(--goldsoft)}
+.select-opt.selected{font-weight:600}
+.select-opt svg{flex:none;color:var(--gold)}
+.select-opt-main{display:flex;align-items:baseline;gap:10px;min-width:0}
+.select-hint{color:var(--muted);font-size:13px;white-space:nowrap}
+.stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.stepper button{flex:none;width:44px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .15s,color .15s}
+.stepper button:hover:not(:disabled){background:var(--goldsoft);color:var(--gold)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);text-align:center;padding:11px 4px;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{border-radius:10px}
+.heroimg{will-change:transform}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card img{transition:transform .4s ease}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--gold)}.card:hover img{transform:scale(1.04)}}
+.card{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.card,.card img,.select-chev{transition:none}.heroimg{transform:none!important}}
+@media(max-width:860px){.select-menu{max-height:264px}.select-opt{padding:12px}.stepper button{width:40px}}
+@media(max-width:860px){.select-menu{width:min(290px,calc(100vw - 36px));right:auto}.select-opt-main{flex-wrap:wrap;gap:2px 8px}}
