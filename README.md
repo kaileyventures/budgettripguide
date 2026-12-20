@@ -1,5 +1,7 @@
 # BudgetTripGuide
 
+
+
 Budget first travel planner for India and international cities. Next.js and TypeScript, SEO first: static city pages, sitemap, robots, metadata and structured data.
 
 Run: npm install, then npm run dev. Build: npm run build.
@@ -11,3 +13,4 @@ The browser fetches `/api/updates`, which reads official GOV.UK foreign travel a
 Prepared with the OpenNext Cloudflare adapter.
 1. Deploy: `npm run deploy` (builds with OpenNext, then deploys the Worker). Free plan, no R2 bucket, no card.
 2. Local preview of the Worker build: `npm run preview`.
+Live: https://budgettripguide.pages.dev
