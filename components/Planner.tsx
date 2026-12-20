@@ -6,6 +6,8 @@ import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
 import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
+import { Expandable, Icon, InfoGrid, shortText } from '@/components/Visual';
+import { FALLBACK_IMG } from '@/components/SafeImage';
 
 // New cities may land in lib/cities.ts before their guide does. Fall back
 // to the short day list on the city itself instead of crashing.
@@ -133,16 +135,28 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
                 decoding="async"
                 width={640}
                 height={420}
-                onError={(e) => { const el = e.currentTarget; if (el.src !== city.img) el.src = city.img; }}
+                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = '1'; el.src = city.img; } else if (el.src !== FALLBACK_IMG) el.src = FALLBACK_IMG; }}
               />
               <span className="tag">Day {i + 1}</span>
             </div>
             <div className="daybody">
               <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)}/day</span></div>
-              <p><b>Morning.</b> {d.morning}</p>
-              <p><b>Afternoon.</b> {d.afternoon}</p>
-              <p><b>Evening.</b> {d.evening}</p>
-              <p className="meta">{d.transport} · {d.food}</p>
+              <div className="timeline">
+                <p><Icon name="sun" /><span><b>Morning</b>{shortText(d.morning, 92)}</span></p>
+                <p><Icon name="camera" /><span><b>Afternoon</b>{shortText(d.afternoon, 92)}</span></p>
+                <p><Icon name="pin" /><span><b>Evening</b>{shortText(d.evening, 92)}</span></p>
+              </div>
+              <div className="chiprow">
+                <span className="chip"><Icon name="bus" />{shortText(d.transport, 54)}</span>
+                <span className="chip"><Icon name="food" />{shortText(d.food, 54)}</span>
+              </div>
+              <Expandable label="Full day">
+                <p><b>Morning.</b> {d.morning}</p>
+                <p><b>Afternoon.</b> {d.afternoon}</p>
+                <p><b>Evening.</b> {d.evening}</p>
+                <p><b>Transport.</b> {d.transport}</p>
+                <p><b>Food.</b> {d.food}</p>
+              </Expandable>
             </div>
           </article>
         ))}
@@ -182,44 +196,53 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
       )}
 
       <h3 className="planhead">Stay and food</h3>
-      <div className="cols">
-        <div>
-          <p><b>Budget stay.</b> {guide.stay.budget}</p>
-          <p><b>Comfort stay.</b> {guide.stay.comfort}</p>
-          {info.lodging.length > 0 && (
-            <table>
-              <tbody>
-                {info.lodging.map((l) => (
-                  <tr key={l.type}><td>{l.type}<br /><span className="meta">{l.area}</span></td><td>{l.price}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          <StayRow city={city} />
+      <InfoGrid items={[
+        { icon: 'bed', label: 'Budget stay', text: guide.stay.budget, chip: `${inr(city.stay)}/night` },
+        { icon: 'bed', label: 'Comfort stay', text: guide.stay.comfort },
+        { icon: 'food', label: 'Budget food', text: guide.food.budget, chip: `${inr(city.food)}/day` },
+        { icon: 'food', label: 'Comfort food', text: guide.food.comfort },
+      ]} />
+      {info.lodging.length > 0 && (
+        <div className="pricerows">
+          {info.lodging.map((l) => (
+            <div className="pricerow" key={l.type}>
+              <span className="infoicon"><Icon name="bed" /></span>
+              <span className="pricerow-main"><b>{l.type}</b><small>{l.area}</small></span>
+              <strong>{l.price}</strong>
+            </div>
+          ))}
         </div>
-        <div>
-          <p><b>Budget food.</b> {guide.food.budget}</p>
-          <p><b>Comfort food.</b> {guide.food.comfort}</p>
-          <p><b>Where.</b> {info.foodSpots}</p>
-          <p><b>Around.</b> {guide.gettingAround}</p>
-          <p><b>Pass.</b> {info.pass}</p>
-        </div>
-      </div>
+      )}
+      <StayRow city={city} />
+      <Expandable label="Food areas, transport and pass">
+        <p><b>Where to eat.</b> {info.foodSpots}</p>
+        <p><b>Getting around.</b> {guide.gettingAround}</p>
+        <p><b>Pass.</b> {info.pass}</p>
+        <p><b>Budget stay.</b> {guide.stay.budget}</p>
+        <p><b>Comfort stay.</b> {guide.stay.comfort}</p>
+        <p><b>Budget food.</b> {guide.food.budget}</p>
+        <p><b>Comfort food.</b> {guide.food.comfort}</p>
+      </Expandable>
 
       <h3 className="planhead">Before you go</h3>
-      <div className="cols">
-        <div>
-          <p><b>Visa.</b> {info.visa}</p>
-          <p><b>Airport.</b> {info.airport}</p>
-          <p><b>SIM.</b> {info.sim}</p>
-        </div>
-        <div>
-          <p><b>Pack.</b> {info.packing}</p>
-          <p><b>Emergency.</b> {info.emergency}</p>
-          <p><b>Solo.</b> {city.solo}</p>
-          <p><b>Scam.</b> {city.scam}</p>
-        </div>
-      </div>
+      <InfoGrid items={[
+        { icon: 'ticket', label: 'Visa', text: info.visa },
+        { icon: 'plane', label: 'Airport', text: info.airport },
+        { icon: 'phone', label: 'SIM', text: info.sim },
+        { icon: 'bag', label: 'Pack', text: info.packing },
+        { icon: 'alert', label: 'Emergency', text: info.emergency },
+        { icon: 'user', label: 'Solo', text: city.solo },
+        { icon: 'shield', label: 'Scam to skip', text: city.scam },
+      ]} />
+      <Expandable label="Full before-you-go details">
+        <p><b>Visa.</b> {info.visa}</p>
+        <p><b>Airport.</b> {info.airport}</p>
+        <p><b>SIM.</b> {info.sim}</p>
+        <p><b>Pack.</b> {info.packing}</p>
+        <p><b>Emergency.</b> {info.emergency}</p>
+        <p><b>Solo.</b> {city.solo}</p>
+        <p><b>Scam.</b> {city.scam}</p>
+      </Expandable>
 
       <p className="plan-actions">
         <button className="btn" onClick={() => navigator.clipboard?.writeText(text)}>Copy plan</button>

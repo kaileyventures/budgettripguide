@@ -7,6 +7,7 @@ import Select from '@/components/Select';
 const fallback: Record<string, number> = {
   INR: 1, THB: 0.37, VND: 285, IDR: 188, NPR: 1.6, AED: 0.044,
   SGD: 0.015, MYR: 0.047, LKR: 3.6, KHR: 46, USD: 0.011, EUR: 0.010,
+  LAK: 245, GEL: 0.030, KZT: 5.6, MAD: 0.11,
 };
 
 // A live rate far from the saved one is bad data, not news. Keep the saved
