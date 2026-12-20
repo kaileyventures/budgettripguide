@@ -147,8 +147,8 @@ footer nav a:hover{color:var(--accent-text)}
 .select-opt svg{flex:none;color:var(--accent-text)}
 .select-opt-main{display:flex;align-items:baseline;gap:10px;min-width:0}
 .select-hint{color:var(--muted);font-size:13px;white-space:nowrap}
-.stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-.stepper button{flex:none;width:44px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .15s,color .15s}
+.stepper{display:flex;align-items:stretch;width:128px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.stepper button{flex:none;width:38px;border:0;background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .15s,color .15s}
 .stepper button:hover:not(:disabled){background:var(--sand);color:var(--accent-text)}
 .stepper button:disabled{opacity:.35;cursor:default}
 .stepper input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);text-align:center;padding:11px 4px;font-weight:600;-moz-appearance:textfield;appearance:textfield}
@@ -159,7 +159,7 @@ input[type=number]{border-radius:10px}
 @media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--accent)}.card:hover img{transform:scale(1.04)}}
 .card{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.card,.card img,.select-chev{transition:none}.heroimg{transform:none!important}}
-@media(max-width:860px){.select-menu{max-height:264px}.select-opt{padding:12px}.stepper button{width:40px}}
+@media(max-width:860px){.select-menu{max-height:264px}.select-opt{padding:12px}.stepper{width:120px}.stepper button{width:36px}}
 @media(max-width:860px){.select-menu{width:min(290px,calc(100vw - 36px));right:auto}.select-opt-main{flex-wrap:wrap;gap:2px 8px}}
 
 /* Warm travel-editorial: browser surfaces */
@@ -478,7 +478,7 @@ input,textarea{caret-color:var(--accent)}
  .timeline b{min-width:68px}.timeline p{font-size:14px}
  .scamgrid{grid-template-columns:1fr 1fr;gap:9px}.scamcard img{height:82px}.scamcard-body{padding:11px}.scamcard-body>span{font-size:13px}
  .citylinks a img{height:76px}.citylinks b,.citylinks span{padding-inline:11px}
- .cardchips{display:none}
+ .cardchips{margin-top:6px}.cardchips .bestchip{display:none}.cardchips .chip{padding:3px 8px;font-size:11px}
 }
 @media(max-width:430px){.infogrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.expand summary span,.scamcard{transition:none}}
