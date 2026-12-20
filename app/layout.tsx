@@ -78,12 +78,15 @@ export default function RootLayout({
           <div className="wrap">
             <div className="footgrid">
               <div className="footbrand">
-                <span className="foot-stamp">28 cities priced</span>
-                <Link className="brand" href="/">
-                  Budget<b>Trip</b>Guide
-                </Link>
-                <p>Know the cost<br />before you go.</p>
-                <span className="foot-route" aria-hidden="true"><i /><i /><i /><i /></span>
+                <span className="foot-mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" strokeWidth="3"/><path d="M32 16l-4.5 11.5L16 32l4.5-11.5z" fill="currentColor"/></svg>
+                </span>
+                <div>
+                  <h2>Know the cost before you go?</h2>
+                  <p>28 cities priced per day.</p>
+                  <Link className="foot-cta" href="/#planner">↘ Plan a trip</Link>
+                  <Link className="foot-cta" href="/#cities">↘ Browse cities</Link>
+                </div>
               </div>
               <nav aria-label="Explore">
                 <h3>Explore</h3>
@@ -92,34 +95,30 @@ export default function RootLayout({
                 <Link href="/#currency">Currency</Link>
                 <Link href="/#updates">Updates</Link>
               </nav>
-              <nav aria-label="Travel help">
-                <h3>Help</h3>
-                <Link href="/#solo">Solo</Link>
-                <Link href="/#scams">Scam alerts</Link>
-                <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer">UK travel advice</a>
-                <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noreferrer">US travel advisories</a>
-                <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noreferrer">Canada travel advice</a>
-              </nav>
               <nav aria-label="Popular cities">
-                <h3>Popular cities</h3>
+                <h3>Cities</h3>
                 <Link href="/cities/bangkok">Bangkok</Link>
                 <Link href="/cities/goa">Goa</Link>
                 <Link href="/cities/jaipur">Jaipur</Link>
                 <Link href="/cities/bali">Bali</Link>
                 <Link href="/cities/bundi">Bundi</Link>
-                <Link href="/cities/orchha">Orchha</Link>
                 <Link href="/cities/pai">Pai</Link>
-                <Link href="/cities/ella">Ella</Link>
+              </nav>
+              <nav aria-label="Travel help">
+                <h3>Help</h3>
+                <Link href="/#solo">Solo</Link>
+                <Link href="/#scams">Scam alerts</Link>
+                <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer">UK advice</a>
+                <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noreferrer">US advisories</a>
+                <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noreferrer">Canada advice</a>
               </nav>
             </div>
             <div className="footbase">
               <span>Estimates only. Check before you book.</span>
-              <span>
-                Developed by{' '}
-                <a href="https://yallahhabibi.is-a.dev/">Yallah Habibi</a>
-              </span>
+              <span>Developed by <a href="https://yallahhabibi.is-a.dev/">Yallah Habibi</a></span>
             </div>
           </div>
+          <div className="foot-huge" aria-hidden="true">Budget<b>Trip</b>Guide</div>
         </footer>
         <BackToTop />
       </body>

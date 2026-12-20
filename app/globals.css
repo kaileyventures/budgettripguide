@@ -626,3 +626,42 @@ footer nav:last-child a:hover{border-color:#e9b44c;background:rgba(233,180,76,.1
  .update-main strong{white-space:nowrap;display:block}
  .update-arrow{grid-column:3;grid-row:auto}
 }
+
+/* Footer: reference layout, huge cropped brand */
+footer{background:#1d2735;color:#f3ede0;overflow:hidden}
+footer::before{display:none}
+.footgrid{grid-template-columns:1.9fr .7fr .7fr .9fr;gap:48px;padding:54px 0 30px;align-items:start}
+.footbrand{display:flex;gap:18px;align-items:flex-start}
+.foot-mark{flex:0 0 auto;width:64px;height:64px;border-radius:16px;background:#b4451f;color:#f3ede0;display:grid;place-items:center}
+.foot-mark svg{width:42px;height:42px}
+.footbrand h2{font-family:var(--font-body),system-ui,sans-serif;font-size:27px;line-height:1.15;letter-spacing:-.02em;color:#f3ede0;margin:2px 0 8px;max-width:340px}
+.footbrand p{font-family:var(--font-body),system-ui,sans-serif;font-size:14px;color:#cbc2b2;margin:0 0 14px}
+.foot-cta{display:inline-block;margin:0 18px 6px 0;font-size:14px;font-weight:700;color:#f3ede0}
+.foot-cta:hover{color:#e9b44c}
+footer nav h3{color:#f3ede0;font-size:13px;letter-spacing:.12em;margin:6px 0 14px}
+footer nav a{color:#d8cfbd;font-size:14.5px}
+footer nav a:hover{color:#e9b44c}
+footer nav:last-child{grid-column:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:9px;border-top:0;padding-top:0}
+footer nav:last-child h3{width:auto;margin:6px 0 5px}
+footer nav:last-child a{border:0;border-radius:0;padding:0}
+footer nav:last-child a:hover{background:transparent;border-color:transparent}
+.footbase{border-top:1px solid rgba(243,237,224,.16);padding:16px 0 8px;color:#a99f8d;font-size:12.5px}
+.footbase a{color:#e9b44c}
+.foot-huge{font-family:var(--font-display),Georgia,serif;font-weight:900;font-size:11.6vw;line-height:.74;letter-spacing:-.045em;white-space:nowrap;text-align:center;color:#f3ede0;transform:translateY(.13em);margin-top:6px;user-select:none}
+.foot-huge b{color:#d96a3d;font-weight:900}
+@media(max-width:860px){
+ .footgrid{grid-template-columns:1fr 1fr 1fr;gap:26px 18px;padding:34px 0 20px}
+ .footbrand{grid-column:1/-1;gap:14px}
+ .foot-mark{width:50px;height:50px;border-radius:13px}
+ .foot-mark svg{width:33px;height:33px}
+ .footbrand h2{font-size:21px;margin-bottom:5px}
+ .footbrand p{font-size:13px;margin-bottom:9px}
+ .foot-cta{font-size:13px;margin-right:14px}
+ footer nav{gap:7px}
+ footer nav h3{font-size:11.5px;margin:0 0 7px}
+ footer nav a{font-size:13.5px}
+ footer nav:last-child{display:flex;grid-column:auto;padding-top:0;gap:7px}
+ footer nav:last-child a{flex:none;padding:0;text-align:left;font-size:13.5px}
+ .footbase{padding:13px 0 4px;font-size:11.5px}
+ .foot-huge{font-size:11.7vw;transform:translateY(.14em)}
+}
