@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="BudgetTripGuide - Travel far. Spend like you mean it.">
+  <rect width="1200" height="360" fill="#0d2b26"/>
+  <rect x="0" y="344" width="1200" height="16" fill="#f2b544"/>
+  <circle cx="1040" cy="70" r="150" fill="#123a32"/>
+  <circle cx="1140" cy="300" r="110" fill="#123a32"/>
+  <!-- route -->
+  <path d="M760 268 C 860 190, 920 250, 1005 150" fill="none" stroke="#f2b544" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="760" cy="268" r="7" fill="#f6f1e7"/>
+  <path d="M1005 118 c-17 0-28 12-28 27 0 20 28 45 28 45 s28-25 28-45 c0-15-11-27-28-27z" fill="#f2b544"/>
+  <circle cx="1005" cy="146" r="10" fill="#0d2b26"/>
+  <!-- compass mark -->
+  <g transform="translate(72,64)">
+    <circle cx="34" cy="34" r="32" fill="none" stroke="#f2b544" stroke-width="3"/>
+    <path d="M34 12 L42 34 L34 56 L26 34 Z" fill="#f6f1e7"/>
+    <path d="M12 34 L34 26 L56 34 L34 42 Z" fill="#f2b544" opacity="0.85"/>
+    <circle cx="34" cy="34" r="4" fill="#0d2b26"/>
+  </g>
+  <text x="160" y="112" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#f6f1e7">Budget<tspan fill="#f2b544">Trip</tspan>Guide</text>
+  <text x="74" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f6f1e7">Travel far. Spend like you mean it.</text>
+  <text x="74" y="238" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#c9d8d2">Budget first itineraries for India and the world. Solo help, live currency, daily updates.</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">
+    <rect x="74" y="268" width="150" height="38" rx="19" fill="#f2b544"/>
+    <text x="149" y="293" text-anchor="middle" fill="#0d2b26">12 cities</text>
+    <rect x="238" y="268" width="190" height="38" rx="19" fill="none" stroke="#7fa89c" stroke-width="2"/>
+    <text x="333" y="293" text-anchor="middle" fill="#f6f1e7">Day by day plans</text>
+    <rect x="442" y="268" width="170" height="38" rx="19" fill="none" stroke="#7fa89c" stroke-width="2"/>
+    <text x="527" y="293" text-anchor="middle" fill="#f6f1e7">No fake prices</text>
+  </g>
+</svg>
