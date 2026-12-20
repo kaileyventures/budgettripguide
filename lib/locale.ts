@@ -290,7 +290,7 @@ export function convertText(text: string, home: HomeCountry, rates: Record<strin
   if (home.currency === 'INR') return text;
   const num = (s: string) => Number(s.replace(/,/g, ''));
   return text.replace(
-    /₹\s*([\d,]+)(?:\s*[-–]\s*([\d,]+))?/g,
+    /₹\s*(\d+(?:,\d{3})*)(?:\s*[-–]\s*(\d+(?:,\d{3})*))?/g,
     (_m, a: string, b?: string) =>
       b ? `${formatMoney(num(a), home, rates)}-${formatMoney(num(b), home, rates)}`
         : formatMoney(num(a), home, rates),
