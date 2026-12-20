@@ -47,6 +47,7 @@ const FILTERS = ['All', 'India', 'International', 'Hidden gems', 'Luxury'];
 
 export function CityGrid({ cities }: { cities: GridCity[] }) {
   const [f, setF] = useState('All');
+  const [showAll, setShowAll] = useState(false);
   const list = cities.filter((c) =>
     f === 'All'
     || c.region === f
@@ -56,14 +57,14 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
     <>
       <div className="filters" role="group" aria-label="Filter cities">
         {FILTERS.map((x) => (
-          <button key={x} className={f === x ? 'on' : ''} onClick={() => setF(x)}>
+          <button key={x} className={f === x ? 'on' : ''} onClick={() => { setF(x); setShowAll(false); }}>
             {x}
           </button>
         ))}
       </div>
-      <div className="grid">
-        {list.map((c) => (
-          <article className="card" key={c.slug}>
+      <div className={`grid${showAll ? ' show-all' : ''}`}>
+        {list.map((c, i) => (
+          <article className={`card${i >= 8 ? ' card-extra' : ''}`} key={c.slug}>
             <Link className="cardlink" href={`/cities/${c.slug}`}>
               <SafeImage src={c.img} alt={`${c.name}, ${c.country} budget trip guide`} width={800} height={520} sizes="(max-width: 760px) 96px, (max-width: 1200px) 33vw, 25vw" loading="lazy" />
               <div className="pad">
@@ -80,6 +81,11 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
           </article>
         ))}
       </div>
+      {list.length > 8 && (
+        <button type="button" className="view-all-cities" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+          {showAll ? 'Show fewer cities' : `View all ${list.length} cities`}
+        </button>
+      )}
       {list.length === 0 && <p className="sub" style={{ marginTop: 20 }}>None yet.</p>}
     </>
   );
