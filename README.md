@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>Budget first travel planning for India and the world.</strong><br>
-  Know the cost before you go: per day prices, day by day plans, stay links,
-  live currency rates, solo traveller help and scam alerts.<br>
+  49 cities across India and the world, priced per day in your own currency.<br>
+  Day by day plans, stay links, solo traveller help and city scam alerts.<br>
   Luxury sits next to budget, never above it.
 </p>
 
@@ -51,7 +51,7 @@ the site points you to the official source to confirm before you travel.
 | **Live currency** | Prices follow the visitor. Country is detected from Cloudflare, so a visitor in the USA sees dollars and US passport notes, a visitor in India sees rupees and Indian passport notes. A searchable country switcher in the top bar overrides it, with 205 countries and 150 currencies. Daily exchange rates convert the INR estimates, with a clearly labelled saved rate if the live feed is down. |
 | **Before you go** | Visa checklist for Indian passports, airport to city options with prices, SIM and eSIM notes, transport passes, packing notes and real emergency numbers, per city. |
 | **Solo traveller help** | Safety, eating alone, single room pricing, money backup and meeting people, with a tick-off checklist. |
-| **Scam alerts** | The known trap in each city, from gem shop tuk tuks in Bangkok to scooter damage claims in Pai. |
+| **City scam alerts** | Four known traps for the selected city, 196 notes in all, from gem shop tuk tuks in Bangkok to scooter damage claims in Goa. The list changes with the city. |
 | **Daily local updates** | Official travel advice from the UK, US and Canada, fetched per country, cached at the edge for a day, shown with source and date. The words are theirs, nothing is written by us. |
 | **Luxury, honestly** | A separate [luxury guide](https://budgettripguide.pages.dev/luxury) prices 4-star and 5-star stays for every city: room range, food, private tour, 3-day total and star-filtered hotel search links, in the visitor currency. |
 
@@ -65,8 +65,10 @@ the site points you to the official source to confirm before you travel.
 5. Copy or download the plan and take it with you.
 
 The site is built phone first, app-like and compact, with a light and a dark
-theme. Photos are real, every image URL is verified, and a local fallback
-photo loads if a photo host ever fails, so nothing shows as a broken image.
+theme. The hero photo rotates through cities with their per day price, and a
+small plane flies across the footer. Photos are real, every image URL is
+verified, and a local fallback photo loads if a photo host ever fails, so
+nothing shows as a broken image.
 
 ## Architecture
 
@@ -82,14 +84,19 @@ flowchart TD
         P[places.ts<br/>optional places]
         PR[practical.ts<br/>visa, SIM, airport, emergency]
         ST[stay.ts<br/>stay search links]
+        SC[scams.ts<br/>4 scam notes per city]
+        LX[luxury.ts<br/>4-star and 5-star prices]
+        LO[locale.ts<br/>205 countries, 150 currencies]
         SEO[seo.ts<br/>site URL, structured data]
     end
 
     subgraph Pages["app/ - Next.js App Router"]
         HOME[page.tsx<br/>home, planner, currency]
         CITY["cities/[slug]/page.tsx<br/>one static page per city"]
+        LUX[luxury/page.tsx<br/>4-star and 5-star guide]
         META[sitemap.ts + robots.ts<br/>generated from city data]
         API["api/updates/route.ts<br/>daily updates endpoint"]
+        GEO["api/geo/route.ts<br/>visitor country"]
     end
 
     subgraph UI["components/ - client pieces"]
@@ -99,6 +106,8 @@ flowchart TD
         HR[HeroRotator.tsx]
         SI[SafeImage.tsx<br/>photo fallback]
         CH[Chrome.tsx<br/>cards, filters]
+        LC[Locale.tsx<br/>country and currency]
+        LG[LuxuryGuide.tsx]
     end
 
     subgraph Live["Live sources"]
@@ -115,12 +124,17 @@ flowchart TD
     P --> PL
     PR --> CITY
     ST --> CITY
+    SC --> PL
+    SC --> CITY
+    LX --> LUX
+    LO --> LC
     SEO --> HOME
     SEO --> CITY
     HOME --> PL
     HOME --> CU
     HOME --> UP
     HOME --> HR
+    LUX --> LG
     CITY --> PL
     CITY --> UP
     PL --> SI
@@ -130,9 +144,12 @@ flowchart TD
     US --> API
     CA --> API
     API -->|edge cached 1 day| UP
+    GEO -->|country only, no IP stored| LC
     HOME --> CF[Cloudflare Pages]
     CITY --> CF
+    LUX --> CF
     API --> CF
+    GEO --> CF
 ```
 
 ### How the pieces fit
@@ -150,8 +167,10 @@ flowchart TD
 1. **Build time:** Next.js reads `lib/` and generates the home page plus a
    static page for every city, with metadata, canonical URLs and structured
    data baked in. The sitemap and robots file come from the same data.
-2. **Visit:** Cloudflare Pages serves the static page. The planner, currency
-   converter and hero run in the browser from the same typed data.
+2. **Visit:** Cloudflare Pages serves the static page. `/api/geo` reads the
+   Cloudflare country header, so prices and passport notes match the visitor:
+   dollars and US notes from the USA, pounds from the UK, rupees from India.
+   The top bar switcher overrides it and remembers the pick. No IP is stored.
 3. **Currency:** the converter fetches daily rates in the browser. If the
    feed fails or returns an implausible number, it falls back to saved rates
    and labels them on the page.
@@ -166,7 +185,8 @@ flowchart TD
 
 1. Add the city and its per day costs to `lib/cities.ts`.
 2. Add its day plan to `lib/itineraries.ts`, optional places to
-   `lib/places.ts` and practical info to `lib/practical.ts`.
+   `lib/places.ts`, practical info to `lib/practical.ts`, four scam notes to
+   `lib/scams.ts` and luxury prices to `lib/luxury.ts`.
 3. Verify every photo URL returns a real image before shipping.
 4. Build. The city page, home card, sitemap entry and structured data are
    generated automatically.
@@ -192,8 +212,8 @@ flowchart TD
   Twitter cards
 - `sitemap.xml` with image entries and `robots.txt`, both generated from the
   city data
-- `WebSite`, `ItemList`, `TouristDestination`, `BreadcrumbList` and
-  `FAQPage` structured data that matches what is visible on the page
+- `WebSite`, `ItemList`, `TouristDestination` and `BreadcrumbList`
+  structured data that matches what is visible on the page
 - Semantic HTML, one heading order, descriptive image alt text
 
 ## Stack
@@ -237,9 +257,9 @@ npm run deploy    # build with OpenNext, then deploy
 ## Project layout
 
 ```text
-app/          home, luxury page, city pages, sitemap, robots, manifest, /api/updates
-components/   planner, currency, updates, hero, chrome, image fallback
-lib/          cities, itineraries, places, practical info, stay links, updates
+app/          home, luxury page, city pages, sitemap, robots, manifest, /api/updates, /api/geo
+components/   planner, currency, locale, luxury guide, updates, hero, chrome, image fallback
+lib/          cities, itineraries, places, practical info, scams, luxury, locale, stay links, updates
 assets/       fallback photo and app icons, imported so they ship with the build
 banner.svg    this README banner, type set in Sora
 ```
