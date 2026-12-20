@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import icon192 from '../assets/icon-192.png';
+import icon512 from '../assets/icon-512.png';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -10,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#171a21',
     theme_color: '#1d2735',
     icons: [
-      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: icon192.src, sizes: '192x192', type: 'image/png' },
+      { src: icon512.src, sizes: '512x512', type: 'image/png' },
     ],
   };
 }
