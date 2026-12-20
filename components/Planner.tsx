@@ -130,6 +130,9 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
                 src={cityPlaces?.dayImages[i % (cityPlaces.dayImages.length || 1)] || city.img}
                 alt={`${city.name} - ${d.title}`}
                 loading="lazy"
+                decoding="async"
+                width={640}
+                height={420}
                 onError={(e) => { const el = e.currentTarget; if (el.src !== city.img) el.src = city.img; }}
               />
               <span className="tag">Day {i + 1}</span>

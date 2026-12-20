@@ -65,7 +65,7 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
         {list.map((c) => (
           <article className="card" key={c.slug}>
             <Link className="cardlink" href={`/cities/${c.slug}`}>
-              <Image src={c.img} alt={`${c.name}, ${c.country}`} width={800} height={520} loading="lazy" />
+              <Image src={c.img} alt={`${c.name}, ${c.country} budget trip guide`} width={800} height={520} sizes="(max-width: 760px) 96px, (max-width: 1200px) 33vw, 25vw" loading="lazy" />
               <div className="pad">
                 <h3>{c.name}</h3>
                 <div className="meta">
