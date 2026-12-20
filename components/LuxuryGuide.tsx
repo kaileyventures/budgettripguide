@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import SafeImage from '@/components/SafeImage';
+import Select from '@/components/Select';
 import { useLocale } from '@/components/Locale';
 import { cities } from '@/lib/cities';
 import { luxuryGuide, type LuxuryTier } from '@/lib/luxury';
@@ -41,6 +42,28 @@ export default function LuxuryGuide() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'guide' | 'low' | 'high'>('guide');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 860px)');
+    const update = () => setPageSize(mq.matches ? 4 : 6);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  // City pages link here as /luxury#slug. Open the page that city sits on.
+  useEffect(() => {
+    const slug = location.hash.slice(1);
+    const i = cities.findIndex((c) => c.slug === slug);
+    if (i < 0) return;
+    const size = matchMedia('(max-width: 860px)').matches ? 4 : 6;
+    setPage(Math.floor(i / size) + 1);
+    requestAnimationFrame(() =>
+      document.getElementById(slug)?.scrollIntoView({ block: 'start' }));
+  }, []);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -52,30 +75,47 @@ export default function LuxuryGuide() {
     return rows;
   }, [filter, query, sort]);
 
+  const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+  const safePage = Math.min(page, pageCount);
+  const start = (safePage - 1) * pageSize;
+  const pageCities = list.slice(start, start + pageSize);
+  const go = (next: number) => {
+    setPage(Math.min(pageCount, Math.max(1, next)));
+    gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const pages = Array.from({ length: pageCount }, (_, i) => i + 1).filter(
+    (n) => n === 1 || n === pageCount || Math.abs(n - safePage) <= 1,
+  );
+
   return (
     <>
       <div className="lux-tools">
         <div className="filters lux-filters" role="group" aria-label="Filter luxury cities">
           {FILTERS.map((f) => (
-            <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>{f}</button>
+            <button key={f} className={filter === f ? 'on' : ''}
+              onClick={() => { setFilter(f); setPage(1); }}>{f}</button>
           ))}
         </div>
         <div className="lux-searchrow">
           <input
-            type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+            type="search" value={query}
+            onChange={(e) => { setQuery(e.target.value); setPage(1); }}
             placeholder="Search city or country" aria-label="Search luxury cities"
           />
-          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Sort luxury cities">
-            <option value="guide">Guide order</option>
-            <option value="low">Price, low first</option>
-            <option value="high">Price, high first</option>
-          </select>
+          <Select
+            id="lux-sort" value={sort} ariaLabel="Sort luxury cities"
+            onChange={(v) => { setSort(v as typeof sort); setPage(1); }}
+            options={[
+              { value: 'guide', label: 'Guide order' },
+              { value: 'low', label: 'Price, low first' },
+              { value: 'high', label: 'Price, high first' },
+            ]}
+          />
         </div>
-        <p className="meta">{list.length} of {cities.length} cities. Prices per person, solo, full room. Flights extra.</p>
       </div>
 
-      <div className="lux-grid">
-        {list.map((c) => {
+      <div className="lux-grid" ref={gridRef}>
+        {pageCities.map((c) => {
           const g = luxuryGuide(c);
           return (
             <article className="lux-card" id={c.slug} key={c.slug}>
@@ -92,7 +132,7 @@ export default function LuxuryGuide() {
                     <b>{money(g.four.total)}/day</b>
                   </div>
                 </div>
-                <p className="lux-area"><b>Stay area:</b> {g.area} · {g.stayType}</p>
+                <p className="lux-area"><b>Stay:</b> {g.area} · {g.stayType}</p>
                 <div className="lux-tiers">
                   <TierBox city={c} tier={g.four} />
                   <TierBox city={c} tier={g.five} />
@@ -102,7 +142,6 @@ export default function LuxuryGuide() {
                   <ul>
                     {g.highlights.map((h) => <li key={h}>{h}</li>)}
                   </ul>
-                  <p>Use a private car and licensed local guide for the main sights, start early, keep one slow evening for a good dinner. Confirm pickup, entry tickets, taxes and cancellation in writing.</p>
                   <p className="meta">{g.note}</p>
                 </details>
                 <p className="lux-budgetlink">
@@ -114,6 +153,21 @@ export default function LuxuryGuide() {
         })}
       </div>
       {list.length === 0 && <p className="sub">No city matches. Clear the search.</p>}
+      {list.length > pageSize && (
+        <nav className="pagination" aria-label="Luxury city pages">
+          <button type="button" onClick={() => go(safePage - 1)} disabled={safePage === 1} aria-label="Previous page">←</button>
+          {pages.map((n, i) => (
+            <span key={n} className="pagination-item">
+              {i > 0 && n - pages[i - 1] > 1 && <span className="pagination-gap" aria-hidden="true">…</span>}
+              <button type="button" className={n === safePage ? 'on' : ''}
+                aria-current={n === safePage ? 'page' : undefined}
+                aria-label={`Page ${n}`} onClick={() => go(n)}>{n}</button>
+            </span>
+          ))}
+          <button type="button" onClick={() => go(safePage + 1)} disabled={safePage === pageCount} aria-label="Next page">→</button>
+          <span className="pagination-range">{start + 1}–{Math.min(start + pageSize, list.length)} of {list.length}</span>
+        </nav>
+      )}
     </>
   );
 }
