@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { Header } from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
+import BackToTop from '@/components/BackToTop';
 import { Fraunces, Inter } from 'next/font/google';
 
 const display = Fraunces({
@@ -21,11 +22,11 @@ export const viewport: Viewport = { themeColor: '#1d2735' };
 export const metadata: Metadata = {
   metadataBase: new URL('https://budgettripguide.pages.dev'),
   title: {
-    default: 'BudgetTripGuide - Budget travel planner for India and the world',
+    default: 'BudgetTripGuide - Trips priced per day',
     template: '%s | BudgetTripGuide',
   },
   description:
-    'Plan budget trips across India and international cities. Day by day itineraries, estimated per day costs, live currency rates, solo travel help and scam alerts.',
+    'Budget trips priced per day. Day plans, currency rates, solo tips, scam alerts.',
   keywords: [
     'budget travel',
     'itinerary planner',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'BudgetTripGuide',
-    description: 'Budget first travel planning, India and international.',
+    description: 'Trips priced per day, India and abroad.',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -63,21 +64,18 @@ export default function RootLayout({
                 <Link className="brand" href="/">
                   Budget<b>Trip</b>Guide
                 </Link>
-                <p>
-                  Budget first, luxury when you want it. Total costs, how to
-                  reach, and a day by day plan for every city.
-                </p>
+                <p>Costs first. Plan second.</p>
               </div>
               <nav aria-label="Explore">
                 <h3>Explore</h3>
-                <Link href="/#cities">Cities and costs</Link>
-                <Link href="/#planner">Itinerary maker</Link>
-                <Link href="/#currency">Currency rates</Link>
-                <Link href="/#updates">Latest updates</Link>
+                <Link href="/#cities">Cities</Link>
+                <Link href="/#planner">Plan</Link>
+                <Link href="/#currency">Currency</Link>
+                <Link href="/#updates">Updates</Link>
               </nav>
               <nav aria-label="Travel help">
-                <h3>Travel help</h3>
-                <Link href="/#solo">Solo travel</Link>
+                <h3>Help</h3>
+                <Link href="/#solo">Solo</Link>
                 <Link href="/#scams">Scam alerts</Link>
                 <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer">UK travel advice</a>
                 <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noreferrer">US travel advisories</a>
@@ -89,14 +87,11 @@ export default function RootLayout({
                 <Link href="/cities/goa">Goa</Link>
                 <Link href="/cities/jaipur">Jaipur</Link>
                 <Link href="/cities/bali">Bali</Link>
-                <Link href="/cities/dubai">Dubai</Link>
+                <Link href="/cities/bundi">Bundi</Link>
               </nav>
             </div>
             <div className="footbase">
-              <span>
-                Prices are planning estimates, check before you book. Photos:
-                Unsplash.
-              </span>
+              <span>Estimates only. Photos: Unsplash, Wikimedia Commons.</span>
               <span>
                 Developed by{' '}
                 <a href="https://yallahhabibi.is-a.dev/">Yallah Habibi</a>
@@ -104,6 +99,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        <BackToTop />
       </body>
     </html>
   );

@@ -7,115 +7,81 @@ import { CityGrid, Checklist } from '@/components/Chrome';
 import Updates from '@/components/Updates';
 
 export default function Home() {
-  const strip = ['jaipur', 'bangkok', 'bali'].map(
-    (slug) => cities.find((c) => c.slug === slug)!,
-  );
-  const cheapest = cities.reduce((a, b) => (b.perDay < a.perDay ? b : a));
-  const india = cities.filter((c) => c.region === 'India').length;
+  // Index picks, in order, skipping any slug the data does not have.
+  const picks = ['jaipur', 'bangkok', 'hanoi', 'bali', 'kathmandu']
+    .map((slug) => cities.find((c) => c.slug === slug))
+    .filter((c) => c !== undefined);
+  const index = (picks.length >= 4 ? picks : cities).slice(0, 5);
+  const hero = cities.find((c) => c.slug === 'bali') ?? cities[0];
+  const scams = cities
+    .filter((c) => ['agra', 'bangkok', 'goa', 'hanoi', 'bali'].includes(c.slug))
+    .slice(0, 5);
 
   return (
     <div className="wrap">
-      <div className="hero">
-        <div className="hero-top">
-          <h1>Budget trips across India and the world, priced per day.</h1>
-          <div className="hero-side">
-            <p className="lede">
-              Stay, food, local travel and sights, added up before you book.
-              Day by day itineraries, live currency rates, and the solo
-              traveller problems solved before they happen.
-            </p>
-            <p>
-              <a className="btn" href="#planner">Make my itinerary</a>
-              <a className="btn ghost" href="#cities">Browse cities</a>
-            </p>
-          </div>
+      <div className="hero2">
+        <div className="hero2-left">
+          <p className="eyebrow">BudgetTripGuide · India and abroad</p>
+          <h1>Know the cost before you go.</h1>
+          <p className="lede">Stay, food, travel, sights. Priced per day.</p>
+
+          <nav className="index" aria-label="City index">
+            {index.map((c, i) => (
+              <Link key={c.slug} href={`/cities/${c.slug}`}>
+                <span className="index-no">{String(i + 1).padStart(2, '0')}</span>
+                <span className="index-name">{c.name}<small>{c.country}</small></span>
+                <span className="index-dots" aria-hidden="true" />
+                <span className="index-price">{inr(c.perDay)}<small>/day</small></span>
+              </Link>
+            ))}
+          </nav>
+
+          <p className="hero2-cta">
+            <a className="btn" href="#planner">Plan a trip</a>
+            <a className="btn ghost" href="#cities">All {cities.length} cities</a>
+          </p>
         </div>
 
-        <svg className="route" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M8 22 C 300 4, 620 30, 900 12 L 1192 18" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="7 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <circle cx="8" cy="22" r="5" fill="currentColor" />
-          <circle cx="600" cy="19" r="5" fill="currentColor" />
-          <circle cx="1192" cy="18" r="5" fill="currentColor" />
-        </svg>
-
-        <div className="strip">
-          {strip.map((c, i) => (
-            <Link key={c.slug} className="photo" href={`/cities/${c.slug}`}>
-              <span className="ph" data-parallax={['0.02', '0.045', '0.03'][i]}>
-                <Image
-                  src={c.img}
-                  alt={`${c.name}, ${c.country}`}
-                  width={1000}
-                  height={760}
-                  priority={i === 0}
-                />
-              </span>
-              <span className="price-tag">
-                <b>{c.name}</b>
-                <span>{inr(c.perDay)} a day, budget</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="stats">
-          <span><b>{cities.length} cities</b> priced, budget and luxury</span>
-          <span><b>{inr(cheapest.perDay)} a day</b> cheapest, in {cheapest.name}</span>
-          <span><b>{india} in India, {cities.length - india} abroad</b> to start</span>
-        </div>
-
-        <nav className="chips" aria-label="Jump to a city">
-          <span>Jump to a city</span>
-          {cities.map((c) => (
-            <Link key={c.slug} href={`/cities/${c.slug}`}>{c.name}</Link>
-          ))}
-        </nav>
+        <Link className="ticket" href={`/cities/${hero.slug}`} aria-label={`${hero.name}, ${inr(hero.perDay)} a day`}>
+          <span className="ticket-photo">
+            <span className="ph" data-parallax="0.035">
+              <Image
+                src={hero.img}
+                alt={`${hero.name}, ${hero.country}`}
+                width={900}
+                height={1200}
+                priority
+              />
+            </span>
+            <span className="stamp">{cities.length} cities priced</span>
+          </span>
+          <span className="ticket-stub">
+            <span><b>{hero.name}</b>, {hero.country}</span>
+            <span>{inr(hero.perDay)} a day</span>
+          </span>
+        </Link>
       </div>
-
-      <section id="start">
-        <div className="sec-head solo">
-          <h2>Start here</h2>
-          <p className="sub">Three clear paths. Pick one, everything else is one tap away.</p>
-        </div>
-        <div className="paths">
-          <a className="path" href="#cities">
-            <span><span className="meta">Know the cost</span><b>Pick a city, see the total</b></span>
-            <span>Per day cost and 2, 3 and 5 day totals on every city page, budget and luxury side by side.</span>
-            <span className="go">Browse cities →</span>
-          </a>
-          <a className="path" href="#planner">
-            <span><span className="meta">Make the plan</span><b>Day by day itinerary</b></span>
-            <span>Morning, afternoon and evening for every day, with stay, food and how to reach. Copy or download it.</span>
-            <span className="go">Make my itinerary →</span>
-          </a>
-          <a className="path" href="#updates">
-            <span><span className="meta">Before you book</span><b>Currency and latest updates</b></span>
-            <span>Live currency rates and official travel advice, synced daily, so old rules do not catch you.</span>
-            <span className="go">Check updates →</span>
-          </a>
-        </div>
-      </section>
 
       <section id="cities">
         <div className="sec-head">
-          <h2>Cities, with estimated costs</h2>
-          <p className="sub">Four Indian and eight international cities to start, each with an estimated per day budget that includes stay, food, local travel and sights. Luxury prices sit next to budget ones, so the upgrade is a choice, not a surprise.</p>
+          <h2>Cities</h2>
+          <p className="sub">Per day, all in. Tap a city.</p>
         </div>
         <CityGrid cities={cities} />
       </section>
 
       <section id="itinerary">
         <div className="sec-head">
-          <h2>Itinerary maker</h2>
-          <p className="sub">Pick a city, days and style. The plan and the money update together, then copy it or download it for the road.</p>
+          <h2>Plan it</h2>
+          <p className="sub">Pick city, days, style. Copy the plan.</p>
         </div>
         <Planner />
       </section>
 
       <section id="currency">
         <div className="sec-head">
-          <h2>Currency, updated daily</h2>
-          <p className="sub">Rates load live every day. If the rate service is unreachable, saved rates show with a clear note, never silently.</p>
+          <h2>Currency</h2>
+          <p className="sub">What your rupees become.</p>
         </div>
         <Currency />
       </section>
@@ -123,30 +89,24 @@ export default function Home() {
       <section id="solo">
         <div className="cols">
           <div>
-            <h2>Solo, sorted</h2>
-            <p className="sub">The problems solo travellers actually hit: single room pricing, eating alone, money backup, safety after dark, and meeting people without forcing it. Hostels with group dinners, app cabs over bargaining, two money backups, first night always booked.</p>
+            <h2>Solo</h2>
+            <p className="sub">First night booked. Two money backups. App cabs over bargaining.</p>
           </div>
           <Checklist />
         </div>
       </section>
 
       <section id="scams">
-        <div className="sec-head solo">
-          <h2>Scam alerts</h2>
-          <p className="sub">The five that catch budget travellers most, city by city.</p>
-        </div>
+        <h2>Scams to skip</h2>
         <div className="tablewrap">
           <table>
-            <thead><tr><th>Where</th><th>Watch for</th></tr></thead>
             <tbody>
-              {cities
-                .filter((c) => ['agra', 'bangkok', 'goa', 'hanoi', 'bali'].includes(c.slug))
-                .map((c) => (
-                  <tr key={c.slug}>
-                    <td><Link href={`/cities/${c.slug}`}>{c.name}, {c.country}</Link></td>
-                    <td>{c.scam}</td>
-                  </tr>
-                ))}
+              {scams.map((c) => (
+                <tr key={c.slug}>
+                  <td><Link href={`/cities/${c.slug}`}>{c.name}</Link></td>
+                  <td>{c.scam}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -154,19 +114,17 @@ export default function Home() {
 
       <section id="updates">
         <div className="sec-head">
-          <h2>Local updates, synced daily</h2>
-          <p className="sub">The latest official travel advice change for every country on this site, pulled fresh once a day. New rule, changed fee, outdated info removed at the source.</p>
+          <h2>Latest updates</h2>
+          <p className="sub">Official advice, checked daily.</p>
         </div>
         <Updates />
       </section>
 
       <section className="band">
-        <div className="sec-head">
-          <h2>Luxury, when you want it</h2>
-          <div>
-            <p className="sub">Budget is the focus, not a cage. Every city page shows the luxury per day next to the budget one, heritage hotels, private transfers and the splurge worth paying for, priced before you commit.</p>
-            <p style={{ marginTop: 22 }}><a className="btn" href="#cities">See luxury prices</a></p>
-          </div>
+        <div className="band-row">
+          <h2>Want luxury?</h2>
+          <p className="sub">Priced next to budget, every city.</p>
+          <a className="btn" href="#cities">See prices</a>
         </div>
       </section>
     </div>
