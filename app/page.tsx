@@ -13,7 +13,7 @@ import { Money, PriceNote } from '@/components/Locale';
 export const metadata: Metadata = {
   title: { absolute: 'BudgetTripGuide: Budget Trip Cost Per Day, India and Abroad' },
   description:
-    'Daily budget for 28 cities in India and abroad, with day plans, stay links and currency rates.',
+    'Daily budget for 49 cities in India and abroad, with day plans, stay links and currency rates.',
   alternates: { canonical: '/' },
   openGraph: { url: SITE },
 };
@@ -27,10 +27,6 @@ export default function Home() {
   const heroCities = ['bali', 'chefchaouen', 'bangkok', 'luang-prabang', 'jaipur', 'almaty', 'ella', 'tbilisi']
     .map((slug) => cities.find((c) => c.slug === slug))
     .filter((c) => c !== undefined);
-  const scams = cities
-    .filter((c) => ['agra', 'bangkok', 'goa', 'hanoi', 'bali'].includes(c.slug))
-    .slice(0, 5);
-
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -102,23 +98,8 @@ export default function Home() {
       </section>
 
       <section id="solo">
-        <div className="cols">
-          <div>
-            <h2>Solo travel</h2>
-            <Checklist />
-          </div>
-          <div id="scams">
-            <h2>Scams to skip</h2>
-            <ul className="scamlist">
-              {scams.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/cities/${c.slug}`}><b>{c.name}</b></Link>
-                  <span>{c.scam}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <h2>Solo travel</h2>
+        <Checklist />
       </section>
 
       <section id="updates">

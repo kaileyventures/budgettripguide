@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | BudgetTripGuide',
   },
   description:
-    'Daily budget for 28 cities in India and abroad, with day plans, stay links and currency rates.',
+    'Daily budget for 49 cities in India and abroad, with day plans, stay links and currency rates.',
   applicationName: SITE_NAME,
   authors: [{ name: 'Yallah Habibi', url: 'https://yallahhabibi.is-a.dev/' }],
   creator: 'Yallah Habibi',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     title: 'BudgetTripGuide: Budget Trip Cost Per Day',
-    description: 'Daily budget, day plans, stay links and currency rates for 28 cities.',
+    description: 'Daily budget, day plans, stay links and currency rates for 49 cities.',
     url: SITE,
     siteName: SITE_NAME,
     locale: 'en_IN',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BudgetTripGuide: Budget Trip Cost Per Day',
-    description: 'Daily budget, day plans, stay links and currency rates for 28 cities.',
+    description: 'Daily budget, day plans, stay links and currency rates for 49 cities.',
     images: [OG_IMAGE],
   },
   robots: {
@@ -79,6 +79,7 @@ export default function RootLayout({
         <Parallax />
         <main>{children}</main>
         <footer>
+          <span className="foot-plane" aria-hidden="true">✈</span>
           <div className="wrap">
             <div className="footgrid foot-top">
               <div className="footbrand">
@@ -89,25 +90,17 @@ export default function RootLayout({
                   <h2>Your next trip<br />starts <span>here.</span></h2>
                   <Link className="foot-cta" href="/#planner">Plan a trip</Link>
                   <Link className="foot-cta" href="/#cities">Browse cities</Link>
+                  <p className="foot-stats">49 cities <span aria-hidden="true">·</span> Hidden gems <span aria-hidden="true">·</span> Daily updates</p>
                 </div>
               </div>
-              <nav aria-label="Popular cities">
-                <h3>Cities</h3>
-                <Link href="/cities/bangkok">Bangkok</Link>
-                <Link href="/cities/goa">Goa</Link>
-                <Link href="/cities/jaipur">Jaipur</Link>
-                <Link href="/cities/bali">Bali</Link>
-                <Link href="/cities/bundi">Bundi</Link>
-                <Link href="/cities/pai">Pai</Link>
-              </nav>
-              <nav aria-label="Travel help">
+              <nav className="foot-help" aria-label="Help">
                 <h3>Help</h3>
                 <Link href="/luxury">Luxury guide</Link>
                 <Link href="/#solo">Solo</Link>
-                <Link href="/#scams">Scam alerts</Link>
-                <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer">UK advice</a>
-                <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noreferrer">US advisories</a>
-                <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noreferrer">Canada advice</a>
+                <Link href="/#planner">Scams to skip</Link>
+                <a href="https://www.gov.uk/foreign-travel-advice">UK advice</a>
+                <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html">US advisories</a>
+                <a href="https://travel.gc.ca/travelling/advisories">Canada advice</a>
               </nav>
             </div>
             <div className="footbase">
