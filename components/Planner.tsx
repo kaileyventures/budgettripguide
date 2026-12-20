@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { cities, inr } from '@/lib/cities';
 import { guides } from '@/lib/itineraries';
 import { practical } from '@/lib/practical';
+import Select from '@/components/Select';
 
 export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
   const [slug, setSlug] = useState(initial);
@@ -39,13 +40,8 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
       <div className="form">
         <div>
           <label htmlFor="city">City</label>
-          <select id="city" value={slug} onChange={(e) => setSlug(e.target.value)}>
-            {cities.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}, {c.country}
-              </option>
-            ))}
-          </select>
+          <Select id="city" value={slug} onChange={setSlug} ariaLabel="City"
+            options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${inr(c.perDay)} a day` }))} />
         </div>
         <div>
           <label htmlFor="days">Days: {days}</label>
@@ -63,7 +59,11 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         </div>
         <div>
           <label htmlFor="people">Travellers</label>
-          <input id="people" type="number" min={1} max={10} value={people} onChange={(e) => setPeople(Math.max(1, +e.target.value || 1))} />
+          <div className="stepper">
+            <button type="button" aria-label="One traveller less" disabled={people <= 1} onClick={() => setPeople(Math.max(1, people - 1))}>−</button>
+            <input id="people" type="number" inputMode="numeric" min={1} max={10} value={people} onChange={(e) => setPeople(Math.min(10, Math.max(1, +e.target.value || 1)))} />
+            <button type="button" aria-label="One traveller more" disabled={people >= 10} onClick={() => setPeople(Math.min(10, people + 1))}>+</button>
+          </div>
         </div>
       </div>
       <div className="total">
