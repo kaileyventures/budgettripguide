@@ -916,14 +916,14 @@ footer nav.foot-help h3{margin:0 0 5px}
 }
 
 
-/* Footer flight: one smooth curve through the whole footer, solid light trail. */
+/* Footer flight: random smooth curves through the whole footer, faint trail. */
 .foot-flight{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .foot-flight svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .foot-flight-path{fill:none;stroke:none}
 .foot-trail-glow,.foot-trail-line{fill:none;stroke:url(#foot-trail);stroke-linecap:round}
-.foot-trail-glow{stroke-width:10;opacity:.22;filter:blur(5px)}
-.foot-trail-line{stroke-width:3;opacity:1;filter:drop-shadow(0 0 5px rgba(255,217,138,.75))}
-.foot-plane{position:absolute;top:0;left:0;z-index:1;color:#e9b44c;font-size:30px;line-height:1;pointer-events:none;animation:none;will-change:transform;text-shadow:0 0 12px rgba(233,180,76,.55)}
+.foot-trail-glow{stroke-width:6;opacity:.08;filter:blur(4px)}
+.foot-trail-line{stroke-width:2;opacity:.55}
+.foot-plane{position:absolute;top:0;left:0;z-index:1;color:#e9b44c;font-size:30px;line-height:1;pointer-events:none;animation:none;will-change:transform;text-shadow:0 0 8px rgba(233,180,76,.25)}
 .foot-plane::after{content:none}
 @media(max-width:860px){.foot-plane{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.foot-plane{animation:none}}
