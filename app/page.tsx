@@ -110,12 +110,13 @@ export default function Home() {
       </section>
 
 
-      <section className="band">
+      <section className="band luxury-band">
         <div className="band-row luxury-row">
           <div className="luxury-copy">
+            <p className="luxury-eyebrow">★ ★ ★ ★ ★</p>
             <h2>Want luxury?</h2>
-            <p className="sub">4-star and 5-star prices for every city, with private tour costs.</p>
-            <Link className="btn" href="/luxury">See luxury guide</Link>
+            <p className="sub">4-star and 5-star, every city.</p>
+            <Link className="btn luxury-btn" href="/luxury">See luxury guide →</Link>
           </div>
           <SafeImage
             className="luxury-img"
