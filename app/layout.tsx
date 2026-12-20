@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
 import BackToTop from '@/components/BackToTop';
+import FooterPlane from '@/components/FooterPlane';
 import { Sora, Inter } from 'next/font/google';
 import { OG_IMAGE, SITE, SITE_NAME } from '@/lib/seo';
 import { LocaleProvider } from '@/components/Locale';
@@ -79,7 +80,7 @@ export default function RootLayout({
         <Parallax />
         <main>{children}</main>
         <footer>
-          <span className="foot-plane" aria-hidden="true">✈</span>
+          <FooterPlane />
           <div className="wrap">
             <div className="footgrid foot-top">
               <div className="footbrand">

@@ -914,3 +914,29 @@ footer nav.foot-help h3{margin:0 0 5px}
  footer nav.foot-help{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:9px 28px;padding-top:0}
  footer nav.foot-help h3{grid-column:1/-1;margin:0 0 2px}
 }
+
+
+/* Footer flight: one smooth curve through the whole footer, solid light trail. */
+.foot-flight{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.foot-flight svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.foot-flight-path{fill:none;stroke:none}
+.foot-trail-glow,.foot-trail-line{fill:none;stroke:url(#foot-trail);stroke-linecap:round}
+.foot-trail-glow{stroke-width:10;opacity:.22;filter:blur(5px)}
+.foot-trail-line{stroke-width:3;opacity:1;filter:drop-shadow(0 0 5px rgba(255,217,138,.75))}
+.foot-plane{position:absolute;top:0;left:0;z-index:1;color:#e9b44c;font-size:30px;line-height:1;pointer-events:none;animation:none;will-change:transform;text-shadow:0 0 12px rgba(233,180,76,.55)}
+.foot-plane::after{content:none}
+@media(max-width:860px){.foot-plane{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.foot-plane{animation:none}}
+
+
+/* Cities pagination */
+.city-grid{scroll-margin-top:92px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:26px;font-family:var(--font-body),system-ui,sans-serif}
+.pagination button{min-width:40px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+.pagination button:hover:not(:disabled){border-color:var(--accent);color:var(--accent-text)}
+.pagination button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pagination button:disabled{opacity:.35;cursor:default}
+.pagination-item{display:inline-flex;align-items:center;gap:6px}
+.pagination-gap{color:var(--muted)}
+.pagination-range{margin-left:10px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+@media(max-width:860px){.pagination{gap:4px}.pagination button{min-width:36px;height:36px;padding:0 8px}.pagination-range{display:none}}
