@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { getUpdates } from "@/lib/updates";
+import { getTravelUpdates } from "@/lib/updates";
 
 export async function GET() {
-  const updates = await getUpdates();
+  const updates = await getTravelUpdates();
   return NextResponse.json(
     { updates },
     {
