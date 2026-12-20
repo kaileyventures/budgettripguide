@@ -1,16 +1,138 @@
 'use client';
-import Link from 'next/link';import Image from 'next/image';import {useEffect,useState} from 'react';
-export function Header(){const [dark,setDark]=useState(false);
- useEffect(()=>{const t=localStorage.getItem('btg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;setDark(t==='dark')},[]);
- const flip=()=>{const t=dark?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('btg-theme',t);setDark(!dark)};
- return <header><div className="wrap nav"><Link className="brand" href="/">Budget<b>Trip</b>Guide</Link>
- <nav><Link href="/#cities">Cities</Link><Link href="/#planner">Itinerary</Link><Link href="/#currency">Currency</Link><Link href="/#solo">Solo travel</Link><Link href="/#updates">Updates</Link></nav>
- <button className="toggle" onClick={flip} aria-label="Toggle theme">{dark?'Light':'Dark'}</button></div></header>}
-export function CityGrid({cities}:{cities:any[]}){
- const [f,setF]=useState('All');const list=cities.filter(c=>f==='All'||c.region===f||(f==='Luxury'&&c.luxuryPerDay>12000));
- return <><div className="filters">{['All','India','International','Luxury'].map(x=><button key={x} className={f===x?'on':''} onClick={()=>setF(x)}>{x}</button>)}</div>
- <div className="grid">{list.map(c=><article className="card" key={c.slug}><Link href={`/cities/${c.slug}`}><Image src={c.img} alt={`${c.name}, ${c.country}`} width={800} height={520} loading="lazy"/><div className="pad"><h3>{c.name}</h3><div className="meta">{c.country} · Best {c.best}</div><p>{c.blurb}</p><div className="price"><b>₹{c.perDay.toLocaleString('en-IN')}</b> per day · 3 days ₹{(c.perDay*3).toLocaleString('en-IN')}</div></div></Link></article>)}</div></>}
-export function Checklist(){const items=['Passport and visa copies saved offline','Emergency contact shared with family','Two money backups, card plus cash','Offline maps downloaded','First night stay booked','Local SIM or eSIM plan ready','Travel insurance details in phone'];
- const [done,setDone]=useState<boolean[]>(Array(items.length).fill(false));const n=done.filter(Boolean).length;
- return <div><div className="meta">{n} of {items.length} ready</div><div className="bar"><i style={{transform:`scaleX(${n/items.length})`}}/></div>
- <div className="check">{items.map((x,i)=><label key={x}><input type="checkbox" checked={done[i]} onChange={()=>setDone(done.map((d,j)=>j===i?!d:d))}/>{x}</label>)}</div></div>}
+import Link from 'next/link';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { stayLinks, type StayCity } from '@/lib/stay';
+
+export function Header() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const t = localStorage.getItem('btg-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+    setDark(t === 'dark');
+  }, []);
+  const flip = () => {
+    const t = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem('btg-theme', t);
+    setDark(!dark);
+  };
+  return (
+    <header>
+      <div className="wrap nav">
+        <Link className="brand" href="/">Budget<b>Trip</b>Guide</Link>
+        <nav>
+          <Link href="/#cities">Cities</Link>
+          <Link href="/#planner">Plan</Link>
+          <Link href="/#currency">Currency</Link>
+          <Link href="/#solo">Solo</Link>
+          <Link href="/#updates">Updates</Link>
+        </nav>
+        <button className="toggle" onClick={flip} aria-label="Toggle theme">
+          {dark ? 'Light' : 'Dark'}
+        </button>
+      </div>
+    </header>
+  );
+}
+
+type GridCity = {
+  slug: string; name: string; country: string; region: string;
+  perDay: number; luxuryPerDay: number; best: string; img: string;
+  blurb: string; hidden?: boolean;
+};
+
+const FILTERS = ['All', 'India', 'International', 'Hidden gems', 'Luxury'];
+
+export function CityGrid({ cities }: { cities: GridCity[] }) {
+  const [f, setF] = useState('All');
+  const list = cities.filter((c) =>
+    f === 'All'
+    || c.region === f
+    || (f === 'Hidden gems' && c.hidden)
+    || (f === 'Luxury' && c.luxuryPerDay > 12000));
+  return (
+    <>
+      <div className="filters" role="group" aria-label="Filter cities">
+        {FILTERS.map((x) => (
+          <button key={x} className={f === x ? 'on' : ''} onClick={() => setF(x)}>
+            {x}
+          </button>
+        ))}
+      </div>
+      <div className="grid">
+        {list.map((c) => (
+          <article className="card" key={c.slug}>
+            <Link className="cardlink" href={`/cities/${c.slug}`}>
+              <Image src={c.img} alt={`${c.name}, ${c.country}`} width={800} height={520} loading="lazy" />
+              <div className="pad">
+                <h3>{c.name}</h3>
+                <div className="meta">
+                  {c.country}
+                  <span className="best"> · Best {c.best}</span>
+                  {c.hidden && <span className="tag gem">Hidden gem</span>}
+                </div>
+                <p className="blurb">{c.blurb}</p>
+              </div>
+              <div className="price">
+                <b>₹{c.perDay.toLocaleString('en-IN')}</b>
+                <span> a day</span>
+                <span className="price3"> · 3 days ₹{(c.perDay * 3).toLocaleString('en-IN')}</span>
+              </div>
+            </Link>
+          </article>
+        ))}
+      </div>
+      {list.length === 0 && <p className="sub" style={{ marginTop: 20 }}>None yet.</p>}
+    </>
+  );
+}
+
+export function StayRow({ city }: { city: StayCity }) {
+  return (
+    <div className="stayrow">
+      <div className="staylinks">
+        {stayLinks(city).map((l) => (
+          <a key={l.name} href={l.href} target="_blank" rel="noreferrer">
+            <b>{l.name}</b>
+            <span>{l.note} · Check price</span>
+          </a>
+        ))}
+      </div>
+      <p className="meta">Pick Pay at property / No prepayment. Avoid prepaid.</p>
+    </div>
+  );
+}
+
+export function Checklist() {
+  const items = [
+    'Passport and visa copies offline',
+    'Emergency contact shared',
+    'Card plus cash backup',
+    'Offline maps saved',
+    'First night booked',
+    'SIM or eSIM ready',
+    'Insurance in phone',
+  ];
+  const [done, setDone] = useState<boolean[]>(Array(items.length).fill(false));
+  const n = done.filter(Boolean).length;
+  return (
+    <div>
+      <div className="meta">{n} of {items.length} ready</div>
+      <div className="bar"><i style={{ transform: `scaleX(${n / items.length})` }} /></div>
+      <div className="check">
+        {items.map((x, i) => (
+          <label key={x}>
+            <input
+              type="checkbox"
+              checked={done[i]}
+              onChange={() => setDone(done.map((d, j) => (j === i ? !d : d)))}
+            />
+            {x}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}

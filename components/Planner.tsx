@@ -1,60 +1,87 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { cities, inr } from '@/lib/cities';
-import { guides } from '@/lib/itineraries';
-import { practical } from '@/lib/practical';
+import { guides, type CityGuide } from '@/lib/itineraries';
+import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
 import Select from '@/components/Select';
+import { StayRow } from '@/components/Chrome';
+
+// New cities may land in lib/cities.ts before their guide does. Fall back
+// to the short day list on the city itself instead of crashing.
+function fallbackGuide(city: (typeof cities)[number]): CityGuide {
+  return {
+    stay: { budget: `Hostels and guesthouses, about ${inr(city.stay)} a night.`, comfort: 'Private room, central area.' },
+    food: { budget: `Local places, about ${inr(city.food)} a day.`, comfort: 'Sit-down restaurants.' },
+    gettingAround: 'Walk the centre, app cab for the rest.',
+    days: (city.days.length ? city.days : [city.blurb]).map((d) => ({
+      title: d, morning: d, afternoon: 'Slow afternoon, local food.',
+      evening: 'Sunset point, early night.', transport: 'Walk or app cab.',
+      food: 'Eat where locals queue.', cost: city.food + city.travel + city.act,
+    })),
+  };
+}
+
+const fallbackInfo: Practical = {
+  lodging: [], pass: 'Ask at your stay.', sim: 'Local SIM or eSIM.',
+  foodSpots: 'Markets and busy local places.', visa: 'Check official rules before booking.',
+  airport: 'Prepaid taxi or app cab from arrivals.', packing: 'Layers, walking shoes, power bank.',
+  emergency: 'Ask your stay for local numbers.',
+};
 
 export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
-  const [slug, setSlug] = useState(initial);
+  const [slug, setSlug] = useState(
+    cities.some((c) => c.slug === initial) ? initial : cities[0].slug,
+  );
   const [days, setDays] = useState(5);
   const [tier, setTier] = useState('Budget');
   const [people, setPeople] = useState(1);
   const [added, setAdded] = useState<string[]>([]);
   const [freeFirst, setFreeFirst] = useState(true);
-  const city = cities.find((c) => c.slug === slug)!;
-  const guide = guides[slug];
-  const info = practical[slug];
+  const city = cities.find((c) => c.slug === slug) ?? cities[0];
+  const guide = guides[slug] ?? fallbackGuide(city);
+  const info = practical[slug] ?? fallbackInfo;
   const mult = tier === 'Budget' ? 1 : tier === 'Comfort' ? 1.9 : city.luxuryPerDay / city.perDay;
   const parts = [
     ['Stay', city.stay],
     ['Food', city.food],
-    ['Local travel', city.travel],
-    ['Activities', city.act],
+    ['Travel', city.travel],
+    ['Sights', city.act],
   ] as const;
   const perDay = city.perDay * mult;
   const cityPlaces = places[slug];
-  const optional = cityPlaces ? [...cityPlaces.places].sort((a, b) => (freeFirst ? Number(b.free) - Number(a.free) : 0)) : [];
+  const optional = cityPlaces
+    ? [...cityPlaces.places].sort((a, b) => (freeFirst ? Number(b.free) - Number(a.free) : 0))
+    : [];
   const addedPlaces = optional.filter((pl) => added.includes(pl.name));
   const addedPerPerson = addedPlaces.reduce((s, pl) => s + pl.cost, 0);
   const baseTotal = perDay * days * people;
   const total = baseTotal + addedPerPerson * people;
-  const togglePlace = (name: string) => setAdded((a) => (a.includes(name) ? a.filter((n) => n !== name) : [...a, name]));
+  const togglePlace = (name: string) =>
+    setAdded((a) => (a.includes(name) ? a.filter((n) => n !== name) : [...a, name]));
   const plan = useMemo(
     () => Array.from({ length: days }, (_, i) => guide.days[i % guide.days.length]),
     [days, guide],
   );
   const text =
     `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${inr(total)} for ${people} traveller(s)` +
-    (addedPlaces.length ? ` (includes ${inr(addedPerPerson * people)} for added places)` : '') + `\n\n` +
+    (addedPlaces.length ? ` (includes ${inr(addedPerPerson * people)} for added places)` : '') + '\n\n' +
     plan
-      .map(
-        (d, i) =>
-          `Day ${i + 1}: ${d.title}\nMorning: ${d.morning}\nAfternoon: ${d.afternoon}\nEvening: ${d.evening}\nTransport: ${d.transport}\nFood: ${d.food}\nDay cost estimate: ${inr(d.cost)} per person, stay extra`,
-      )
+      .map((d, i) =>
+        `Day ${i + 1}: ${d.title}\nMorning: ${d.morning}\nAfternoon: ${d.afternoon}\nEvening: ${d.evening}\nTransport: ${d.transport}\nFood: ${d.food}\nDay cost estimate: ${inr(d.cost)} per person, stay extra`)
       .join('\n\n') +
     (addedPlaces.length
-      ? `\n\nYour added places:\n` + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : inr(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
+      ? '\n\nAdded places:\n' + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : inr(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
       : '') +
     `\n\nStay: ${tier === 'Budget' ? guide.stay.budget : guide.stay.comfort}\nFood: ${tier === 'Budget' ? guide.food.budget : guide.food.comfort}\nGetting around: ${guide.gettingAround}\nVisa: ${info.visa}\nAirport: ${info.airport}\nSIM: ${info.sim}\nEmergency: ${info.emergency}`;
+
   return (
     <div className="panel" id="planner">
       <div className="form">
         <div>
           <label htmlFor="city">City</label>
           <Select id="city" value={slug} onChange={(v) => { setSlug(v); setAdded([]); }} ariaLabel="City"
-            options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${inr(c.perDay)} a day` }))} />
+            options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${inr(c.perDay)}/day` }))} />
         </div>
         <div>
           <label htmlFor="days">Days: {days}</label>
@@ -64,9 +91,7 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
           <label>Style</label>
           <div className="seg">
             {['Budget', 'Comfort', 'Luxury'].map((t) => (
-              <button key={t} className={tier === t ? 'on' : ''} onClick={() => setTier(t)}>
-                {t}
-              </button>
+              <button key={t} className={tier === t ? 'on' : ''} onClick={() => setTier(t)}>{t}</button>
             ))}
           </div>
         </div>
@@ -79,13 +104,14 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
           </div>
         </div>
       </div>
+
       <div className="total">
-        <div><b>{inr(total)}</b><span>total estimate, {people} traveller{people > 1 ? 's' : ''}</span></div>
-        <div><b>{inr(perDay)}</b><span>per person, per day</span></div>
+        <div><b>{inr(total)}</b><span>total, {people} traveller{people > 1 ? 's' : ''}</span></div>
+        <div><b>{inr(perDay)}</b><span>per person / day</span></div>
         <div><b>{city.best}</b><span>best months</span></div>
       </div>
       {addedPlaces.length > 0 && (
-        <p className="meta">Base {inr(baseTotal)} + added places {inr(addedPerPerson * people)} ({inr(addedPerPerson)} per person, estimate) = {inr(total)}</p>
+        <p className="meta">Base {inr(baseTotal)} + places {inr(addedPerPerson * people)} = {inr(total)}</p>
       )}
       {parts.map(([k, v]) => (
         <div key={k}>
@@ -94,114 +120,106 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         </div>
       ))}
 
-      <h3 className="planhead">Your {days} days in {city.name}</h3>
-      <p className="meta">Real places, realistic day costs. Day cost is per person for entry, local transport and food. Stay is in the total above.</p>
+      <h3 className="planhead">{days} days in {city.name}</h3>
       <div>
         {plan.map((d, i) => (
-          <article className="daycard" key={i} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,230px),1fr))', gap: 16, alignItems: 'stretch' }}>
-            <div style={{ position: 'relative', minHeight: 180 }}>
+          <article className="daycard planday" key={i}>
+            <div className="dayimg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cityPlaces?.dayImages[i % (cityPlaces.dayImages.length || 1)] || city.img} alt={`${city.name} - ${d.title}`} loading="lazy"
+              <img
+                src={cityPlaces?.dayImages[i % (cityPlaces.dayImages.length || 1)] || city.img}
+                alt={`${city.name} - ${d.title}`}
+                loading="lazy"
                 onError={(e) => { const el = e.currentTarget; if (el.src !== city.img) el.src = city.img; }}
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12, display: 'block' }} />
-              <span className="tag" style={{ position: 'absolute', left: 10, bottom: 10 }}>Day {i + 1}</span>
+              />
+              <span className="tag">Day {i + 1}</span>
             </div>
-            <div style={{ minWidth: 0 }}>
-              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)} / day</span></div>
+            <div className="daybody">
+              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)}/day</span></div>
               <p><b>Morning.</b> {d.morning}</p>
               <p><b>Afternoon.</b> {d.afternoon}</p>
               <p><b>Evening.</b> {d.evening}</p>
-              <p className="meta">Transport: {d.transport}</p>
-              <p className="meta">Food: {d.food}</p>
+              <p className="meta">{d.transport} · {d.food}</p>
             </div>
           </article>
         ))}
       </div>
-      {days > guide.days.length && (
-        <p className="meta">Extra days repeat the best of the plan at a slower pace, or add a day trip. That is how real trips work.</p>
+      {days > guide.days.length && <p className="meta">Extra days repeat the best bits, slower.</p>}
+
+      {optional.length > 0 && (
+        <>
+          <h3 className="planhead">Add places</h3>
+          <label className="freerow">
+            <input type="checkbox" checked={freeFirst} onChange={(e) => setFreeFirst(e.target.checked)} />
+            <span>Free first</span>
+            <span className="meta">{optional.filter((pl) => pl.free).length} of {optional.length} free</span>
+          </label>
+          <div className="placegrid">
+            {optional.map((pl) => {
+              const on = added.includes(pl.name);
+              return (
+                <label key={pl.name} className={`placecard${on ? ' on' : ''}`}>
+                  <input type="checkbox" checked={on} onChange={() => togglePlace(pl.name)} aria-label={`Add ${pl.name}`} />
+                  <span>
+                    <b>{pl.name}</b>{' '}
+                    {pl.free ? <span className="tag">Free</span> : <span className="tag">{inr(pl.cost)} est.</span>}
+                    <span className="meta place-meta">{pl.time}</span>
+                    <span className="place-note">{pl.note}</span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          {addedPlaces.length > 0 && (
+            <p className="meta" style={{ marginTop: 12 }}>
+              Added: {addedPlaces.map((pl) => pl.name).join(', ')} · {inr(addedPerPerson)}/person
+            </p>
+          )}
+        </>
       )}
 
-      <h3 className="planhead">Add places in {city.name}</h3>
-      <p className="meta">Cheap travel is mostly free places plus one or two paid ones you actually care about. Tick a place to add it, the total above updates. Costs are per person estimates, entry only.</p>
-      <label style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '10px 0', cursor: 'pointer' }}>
-        <input type="checkbox" checked={freeFirst} onChange={(e) => setFreeFirst(e.target.checked)} />
-        <span>Free things first</span>
-        <span className="tag">Free</span>
-        <span className="meta">{optional.filter((pl) => pl.free).length} of {optional.length} places here cost nothing</span>
-      </label>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,230px),1fr))', gap: 12 }}>
-        {optional.map((pl) => {
-          const on = added.includes(pl.name);
-          return (
-            <label key={pl.name} className="daycard" style={{ display: 'block', cursor: 'pointer', margin: 0, outline: on ? '2px solid currentColor' : 'none' }}>
-              <span style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                <input type="checkbox" checked={on} onChange={() => togglePlace(pl.name)} aria-label={`Add ${pl.name}`} style={{ marginTop: 3 }} />
-                <span style={{ minWidth: 0 }}>
-                  <b>{pl.name}</b>{' '}
-                  {pl.free ? <span className="tag">Free</span> : <span className="tag">{inr(pl.cost)} est.</span>}
-                  <span className="meta" style={{ display: 'block' }}>{pl.time} · {pl.free ? 'no entry cost' : 'per person, estimate'}</span>
-                  <span style={{ display: 'block', marginTop: 4 }}>{pl.note}</span>
-                  <span className="meta" style={{ display: 'block', marginTop: 6 }}>{on ? 'Added, tap to remove' : 'Tap to add'}</span>
-                </span>
-              </span>
-            </label>
-          );
-        })}
-      </div>
-      {addedPlaces.length > 0 && (
-        <div style={{ marginTop: 16 }}>
-          <h4>Your added places</h4>
-          <ul style={{ margin: '8px 0', paddingLeft: 18 }}>
-            {addedPlaces.map((pl) => (
-              <li key={pl.name} style={{ marginBottom: 6 }}>
-                {pl.name} - {pl.free ? 'Free' : `${inr(pl.cost)} estimate per person`} · {pl.time}{' '}
-                <button type="button" className="btn ghost" style={{ padding: '2px 10px' }} onClick={() => togglePlace(pl.name)} aria-label={`Remove ${pl.name}`}>Remove</button>
-              </li>
-            ))}
-          </ul>
-          <p className="meta">Added places total: {inr(addedPerPerson)} per person, {inr(addedPerPerson * people)} for {people} traveller{people > 1 ? 's' : ''}. Included in the total and in copy/download.</p>
-        </div>
-      )}
-
-      <h3 className="planhead">Options in {city.name}</h3>
+      <h3 className="planhead">Stay and food</h3>
       <div className="cols">
         <div>
-          <p><b>Stay, budget.</b> {guide.stay.budget}</p>
-          <p><b>Stay, comfort.</b> {guide.stay.comfort}</p>
-          <table>
-            <tbody>
-              {info.lodging.map((l) => (
-                <tr key={l.type}><td>{l.type}<br /><span className="meta">{l.area}</span></td><td>{l.price}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <p><b>Budget stay.</b> {guide.stay.budget}</p>
+          <p><b>Comfort stay.</b> {guide.stay.comfort}</p>
+          {info.lodging.length > 0 && (
+            <table>
+              <tbody>
+                {info.lodging.map((l) => (
+                  <tr key={l.type}><td>{l.type}<br /><span className="meta">{l.area}</span></td><td>{l.price}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <StayRow city={city} />
         </div>
         <div>
-          <p><b>Food, budget.</b> {guide.food.budget}</p>
-          <p><b>Food, comfort.</b> {guide.food.comfort}</p>
-          <p><b>Where to eat.</b> {info.foodSpots}</p>
-          <p><b>Getting around.</b> {guide.gettingAround}</p>
-          <p><b>Transport pass.</b> {info.pass}</p>
+          <p><b>Budget food.</b> {guide.food.budget}</p>
+          <p><b>Comfort food.</b> {guide.food.comfort}</p>
+          <p><b>Where.</b> {info.foodSpots}</p>
+          <p><b>Around.</b> {guide.gettingAround}</p>
+          <p><b>Pass.</b> {info.pass}</p>
         </div>
       </div>
 
       <h3 className="planhead">Before you go</h3>
       <div className="cols">
         <div>
-          <p><b>Visa checklist.</b> {info.visa}</p>
-          <p><b>Airport to city.</b> {info.airport}</p>
-          <p><b>SIM and data.</b> {info.sim}</p>
+          <p><b>Visa.</b> {info.visa}</p>
+          <p><b>Airport.</b> {info.airport}</p>
+          <p><b>SIM.</b> {info.sim}</p>
         </div>
         <div>
-          <p><b>Packing.</b> {info.packing}</p>
-          <p><b>Emergency numbers.</b> {info.emergency}</p>
-          <p><b>Solo tip.</b> {city.solo}</p>
-          <p><b>Scam to skip.</b> {city.scam}</p>
+          <p><b>Pack.</b> {info.packing}</p>
+          <p><b>Emergency.</b> {info.emergency}</p>
+          <p><b>Solo.</b> {city.solo}</p>
+          <p><b>Scam.</b> {city.scam}</p>
         </div>
       </div>
 
-      <p style={{ marginTop: 22 }}>
-        <button className="btn" onClick={() => navigator.clipboard?.writeText(text)}>Copy itinerary</button>
+      <p className="plan-actions">
+        <button className="btn" onClick={() => navigator.clipboard?.writeText(text)}>Copy plan</button>
         <button className="btn ghost" onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = `${city.slug}-itinerary.txt`; a.click(); }}>Download</button>
       </p>
     </div>

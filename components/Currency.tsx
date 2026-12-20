@@ -2,22 +2,33 @@
 import { useEffect, useState } from 'react';
 import Select from '@/components/Select';
 
+// Units of each currency per 1 INR. VND, IDR, NPR, LKR and KHR are worth
+// less than a rupee, so these numbers are big, not small.
 const fallback: Record<string, number> = {
-  INR: 1, THB: 0.42, VND: 0.0034, IDR: 0.0053, NPR: 0.62, AED: 0.044,
-  SGD: 0.015, MYR: 0.047, LKR: 0.26, USD: 0.011, EUR: 0.010,
+  INR: 1, THB: 0.37, VND: 285, IDR: 188, NPR: 1.6, AED: 0.044,
+  SGD: 0.015, MYR: 0.047, LKR: 3.6, KHR: 46, USD: 0.011, EUR: 0.010,
 };
 
+// A live rate far from the saved one is bad data, not news. Keep the saved
+// rate for that currency and say so.
+function plausible(code: string, rate: unknown): rate is number {
+  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0) return false;
+  if (code === 'INR') return rate > 0.99 && rate < 1.01;
+  const base = fallback[code];
+  return base !== undefined && rate > base * 0.4 && rate < base * 2.5;
+}
+
 const thousand: [string, string][] = [
-  ['THB', 'Bangkok street food for two days'],
-  ['VND', 'Hanoi pho, coffee and a Grab ride'],
-  ['IDR', 'Bali warung meals and a scooter day'],
-  ['NPR', 'Kathmandu momos and a day of sights'],
-  ['LKR', 'Colombo train south plus lunch'],
+  ['THB', 'Bangkok food, two days'],
+  ['VND', 'Hanoi pho, coffee, Grab'],
+  ['IDR', 'Bali meals, scooter day'],
+  ['NPR', 'Kathmandu momos, sights'],
+  ['LKR', 'Colombo train, lunch'],
 ];
 
 export default function Currency() {
   const [rates, setRates] = useState(fallback);
-  const [live, setLive] = useState(false);
+  const [note, setNote] = useState('Saved rate');
   const [amt, setAmt] = useState(1000);
   const [from, setFrom] = useState('INR');
   const [to, setTo] = useState('THB');
@@ -26,10 +37,21 @@ export default function Currency() {
     fetch('https://open.er-api.com/v6/latest/INR')
       .then((r) => r.json())
       .then((d) => {
-        if (d?.rates) {
-          setRates({ ...fallback, ...d.rates });
-          setLive(true);
+        if (!d?.rates) return;
+        const next = { ...fallback };
+        let accepted = 0;
+        let rejected = 0;
+        for (const code of Object.keys(fallback)) {
+          if (plausible(code, d.rates[code])) {
+            next[code] = d.rates[code];
+            accepted += 1;
+          } else if (d.rates[code] !== undefined) {
+            rejected += 1;
+          }
         }
+        if (!accepted) return;
+        setRates(next);
+        setNote(rejected ? 'Live rate, some saved' : 'Live rate, updated daily');
       })
       .catch(() => {});
   }, []);
@@ -74,21 +96,13 @@ export default function Currency() {
             <b>
               {out.toLocaleString('en-IN', { maximumFractionDigits: 2 })} {to}
             </b>
-            <span>
-              {live
-                ? 'Live rate, updated daily'
-                : 'Saved rate, live rate could not load'}
-            </span>
+            <span>{note}</span>
           </div>
         </div>
 
         <div className="currency-right">
           <h3>₹1,000 becomes</h3>
-          <p>What a thousand rupees buys where it goes furthest.</p>
           <table>
-            <thead>
-              <tr><th>Amount</th><th>Where it goes</th></tr>
-            </thead>
             <tbody>
               {thousand.map(([c, w]) => (
                 <tr key={c}>
