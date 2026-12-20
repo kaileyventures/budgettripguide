@@ -26,13 +26,6 @@ export function Icon({ name }: { name: string }) {
   );
 }
 
-export function shortText(text: string, max = 86) {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  const sentence = clean.split(/(?<=[.!?])\s/)[0];
-  const pick = sentence.length >= 28 ? sentence : clean;
-  return pick.length > max ? `${pick.slice(0, max - 1).trim()}…` : pick;
-}
-
 export type InfoItem = { icon: string; label: string; text: string; chip?: string };
 
 export function InfoGrid({ items }: { items: InfoItem[] }) {
@@ -40,22 +33,11 @@ export function InfoGrid({ items }: { items: InfoItem[] }) {
     <div className="infogrid">
       {items.map((item) => (
         <article className="infocard" key={item.label}>
-          <span className="infoicon"><Icon name={item.icon} /></span>
-          <div>
-            <h4>{item.label}{item.chip && <span className="tag">{item.chip}</span>}</h4>
-            <p>{shortText(item.text)}</p>
-          </div>
+          <h4>{item.label}{item.chip && <span className="info-price">{item.chip}</span>}</h4>
+          <p>{item.text}</p>
         </article>
       ))}
     </div>
   );
 }
 
-export function Expandable({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <details className="expand">
-      <summary>{label}<span aria-hidden="true">+</span></summary>
-      <div className="expand-body">{children}</div>
-    </details>
-  );
-}

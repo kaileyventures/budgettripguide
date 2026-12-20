@@ -6,7 +6,7 @@ import { inr } from '@/lib/cities';
 
 type HeroCity = { slug: string; name: string; country: string; perDay: number; img: string };
 
-export default function HeroRotator({ cities, total }: { cities: HeroCity[]; total: number }) {
+export default function HeroRotator({ cities }: { cities: HeroCity[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const city = cities[active] ?? cities[0];
@@ -44,10 +44,6 @@ export default function HeroRotator({ cities, total }: { cities: HeroCity[]; tot
                 />
               </span>
             ))}
-          </span>
-          <span className="stamp">{total} cities priced</span>
-          <span className="hero-dots" aria-hidden="true">
-            {cities.map((c, i) => <i key={c.slug} className={i === active ? 'on' : ''} />)}
           </span>
         </span>
         <span className="ticket-stub" key={city.slug}>

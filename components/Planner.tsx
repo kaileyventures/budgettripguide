@@ -6,7 +6,7 @@ import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
 import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
-import { Expandable, Icon, InfoGrid, shortText } from '@/components/Visual';
+import { InfoGrid } from '@/components/Visual';
 import { FALLBACK_IMG } from '@/components/SafeImage';
 
 // New cities may land in lib/cities.ts before their guide does. Fall back
@@ -15,11 +15,11 @@ function fallbackGuide(city: (typeof cities)[number]): CityGuide {
   return {
     stay: { budget: `Hostels and guesthouses, about ${inr(city.stay)} a night.`, comfort: 'Private room, central area.' },
     food: { budget: `Local places, about ${inr(city.food)} a day.`, comfort: 'Sit-down restaurants.' },
-    gettingAround: 'Walk the centre, app cab for the rest.',
+    gettingAround: 'Check local transport after you arrive.',
     days: (city.days.length ? city.days : [city.blurb]).map((d) => ({
-      title: d, morning: d, afternoon: 'Slow afternoon, local food.',
-      evening: 'Sunset point, early night.', transport: 'Walk or app cab.',
-      food: 'Eat where locals queue.', cost: city.food + city.travel + city.act,
+      title: d, morning: d, afternoon: 'Free time.',
+      evening: 'Free time.', transport: 'Check local options.',
+      food: 'Local restaurants.', cost: city.food + city.travel + city.act,
     })),
   };
 }
@@ -31,7 +31,7 @@ const fallbackInfo: Practical = {
   emergency: 'Ask your stay for local numbers.',
 };
 
-export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
+export default function Planner({ initial = 'bangkok', compact = false }: { initial?: string; compact?: boolean }) {
   const [slug, setSlug] = useState(
     cities.some((c) => c.slug === initial) ? initial : cities[0].slug,
   );
@@ -137,39 +137,26 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
                 height={420}
                 onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = '1'; el.src = city.img; } else if (el.src !== FALLBACK_IMG) el.src = FALLBACK_IMG; }}
               />
-              <span className="tag">Day {i + 1}</span>
             </div>
             <div className="daybody">
-              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)}/day</span></div>
+              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="daycost">{inr(d.cost)}/day</span></div>
               <div className="timeline">
-                <p><Icon name="sun" /><span><b>Morning</b>{shortText(d.morning, 92)}</span></p>
-                <p><Icon name="camera" /><span><b>Afternoon</b>{shortText(d.afternoon, 92)}</span></p>
-                <p><Icon name="pin" /><span><b>Evening</b>{shortText(d.evening, 92)}</span></p>
+                <p><span><b>Morning</b>{d.morning}</span></p>
+                <p><span><b>Afternoon</b>{d.afternoon}</span></p>
+                <p><span><b>Evening</b>{d.evening}</span></p>
+                <p><span><b>Transport</b>{d.transport}</span></p>
+                <p><span><b>Food</b>{d.food}</span></p>
               </div>
-              <div className="chiprow">
-                <span className="chip"><Icon name="bus" />{shortText(d.transport, 54)}</span>
-                <span className="chip"><Icon name="food" />{shortText(d.food, 54)}</span>
-              </div>
-              <Expandable label="Full day">
-                <p><b>Morning.</b> {d.morning}</p>
-                <p><b>Afternoon.</b> {d.afternoon}</p>
-                <p><b>Evening.</b> {d.evening}</p>
-                <p><b>Transport.</b> {d.transport}</p>
-                <p><b>Food.</b> {d.food}</p>
-              </Expandable>
             </div>
           </article>
         ))}
       </div>
-      {days > guide.days.length && <p className="meta">Extra days repeat the best bits, slower.</p>}
+      {days > guide.days.length && <p className="meta">Days after day {guide.days.length} repeat earlier days.</p>}
 
       {optional.length > 0 && (
         <div className="addplaces">
           <div className="addplaces-head">
-            <div>
-              <h3 className="planhead">Add extra places</h3>
-              <p>Tap a place to add it to your plan and total.</p>
-            </div>
+            <h3 className="planhead">Add extra places</h3>
             <button type="button" className={`free-toggle${freeFirst ? ' on' : ''}`} aria-pressed={freeFirst} onClick={() => setFreeFirst(!freeFirst)}>
               Free first <span>{optional.filter((pl) => pl.free).length} free</span>
             </button>
@@ -189,11 +176,13 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
               );
             })}
           </div>
-          <div className={`added-bar${addedPlaces.length ? ' on' : ''}`} aria-live="polite">
-            {addedPlaces.length
-              ? <><b>{addedPlaces.length} added</b><span>{addedPlaces.map((pl) => pl.name).join(' · ')}</span><strong>+{inr(addedPerPerson * people)}</strong></>
-              : <><b>Nothing added yet</b><span>Free places are marked FREE.</span></>}
-          </div>
+          {addedPlaces.length > 0 && (
+            <div className="added-bar on" aria-live="polite">
+              <b>{addedPlaces.length} added</b>
+              <span>{addedPlaces.map((pl) => pl.name).join(' · ')}</span>
+              <strong>+{inr(addedPerPerson * people)}</strong>
+            </div>
+          )}
         </div>
       )}
 
@@ -208,7 +197,6 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         <div className="pricerows">
           {info.lodging.map((l) => (
             <div className="pricerow" key={l.type}>
-              <span className="infoicon"><Icon name="bed" /></span>
               <span className="pricerow-main"><b>{l.type}</b><small>{l.area}</small></span>
               <strong>{l.price}</strong>
             </div>
@@ -216,16 +204,13 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         </div>
       )}
       <StayRow city={city} />
-      <Expandable label="Food areas, transport and pass">
-        <p><b>Where to eat.</b> {info.foodSpots}</p>
-        <p><b>Getting around.</b> {guide.gettingAround}</p>
-        <p><b>Pass.</b> {info.pass}</p>
-        <p><b>Budget stay.</b> {guide.stay.budget}</p>
-        <p><b>Comfort stay.</b> {guide.stay.comfort}</p>
-        <p><b>Budget food.</b> {guide.food.budget}</p>
-        <p><b>Comfort food.</b> {guide.food.comfort}</p>
-      </Expandable>
+      <InfoGrid items={[
+        { icon: 'food', label: 'Where to eat', text: info.foodSpots },
+        { icon: 'bus', label: 'Getting around', text: guide.gettingAround },
+        { icon: 'ticket', label: 'Pass', text: info.pass },
+      ]} />
 
+      {!compact && (<>
       <h3 className="planhead">Before you go</h3>
       <InfoGrid items={[
         { icon: 'ticket', label: 'Visa', text: info.visa },
@@ -236,15 +221,7 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         { icon: 'user', label: 'Solo', text: city.solo },
         { icon: 'shield', label: 'Scam to skip', text: city.scam },
       ]} />
-      <Expandable label="Full before-you-go details">
-        <p><b>Visa.</b> {info.visa}</p>
-        <p><b>Airport.</b> {info.airport}</p>
-        <p><b>SIM.</b> {info.sim}</p>
-        <p><b>Pack.</b> {info.packing}</p>
-        <p><b>Emergency.</b> {info.emergency}</p>
-        <p><b>Solo.</b> {city.solo}</p>
-        <p><b>Scam.</b> {city.scam}</p>
-      </Expandable>
+      </>)}
 
       <p className="plan-actions">
         <button className="btn" onClick={() => navigator.clipboard?.writeText(text)}>Copy plan</button>

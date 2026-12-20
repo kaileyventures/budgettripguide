@@ -36,7 +36,7 @@ function UpdateCard({ u }: { u: TravelUpdate }) {
 
 export default function Updates() {
   const updates = useUpdates();
-  if (updates === null) return <p className="sub">Loading...</p>;
+  if (updates === null) return <p className="sub">Loading</p>;
   if (updates.length === 0) {
     return (
       <p className="sub">
@@ -51,7 +51,7 @@ export default function Updates() {
   return (
     <>
       <div className="updates">
-        {updates.slice(0, 6).map((u) => (
+        {updates.slice(0, 4).map((u) => (
           <UpdateCard key={`${u.country}-${u.source}-${u.link}`} u={u} />
         ))}
       </div>

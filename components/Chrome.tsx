@@ -69,8 +69,8 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
               <SafeImage src={c.img} alt={`${c.name}, ${c.country} budget trip guide`} width={800} height={520} sizes="(max-width: 760px) 96px, (max-width: 1200px) 33vw, 25vw" loading="lazy" />
               <div className="pad">
                 <h3>{c.name}</h3>
-                <div className="meta">{c.country}</div>
-                <div className="chiprow cardchips"><span className="chip bestchip">{c.best}</span>{c.hidden && <span className="chip gemchip">Hidden gem</span>}</div>
+                <div className="meta">{c.country} · {c.best}</div>
+                {c.hidden && <div className="chiprow cardchips"><span className="chip gemchip">Hidden gem</span></div>}
               </div>
               <div className="price">
                 <b>₹{c.perDay.toLocaleString('en-IN')}</b>
@@ -102,7 +102,7 @@ export function StayRow({ city }: { city: StayCity }) {
           </a>
         ))}
       </div>
-      <p className="meta">Pick Pay at property / No prepayment. Avoid prepaid.</p>
+      <p className="meta">Choose pay at property where offered.</p>
     </div>
   );
 }
@@ -118,11 +118,8 @@ export function Checklist() {
     'Insurance in phone',
   ];
   const [done, setDone] = useState<boolean[]>(Array(items.length).fill(false));
-  const n = done.filter(Boolean).length;
   return (
     <div>
-      <div className="meta">{n} of {items.length} ready</div>
-      <div className="bar"><i style={{ transform: `scaleX(${n / items.length})` }} /></div>
       <div className="check">
         {items.map((x, i) => (
           <label key={x}>

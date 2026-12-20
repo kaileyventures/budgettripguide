@@ -19,13 +19,6 @@ function plausible(code: string, rate: unknown): rate is number {
   return base !== undefined && rate > base * 0.4 && rate < base * 2.5;
 }
 
-const thousand: [string, string][] = [
-  ['THB', 'Bangkok food, two days'],
-  ['VND', 'Hanoi pho, coffee, Grab'],
-  ['IDR', 'Bali meals, scooter day'],
-  ['NPR', 'Kathmandu momos, sights'],
-  ['LKR', 'Colombo train, lunch'],
-];
 
 export default function Currency() {
   const [rates, setRates] = useState(fallback);
@@ -101,21 +94,6 @@ export default function Currency() {
           </div>
         </div>
 
-        <div className="currency-right">
-          <h3>₹1,000 becomes</h3>
-          <table>
-            <tbody>
-              {thousand.map(([c, w]) => (
-                <tr key={c}>
-                  <td>
-                    {(1000 * rates[c]).toLocaleString('en-IN', { maximumFractionDigits: 0 })} {c}
-                  </td>
-                  <td>{w}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
   );
