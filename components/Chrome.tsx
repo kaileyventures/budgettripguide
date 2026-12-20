@@ -68,12 +68,8 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
               <SafeImage src={c.img} alt={`${c.name}, ${c.country} budget trip guide`} width={800} height={520} sizes="(max-width: 760px) 96px, (max-width: 1200px) 33vw, 25vw" loading="lazy" />
               <div className="pad">
                 <h3>{c.name}</h3>
-                <div className="meta">
-                  {c.country}
-                  <span className="best"> · Best {c.best}</span>
-                  {c.hidden && <span className="tag gem">Hidden gem</span>}
-                </div>
-                <div className="chiprow cardchips"><span className="chip">{c.best}</span>{c.hidden && <span className="chip gemchip">Hidden gem</span>}</div>
+                <div className="meta">{c.country}</div>
+                <div className="chiprow cardchips"><span className="chip bestchip">{c.best}</span>{c.hidden && <span className="chip gemchip">Hidden gem</span>}</div>
               </div>
               <div className="price">
                 <b>₹{c.perDay.toLocaleString('en-IN')}</b>
