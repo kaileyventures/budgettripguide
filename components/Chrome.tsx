@@ -27,6 +27,7 @@ export function Header() {
           <Link href="/#cities">Cities</Link>
           <Link href="/#planner">Plan</Link>
           <Link href="/#currency">Currency</Link>
+          <Link href="/luxury">Luxury</Link>
           <Link href="/#solo">Solo</Link>
           <Link href="/#updates">Updates</Link>
         </nav>
