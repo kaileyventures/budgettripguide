@@ -80,13 +80,13 @@ export default function RootLayout({
         <main>{children}</main>
         <footer>
           <div className="wrap">
-            <div className="footgrid">
+            <div className="footgrid foot-top">
               <div className="footbrand">
                 <span className="foot-mark" aria-hidden="true">
                   <svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" strokeWidth="3"/><path d="M32 16l-4.5 11.5L16 32l4.5-11.5z" fill="currentColor"/></svg>
                 </span>
                 <div>
-                  <h2>Plan your next trip</h2>
+                  <h2>Your next trip<br />starts <span>here.</span></h2>
                   <Link className="foot-cta" href="/#planner">Plan a trip</Link>
                   <Link className="foot-cta" href="/#cities">Browse cities</Link>
                 </div>

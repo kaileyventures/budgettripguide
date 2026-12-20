@@ -55,29 +55,29 @@ export default function Home() {
   return (
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
-      <div className="hero2">
+      <div className="hero2 hero-jadoo">
         <div className="hero2-left">
-          <h1>Know the cost before you go.</h1>
-          <p className="lede">Daily budget for stay, food, local travel and sights in {cities.length} cities.</p>
-
-          <nav className="index" aria-label="City index">
+          <p className="hero-eyebrow">Budget trips, priced per day</p>
+          <h1>Travel more.<br />Spend <span className="hero-under">less</span>.</h1>
+          <p className="lede">Real daily costs for {cities.length} cities. Stay, food, travel, sights. No guesswork.</p>
+          <p className="hero2-cta">
+            <a className="btn hero-btn" href="#planner">Plan my trip</a>
+            <a className="hero-play" href="#cities"><span aria-hidden="true">→</span> Browse cities</a>
+          </p>
+          <nav className="hero-chips" aria-label="Popular cities">
             {index.map((c) => (
-              <Link key={c.slug} href={`/cities/${c.slug}`}>
-                <span className="index-name">{c.name}<small>{c.country}</small></span>
-                <span className="index-dots" aria-hidden="true" />
-                <span className="index-price"><Money amount={c.perDay} /><small>/day</small></span>
-              </Link>
+              <Link key={c.slug} href={`/cities/${c.slug}`}>{c.name} <b><Money amount={c.perDay} /></b></Link>
             ))}
           </nav>
-
           <PriceNote />
-          <p className="hero2-cta">
-            <a className="btn" href="#planner">Plan a trip</a>
-            <a className="textlink" href="#cities">All {cities.length} cities</a>
-          </p>
         </div>
-
-        <HeroRotator cities={heroCities} />
+        <div className="hero-visual">
+          <span className="hero-blob" aria-hidden="true" />
+          <span className="hero-plane p1" aria-hidden="true">✈</span>
+          <span className="hero-plane p2" aria-hidden="true">✈</span>
+          <SafeImage className="hero-traveller" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1080&q=80" alt="Traveller with a map planning a trip" width={1080} height={1200} sizes="(max-width:860px) 100vw, 44vw" priority fetchPriority="high" />
+          <HeroRotator cities={heroCities} />
+        </div>
       </div>
 
       <section id="cities">
