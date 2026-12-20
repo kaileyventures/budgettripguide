@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { cities, inr } from '@/lib/cities';
 import { guides } from '@/lib/itineraries';
 import { practical } from '@/lib/practical';
+import { places } from '@/lib/places';
 import Select from '@/components/Select';
 
 export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
@@ -10,6 +11,8 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
   const [days, setDays] = useState(5);
   const [tier, setTier] = useState('Budget');
   const [people, setPeople] = useState(1);
+  const [added, setAdded] = useState<string[]>([]);
+  const [freeFirst, setFreeFirst] = useState(true);
   const city = cities.find((c) => c.slug === slug)!;
   const guide = guides[slug];
   const info = practical[slug];
@@ -21,26 +24,36 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
     ['Activities', city.act],
   ] as const;
   const perDay = city.perDay * mult;
-  const total = perDay * days * people;
+  const cityPlaces = places[slug];
+  const optional = cityPlaces ? [...cityPlaces.places].sort((a, b) => (freeFirst ? Number(b.free) - Number(a.free) : 0)) : [];
+  const addedPlaces = optional.filter((pl) => added.includes(pl.name));
+  const addedPerPerson = addedPlaces.reduce((s, pl) => s + pl.cost, 0);
+  const baseTotal = perDay * days * people;
+  const total = baseTotal + addedPerPerson * people;
+  const togglePlace = (name: string) => setAdded((a) => (a.includes(name) ? a.filter((n) => n !== name) : [...a, name]));
   const plan = useMemo(
     () => Array.from({ length: days }, (_, i) => guide.days[i % guide.days.length]),
     [days, guide],
   );
   const text =
-    `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${inr(total)} for ${people} traveller(s)\n\n` +
+    `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${inr(total)} for ${people} traveller(s)` +
+    (addedPlaces.length ? ` (includes ${inr(addedPerPerson * people)} for added places)` : '') + `\n\n` +
     plan
       .map(
         (d, i) =>
           `Day ${i + 1}: ${d.title}\nMorning: ${d.morning}\nAfternoon: ${d.afternoon}\nEvening: ${d.evening}\nTransport: ${d.transport}\nFood: ${d.food}\nDay cost estimate: ${inr(d.cost)} per person, stay extra`,
       )
       .join('\n\n') +
+    (addedPlaces.length
+      ? `\n\nYour added places:\n` + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : inr(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
+      : '') +
     `\n\nStay: ${tier === 'Budget' ? guide.stay.budget : guide.stay.comfort}\nFood: ${tier === 'Budget' ? guide.food.budget : guide.food.comfort}\nGetting around: ${guide.gettingAround}\nVisa: ${info.visa}\nAirport: ${info.airport}\nSIM: ${info.sim}\nEmergency: ${info.emergency}`;
   return (
     <div className="panel" id="planner">
       <div className="form">
         <div>
           <label htmlFor="city">City</label>
-          <Select id="city" value={slug} onChange={setSlug} ariaLabel="City"
+          <Select id="city" value={slug} onChange={(v) => { setSlug(v); setAdded([]); }} ariaLabel="City"
             options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${inr(c.perDay)} a day` }))} />
         </div>
         <div>
@@ -71,6 +84,9 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
         <div><b>{inr(perDay)}</b><span>per person, per day</span></div>
         <div><b>{city.best}</b><span>best months</span></div>
       </div>
+      {addedPlaces.length > 0 && (
+        <p className="meta">Base {inr(baseTotal)} + added places {inr(addedPerPerson * people)} ({inr(addedPerPerson)} per person, estimate) = {inr(total)}</p>
+      )}
       {parts.map(([k, v]) => (
         <div key={k}>
           <div className="meta">{k} · {inr(v * mult * days * people)}</div>
@@ -82,18 +98,69 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
       <p className="meta">Real places, realistic day costs. Day cost is per person for entry, local transport and food. Stay is in the total above.</p>
       <div>
         {plan.map((d, i) => (
-          <article className="daycard" key={i}>
-            <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)} / day</span></div>
-            <p><b>Morning.</b> {d.morning}</p>
-            <p><b>Afternoon.</b> {d.afternoon}</p>
-            <p><b>Evening.</b> {d.evening}</p>
-            <p className="meta">Transport: {d.transport}</p>
-            <p className="meta">Food: {d.food}</p>
+          <article className="daycard" key={i} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,230px),1fr))', gap: 16, alignItems: 'stretch' }}>
+            <div style={{ position: 'relative', minHeight: 180 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cityPlaces?.dayImages[i % (cityPlaces.dayImages.length || 1)] || city.img} alt={`${city.name} - ${d.title}`} loading="lazy"
+                onError={(e) => { const el = e.currentTarget; if (el.src !== city.img) el.src = city.img; }}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12, display: 'block' }} />
+              <span className="tag" style={{ position: 'absolute', left: 10, bottom: 10 }}>Day {i + 1}</span>
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="tag">{inr(d.cost)} / day</span></div>
+              <p><b>Morning.</b> {d.morning}</p>
+              <p><b>Afternoon.</b> {d.afternoon}</p>
+              <p><b>Evening.</b> {d.evening}</p>
+              <p className="meta">Transport: {d.transport}</p>
+              <p className="meta">Food: {d.food}</p>
+            </div>
           </article>
         ))}
       </div>
       {days > guide.days.length && (
         <p className="meta">Extra days repeat the best of the plan at a slower pace, or add a day trip. That is how real trips work.</p>
+      )}
+
+      <h3 className="planhead">Add places in {city.name}</h3>
+      <p className="meta">Cheap travel is mostly free places plus one or two paid ones you actually care about. Tick a place to add it, the total above updates. Costs are per person estimates, entry only.</p>
+      <label style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '10px 0', cursor: 'pointer' }}>
+        <input type="checkbox" checked={freeFirst} onChange={(e) => setFreeFirst(e.target.checked)} />
+        <span>Free things first</span>
+        <span className="tag">Free</span>
+        <span className="meta">{optional.filter((pl) => pl.free).length} of {optional.length} places here cost nothing</span>
+      </label>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,230px),1fr))', gap: 12 }}>
+        {optional.map((pl) => {
+          const on = added.includes(pl.name);
+          return (
+            <label key={pl.name} className="daycard" style={{ display: 'block', cursor: 'pointer', margin: 0, outline: on ? '2px solid currentColor' : 'none' }}>
+              <span style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                <input type="checkbox" checked={on} onChange={() => togglePlace(pl.name)} aria-label={`Add ${pl.name}`} style={{ marginTop: 3 }} />
+                <span style={{ minWidth: 0 }}>
+                  <b>{pl.name}</b>{' '}
+                  {pl.free ? <span className="tag">Free</span> : <span className="tag">{inr(pl.cost)} est.</span>}
+                  <span className="meta" style={{ display: 'block' }}>{pl.time} · {pl.free ? 'no entry cost' : 'per person, estimate'}</span>
+                  <span style={{ display: 'block', marginTop: 4 }}>{pl.note}</span>
+                  <span className="meta" style={{ display: 'block', marginTop: 6 }}>{on ? 'Added, tap to remove' : 'Tap to add'}</span>
+                </span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      {addedPlaces.length > 0 && (
+        <div style={{ marginTop: 16 }}>
+          <h4>Your added places</h4>
+          <ul style={{ margin: '8px 0', paddingLeft: 18 }}>
+            {addedPlaces.map((pl) => (
+              <li key={pl.name} style={{ marginBottom: 6 }}>
+                {pl.name} - {pl.free ? 'Free' : `${inr(pl.cost)} estimate per person`} · {pl.time}{' '}
+                <button type="button" className="btn ghost" style={{ padding: '2px 10px' }} onClick={() => togglePlace(pl.name)} aria-label={`Remove ${pl.name}`}>Remove</button>
+              </li>
+            ))}
+          </ul>
+          <p className="meta">Added places total: {inr(addedPerPerson)} per person, {inr(addedPerPerson * people)} for {people} traveller{people > 1 ? 's' : ''}. Included in the total and in copy/download.</p>
+        </div>
       )}
 
       <h3 className="planhead">Options in {city.name}</h3>
