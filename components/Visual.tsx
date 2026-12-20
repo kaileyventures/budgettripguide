@@ -1,4 +1,7 @@
+'use client';
 import type { ReactNode } from 'react';
+import { useLocale } from '@/components/Locale';
+import { simText, visaLabel, visaText } from '@/lib/locale';
 
 const PATHS: Record<string, ReactNode> = {
   bed: <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3m18 3v-3M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" />,
@@ -26,17 +29,26 @@ export function Icon({ name }: { name: string }) {
   );
 }
 
-export type InfoItem = { icon: string; label: string; text: string; chip?: string };
+export type InfoItem = { icon: string; label: string; text: string; chip?: string; kind?: 'visa' | 'sim'; dest?: string };
 
 export function InfoGrid({ items }: { items: InfoItem[] }) {
+  const { home, text } = useLocale();
   return (
     <div className="infogrid">
-      {items.map((item) => (
-        <article className="infocard" key={item.label}>
-          <h4>{item.label}{item.chip && <span className="info-price">{item.chip}</span>}</h4>
-          <p>{item.text}</p>
-        </article>
-      ))}
+      {items.map((item) => {
+        const label = item.kind === 'visa' ? visaLabel(home) : item.label;
+        const body = item.kind === 'visa' && item.dest
+          ? visaText(home, item.dest, item.text)
+          : item.kind === 'sim' && item.dest
+            ? simText(home, item.dest, item.text)
+            : item.text;
+        return (
+          <article className="infocard" key={item.label}>
+            <h4>{label}{item.chip && <span className="info-price">{text(item.chip)}</span>}</h4>
+            <p>{text(body)}</p>
+          </article>
+        );
+      })}
     </div>
   );
 }

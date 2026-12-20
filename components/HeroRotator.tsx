@@ -2,13 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import SafeImage from '@/components/SafeImage';
-import { inr } from '@/lib/cities';
+import { useLocale } from '@/components/Locale';
 
 type HeroCity = { slug: string; name: string; country: string; perDay: number; img: string };
 
 export default function HeroRotator({ cities }: { cities: HeroCity[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { money } = useLocale();
   const city = cities[active] ?? cities[0];
 
   useEffect(() => {
@@ -27,14 +28,14 @@ export default function HeroRotator({ cities }: { cities: HeroCity[] }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <Link href={`/cities/${city.slug}`} aria-label={`${city.name}, ${inr(city.perDay)} a day`}>
+      <Link href={`/cities/${city.slug}`} aria-label={`${city.name}, ${money(city.perDay)} a day`}>
         <span className="ticket-photo">
           <span className="ph" data-parallax="0.035">
             {cities.map((c, i) => (
               <span key={c.slug} className={`hero-slide${i === active ? ' on' : ''}`} aria-hidden={i !== active}>
                 <SafeImage
                   src={c.img}
-                  alt={i === active ? `${c.name}, ${c.country}, budget trip at ${inr(c.perDay)} a day` : ''}
+                  alt={i === active ? `${c.name}, ${c.country}, budget trip at ${money(c.perDay)} a day` : ''}
                   sizes="(max-width: 760px) 100vw, 42vw"
                   fetchPriority={i === 0 ? 'high' : 'auto'}
                   width={1080}
@@ -48,7 +49,7 @@ export default function HeroRotator({ cities }: { cities: HeroCity[] }) {
         </span>
         <span className="ticket-stub" key={city.slug}>
           <span><b>{city.name}</b>, {city.country}</span>
-          <span>{inr(city.perDay)} a day</span>
+          <span>{money(city.perDay)} a day</span>
         </span>
       </Link>
       <div className="hero-pick" role="group" aria-label="Hero city">

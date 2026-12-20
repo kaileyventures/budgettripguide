@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { TravelUpdate } from '@/lib/updates';
 import { formatDate } from '@/lib/updates';
+import { useLocale } from '@/components/Locale';
 
 function useUpdates() {
   const [updates, setUpdates] = useState<TravelUpdate[] | null>(null);
@@ -35,6 +36,7 @@ function UpdateCard({ u }: { u: TravelUpdate }) {
 }
 
 export default function Updates() {
+  const { home } = useLocale();
   const updates = useUpdates();
   if (updates === null) return <p className="sub">Loading</p>;
   if (updates.length === 0) {
@@ -56,7 +58,9 @@ export default function Updates() {
         ))}
       </div>
       <p className="meta updates-note">
-        Official UK, US and Canada advice. Indian passport rules can differ.
+        {home.code === 'IN'
+          ? 'Official UK, US and Canada advice. Indian passport rules can differ.'
+          : `Official UK, US and Canada advice. ${home.name} passport rules can differ.`}
       </p>
     </>
   );

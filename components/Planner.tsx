@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { cities, inr } from '@/lib/cities';
+import { cities } from '@/lib/cities';
 import { guides, type CityGuide } from '@/lib/itineraries';
 import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
@@ -8,13 +8,15 @@ import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
 import { InfoGrid } from '@/components/Visual';
 import { FALLBACK_IMG } from '@/components/SafeImage';
+import { useLocale } from '@/components/Locale';
+import { simText, visaText } from '@/lib/locale';
 
 // New cities may land in lib/cities.ts before their guide does. Fall back
 // to the short day list on the city itself instead of crashing.
 function fallbackGuide(city: (typeof cities)[number]): CityGuide {
   return {
-    stay: { budget: `Hostels and guesthouses, about ${inr(city.stay)} a night.`, comfort: 'Private room, central area.' },
-    food: { budget: `Local places, about ${inr(city.food)} a day.`, comfort: 'Sit-down restaurants.' },
+    stay: { budget: `Hostels and guesthouses, about ₹${city.stay.toLocaleString('en-IN')} a night.`, comfort: 'Private room, central area.' },
+    food: { budget: `Local places, about ₹${city.food.toLocaleString('en-IN')} a day.`, comfort: 'Sit-down restaurants.' },
     gettingAround: 'Check local transport after you arrive.',
     days: (city.days.length ? city.days : [city.blurb]).map((d) => ({
       title: d, morning: d, afternoon: 'Free time.',
@@ -32,6 +34,7 @@ const fallbackInfo: Practical = {
 };
 
 export default function Planner({ initial = 'bangkok', compact = false }: { initial?: string; compact?: boolean }) {
+  const { home, money, text: convert } = useLocale();
   const [slug, setSlug] = useState(
     cities.some((c) => c.slug === initial) ? initial : cities[0].slug,
   );
@@ -66,16 +69,16 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
     [days, guide],
   );
   const text =
-    `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${inr(total)} for ${people} traveller(s)` +
-    (addedPlaces.length ? ` (includes ${inr(addedPerPerson * people)} for added places)` : '') + '\n\n' +
+    `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${money(total)} for ${people} traveller(s)` +
+    (addedPlaces.length ? ` (includes ${money(addedPerPerson * people)} for added places)` : '') + '\n\n' +
     plan
       .map((d, i) =>
-        `Day ${i + 1}: ${d.title}\nMorning: ${d.morning}\nAfternoon: ${d.afternoon}\nEvening: ${d.evening}\nTransport: ${d.transport}\nFood: ${d.food}\nDay cost estimate: ${inr(d.cost)} per person, stay extra`)
+        `Day ${i + 1}: ${d.title}\nMorning: ${convert(d.morning)}\nAfternoon: ${convert(d.afternoon)}\nEvening: ${convert(d.evening)}\nTransport: ${convert(d.transport)}\nFood: ${convert(d.food)}\nDay cost estimate: ${money(d.cost)} per person, stay extra`)
       .join('\n\n') +
     (addedPlaces.length
-      ? '\n\nAdded places:\n' + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : inr(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
+      ? '\n\nAdded places:\n' + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : money(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
       : '') +
-    `\n\nStay: ${tier === 'Budget' ? guide.stay.budget : guide.stay.comfort}\nFood: ${tier === 'Budget' ? guide.food.budget : guide.food.comfort}\nGetting around: ${guide.gettingAround}\nVisa: ${info.visa}\nAirport: ${info.airport}\nSIM: ${info.sim}\nEmergency: ${info.emergency}`;
+    `\n\nStay: ${convert(tier === 'Budget' ? guide.stay.budget : guide.stay.comfort)}\nFood: ${convert(tier === 'Budget' ? guide.food.budget : guide.food.comfort)}\nGetting around: ${convert(guide.gettingAround)}\nVisa: ${convert(visaText(home, city.country, info.visa))}\nAirport: ${convert(info.airport)}\nSIM: ${convert(simText(home, city.country, info.sim))}\nEmergency: ${convert(info.emergency)}`;
 
   return (
     <div className="panel" id="planner">
@@ -83,7 +86,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
         <div>
           <label htmlFor="city">City</label>
           <Select id="city" value={slug} onChange={(v) => { setSlug(v); setAdded([]); }} ariaLabel="City"
-            options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${inr(c.perDay)}/day` }))} />
+            options={cities.map((c) => ({ value: c.slug, label: `${c.name}, ${c.country}`, hint: `${money(c.perDay)}/day` }))} />
         </div>
         <div>
           <label htmlFor="days">Days: {days}</label>
@@ -108,16 +111,16 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
       </div>
 
       <div className="total">
-        <div><b>{inr(total)}</b><span>total, {people} traveller{people > 1 ? 's' : ''}</span></div>
-        <div><b>{inr(perDay)}</b><span>per person / day</span></div>
+        <div><b>{money(total)}</b><span>total, {people} traveller{people > 1 ? 's' : ''}</span></div>
+        <div><b>{money(perDay)}</b><span>per person / day</span></div>
         <div><b>{city.best}</b><span>best months</span></div>
       </div>
       {addedPlaces.length > 0 && (
-        <p className="meta">Base {inr(baseTotal)} + places {inr(addedPerPerson * people)} = {inr(total)}</p>
+        <p className="meta">Base {money(baseTotal)} + places {money(addedPerPerson * people)} = {money(total)}</p>
       )}
       {parts.map(([k, v]) => (
         <div key={k}>
-          <div className="meta">{k} · {inr(v * mult * days * people)}</div>
+          <div className="meta">{k} · {money(v * mult * days * people)}</div>
           <div className="bar"><i style={{ transform: `scaleX(${v / city.perDay})` }} /></div>
         </div>
       ))}
@@ -139,13 +142,13 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
               />
             </div>
             <div className="daybody">
-              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="daycost">{inr(d.cost)}/day</span></div>
+              <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="daycost">{money(d.cost)}/day</span></div>
               <div className="timeline">
-                <p><span><b>Morning</b>{d.morning}</span></p>
-                <p><span><b>Afternoon</b>{d.afternoon}</span></p>
-                <p><span><b>Evening</b>{d.evening}</span></p>
-                <p><span><b>Transport</b>{d.transport}</span></p>
-                <p><span><b>Food</b>{d.food}</span></p>
+                <p><span><b>Morning</b>{convert(d.morning)}</span></p>
+                <p><span><b>Afternoon</b>{convert(d.afternoon)}</span></p>
+                <p><span><b>Evening</b>{convert(d.evening)}</span></p>
+                <p><span><b>Transport</b>{convert(d.transport)}</span></p>
+                <p><span><b>Food</b>{convert(d.food)}</span></p>
               </div>
             </div>
           </article>
@@ -171,7 +174,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
                     <b>{pl.name}</b>
                     <small>{pl.time}</small>
                   </span>
-                  <span className={`place-price${pl.free ? ' free' : ''}`}>{pl.free ? 'FREE' : inr(pl.cost)}</span>
+                  <span className={`place-price${pl.free ? ' free' : ''}`}>{pl.free ? 'FREE' : money(pl.cost)}</span>
                 </button>
               );
             })}
@@ -180,7 +183,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
             <div className="added-bar on" aria-live="polite">
               <b>{addedPlaces.length} added</b>
               <span>{addedPlaces.map((pl) => pl.name).join(' · ')}</span>
-              <strong>+{inr(addedPerPerson * people)}</strong>
+              <strong>+{money(addedPerPerson * people)}</strong>
             </div>
           )}
         </div>
@@ -188,9 +191,9 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
 
       <h3 className="planhead">Stay and food</h3>
       <InfoGrid items={[
-        { icon: 'bed', label: 'Budget stay', text: guide.stay.budget, chip: `${inr(city.stay)}/night` },
+        { icon: 'bed', label: 'Budget stay', text: guide.stay.budget, chip: `${money(city.stay)}/night` },
         { icon: 'bed', label: 'Comfort stay', text: guide.stay.comfort },
-        { icon: 'food', label: 'Budget food', text: guide.food.budget, chip: `${inr(city.food)}/day` },
+        { icon: 'food', label: 'Budget food', text: guide.food.budget, chip: `${money(city.food)}/day` },
         { icon: 'food', label: 'Comfort food', text: guide.food.comfort },
       ]} />
       {info.lodging.length > 0 && (
@@ -198,7 +201,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
           {info.lodging.map((l) => (
             <div className="pricerow" key={l.type}>
               <span className="pricerow-main"><b>{l.type}</b><small>{l.area}</small></span>
-              <strong>{l.price}</strong>
+              <strong>{convert(l.price)}</strong>
             </div>
           ))}
         </div>
@@ -213,9 +216,9 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
       {!compact && (<>
       <h3 className="planhead">Before you go</h3>
       <InfoGrid items={[
-        { icon: 'ticket', label: 'Visa', text: info.visa },
+        { icon: 'ticket', label: 'Visa', text: info.visa, kind: 'visa' as const, dest: city.country },
         { icon: 'plane', label: 'Airport', text: info.airport },
-        { icon: 'phone', label: 'SIM', text: info.sim },
+        { icon: 'phone', label: 'SIM', text: info.sim, kind: 'sim' as const, dest: city.country },
         { icon: 'bag', label: 'Pack', text: info.packing },
         { icon: 'alert', label: 'Emergency', text: info.emergency },
         { icon: 'user', label: 'Solo', text: city.solo },

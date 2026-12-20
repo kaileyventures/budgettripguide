@@ -1,54 +1,27 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Select from '@/components/Select';
+import { useLocale } from '@/components/Locale';
+import { FALLBACK_RATES } from '@/lib/locale';
 
-// Units of each currency per 1 INR. VND, IDR, NPR, LKR and KHR are worth
-// less than a rupee, so these numbers are big, not small.
-const fallback: Record<string, number> = {
-  INR: 1, THB: 0.37, VND: 285, IDR: 188, NPR: 1.6, AED: 0.044,
-  SGD: 0.015, MYR: 0.047, LKR: 3.6, KHR: 46, USD: 0.011, EUR: 0.010,
-  LAK: 245, GEL: 0.030, KZT: 5.6, MAD: 0.11,
-};
-
-// A live rate far from the saved one is bad data, not news. Keep the saved
-// rate for that currency and say so.
-function plausible(code: string, rate: unknown): rate is number {
-  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0) return false;
-  if (code === 'INR') return rate > 0.99 && rate < 1.01;
-  const base = fallback[code];
-  return base !== undefined && rate > base * 0.4 && rate < base * 2.5;
-}
-
+const fallback = FALLBACK_RATES;
 
 export default function Currency() {
-  const [rates, setRates] = useState(fallback);
-  const [note, setNote] = useState('Saved rate');
+  const { home, rates, liveRates } = useLocale();
+  const note = liveRates ? 'Live rate, updated daily' : 'Saved rate';
   const [amt, setAmt] = useState(1000);
   const [from, setFrom] = useState('INR');
   const [to, setTo] = useState('THB');
+  const [touched, setTouched] = useState(false);
 
+  // Start from the visitor's own currency until they change it themselves.
   useEffect(() => {
-    fetch('https://open.er-api.com/v6/latest/INR')
-      .then((r) => r.json())
-      .then((d) => {
-        if (!d?.rates) return;
-        const next = { ...fallback };
-        let accepted = 0;
-        let rejected = 0;
-        for (const code of Object.keys(fallback)) {
-          if (plausible(code, d.rates[code])) {
-            next[code] = d.rates[code];
-            accepted += 1;
-          } else if (d.rates[code] !== undefined) {
-            rejected += 1;
-          }
-        }
-        if (!accepted) return;
-        setRates(next);
-        setNote(rejected ? 'Live rate, some saved' : 'Live rate, updated daily');
-      })
-      .catch(() => {});
-  }, []);
+    if (!touched && fallback[home.currency] !== undefined) {
+      setFrom(home.currency);
+      setAmt(home.currency === 'INR' ? 1000 : 100);
+      if (home.currency === 'THB') setTo('INR');
+    }
+  }, [home.currency, touched]);
 
   const out = amt * (rates[to] / rates[from]);
   const options = Object.keys(fallback).map((c) => ({ value: c, label: c }));
@@ -70,25 +43,25 @@ export default function Currency() {
             <div className="currency-row">
               <div>
                 <label htmlFor="from">From</label>
-                <Select id="from" value={from} onChange={setFrom} ariaLabel="From currency" options={options} />
+                <Select id="from" value={from} onChange={(v) => { setTouched(true); setFrom(v); }} ariaLabel="From currency" options={options} />
               </div>
               <button
                 type="button"
                 className="btn ghost"
                 aria-label="Swap currencies"
-                onClick={() => { setFrom(to); setTo(from); }}
+                onClick={() => { setTouched(true); setFrom(to); setTo(from); }}
               >
                 Swap
               </button>
               <div>
                 <label htmlFor="to">To</label>
-                <Select id="to" value={to} onChange={setTo} ariaLabel="To currency" options={options} />
+                <Select id="to" value={to} onChange={(v) => { setTouched(true); setTo(v); }} ariaLabel="To currency" options={options} />
               </div>
             </div>
           </div>
           <div className="currency-out">
             <b>
-              {out.toLocaleString('en-IN', { maximumFractionDigits: 2 })} {to}
+              {out.toLocaleString(home.locale, { maximumFractionDigits: 2 })} {to}
             </b>
             <span>{note}</span>
           </div>

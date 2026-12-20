@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SafeImage from '@/components/SafeImage';
 import { useEffect, useState } from 'react';
 import { stayLinks, type StayCity } from '@/lib/stay';
+import { HomeSwitcher, useLocale } from '@/components/Locale';
 
 export function Header() {
   const [dark, setDark] = useState(false);
@@ -29,6 +30,7 @@ export function Header() {
           <Link href="/#solo">Solo</Link>
           <Link href="/#updates">Updates</Link>
         </nav>
+        <HomeSwitcher />
         <button className="toggle" onClick={flip} aria-label="Toggle theme">
           {dark ? 'Light' : 'Dark'}
         </button>
@@ -46,6 +48,7 @@ type GridCity = {
 const FILTERS = ['All', 'India', 'International', 'Hidden gems', 'Luxury'];
 
 export function CityGrid({ cities }: { cities: GridCity[] }) {
+  const { money } = useLocale();
   const [f, setF] = useState('All');
   const [showAll, setShowAll] = useState(false);
   const list = cities.filter((c) =>
@@ -73,9 +76,9 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
                 {c.hidden && <div className="chiprow cardchips"><span className="chip gemchip">Hidden gem</span></div>}
               </div>
               <div className="price">
-                <b>₹{c.perDay.toLocaleString('en-IN')}</b>
+                <b>{money(c.perDay)}</b>
                 <span> a day</span>
-                <span className="price3"> · 3 days ₹{(c.perDay * 3).toLocaleString('en-IN')}</span>
+                <span className="price3"> · 3 days {money(c.perDay * 3)}</span>
               </div>
             </Link>
           </article>
@@ -92,10 +95,11 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
 }
 
 export function StayRow({ city }: { city: StayCity }) {
+  const { home } = useLocale();
   return (
     <div className="stayrow">
       <div className="staylinks">
-        {stayLinks(city).map((l) => (
+        {stayLinks(city, home).map((l) => (
           <a key={l.name} href={l.href} target="_blank" rel="noreferrer">
             <b>{l.name}</b>
             <span>{l.note} · Check price</span>
