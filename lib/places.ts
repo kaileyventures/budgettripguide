@@ -231,4 +231,92 @@ export const places: Record<string, CityPlaces> = {
       paid('Flying Ravana zipline', 2500, '1 hr', 'Optional thrill estimate, skip it and the trip loses nothing.'),
     ],
   },
+  "luang-prabang": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Kuang_Si_Falls_and_a_turquoise_water_pool_in_Luang_Prabang_province_Laos.jpg/1280px-Kuang_Si_Falls_and_a_turquoise_water_pool_in_Luang_Prabang_province_Laos.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mount_Phou_Si_from_the_Mekong.jpg/1280px-Mount_Phou_Si_from_the_Mekong.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pak-Ou-Caves-2017.jpg/1280px-Pak-Ou-Caves-2017.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/1280px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg"],
+    places: [
+      f("Mount Phou Si sunset", "1 hr", "Small entry sometimes charged, view is the point."),
+      f("Night market walk", "2 hrs", "Free to browse, dinner extra."),
+      f("Mekong riverfront", "1 hr", "Sunset benches and cafes."),
+      paid("Wat Xieng Thong", 250, "45 mins", "Entry estimate, finest temple in town."),
+      paid("Kuang Si Falls", 900, "Half day", "Shared van plus entry estimate."),
+      paid("Pak Ou shared boat", 1200, "Half day", "Boat estimate, agree total first."),
+    ],
+  },
+  "yogyakarta": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Borobudur_Sunrise_and_Stupa_2009-06-30.jpg/1280px-Borobudur_Sunrise_and_Stupa_2009-06-30.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg/1280px-Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Malioboro_Street%2C_Yogyakarta.JPG/1280px-Malioboro_Street%2C_Yogyakarta.JPG", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/1280px-Tower_in_Taman_Sari%2C_2014-05-19.jpg"],
+    places: [
+      f("Malioboro night walk", "2 hrs", "Street food and buskers, free to walk."),
+      f("Prawirotaman lanes", "1 hr", "Cafes and murals, spend only on coffee."),
+      f("Tugu Monument", "20 mins", "City landmark photo stop."),
+      paid("Taman Sari", 350, "1 hr", "Entry estimate for the water castle."),
+      paid("Prambanan entry", 1400, "2-3 hrs", "Foreigner entry estimate, go early."),
+      paid("Borobudur sunrise tour", 2200, "Half day", "Shared tour estimate, entry rules change."),
+    ],
+  },
+  "da-lat": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/1280px-Xuan_Huong_Lake_11.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/HangNgaCrazyHouse1.jpg/1280px-HangNgaCrazyHouse1.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Golden_Valley_in_morning_fog.jpg/1280px-Golden_Valley_in_morning_fog.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Da_Lat_night.jpg/1280px-Da_Lat_night.jpg"],
+    places: [
+      f("Xuan Huong Lake loop", "1 hr", "Free lake walk, best early."),
+      f("Da Lat night market", "2 hrs", "Free to walk, dinner extra."),
+      f("Cathedral lanes", "30 mins", "Pink church and hill streets."),
+      paid("Crazy House", 300, "1 hr", "Entry estimate, go at opening."),
+      paid("Datanla alpine coaster", 700, "1-2 hrs", "Ticket estimate, queue grows fast."),
+      paid("Lang Biang viewpoint", 600, "Half day", "Shared jeep or tour estimate."),
+    ],
+  },
+  "pokhara": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pokhara_Valley.jpg/1280px-Pokhara_Valley.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Phewa_lake%2C_Pokhara.jpg/1280px-Phewa_lake%2C_Pokhara.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sunset_flying_above_Himalayas.jpg/1280px-Sunset_flying_above_Himalayas.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Buddha_statue_shanti_stupa.jpg/1280px-Buddha_statue_shanti_stupa.jpg"],
+    places: [
+      f("Lakeside sunset walk", "1 hr", "Free lake path views."),
+      f("Tal Barahi temple", "45 mins", "Temple free, boat extra."),
+      f("Sarangkot sunrise", "2 hrs", "Viewpoint free, taxi extra."),
+      paid("Phewa Lake boat", 700, "1 hr", "Boat estimate by hour and route."),
+      paid("Davis Falls", 100, "30 mins", "Small entry estimate."),
+      paid("Paragliding", 6500, "1 hr", "Licensed flight estimate with photos extra."),
+    ],
+  },
+  "sigiriya": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Sigiriya.jpg/1280px-Sigiriya.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Dambulla-buddhastupa.jpg/1280px-Dambulla-buddhastupa.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Birds_at_the_Minneriya-Giritale_National_Park.jpg/1280px-Birds_at_the_Minneriya-Giritale_National_Park.jpg"],
+    places: [
+      f("Village lake sunset", "1 hr", "Free jungle light, mosquito repellent needed."),
+      f("Sigiriya water gardens view", "30 mins", "Outside views are free, fortress ticket extra."),
+      f("Dambulla market walk", "45 mins", "Free local market stop."),
+      paid("Pidurangala climb", 600, "2 hrs", "Entry estimate, sunrise is best."),
+      paid("Sigiriya fortress", 3200, "3 hrs", "Foreigner ticket estimate, go early."),
+      paid("Minneriya shared safari", 4500, "Half day", "Jeep plus entry estimate, season decides park."),
+    ],
+  },
+  "tbilisi": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg/1280px-View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tbilisi_IMG_8846_1920.jpg/1280px-Tbilisi_IMG_8846_1920.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Fortress_and_Old_Town_of_Tbilisi_at_dusk%2C_Tbilisi%2C_Georgia.jpg/1280px-Fortress_and_Old_Town_of_Tbilisi_at_dusk%2C_Tbilisi%2C_Georgia.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Photos_taken_during_HGN_workshop_in_Tbilisi_in_May_2024_5.jpg/1280px-Photos_taken_during_HGN_workshop_in_Tbilisi_in_May_2024_5.jpg"],
+    places: [
+      f("Old town balcony lanes", "2 hrs", "Free, best in morning light."),
+      f("Bridge of Peace", "30 mins", "Free river crossing, pretty at dusk."),
+      f("Narikala fortress", "1 hr", "Fortress grounds free, cable car extra."),
+      paid("Cable car to Narikala", 250, "30 mins", "Return ticket estimate with metro card."),
+      paid("Sulphur bath private room", 1800, "1 hr", "Room estimate, book ahead on weekends."),
+      paid("Mtatsminda funicular", 500, "1 hr", "Return estimate for sunset views."),
+    ],
+  },
+  "almaty": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Big_Almaty_Lake_in_the_Trans-Ili_Alatau_Mountains%2C_Kazakhstan.jpg/1280px-Big_Almaty_Lake_in_the_Trans-Ili_Alatau_Mountains%2C_Kazakhstan.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Almaty_K%C3%B6k_T%C3%B6be.jpg/1280px-Almaty_K%C3%B6k_T%C3%B6be.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Charyn_Canyon%2C_Kazakhstan_03.jpg/1280px-Charyn_Canyon%2C_Kazakhstan_03.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Zenkov_cathedral.jpg/1280px-Zenkov_cathedral.jpg"],
+    places: [
+      f("Panfilov Park", "1 hr", "Free park and cathedral exterior."),
+      f("Green Bazaar", "1 hr", "Free to browse, tasting extra."),
+      f("Arbat evening walk", "1 hr", "Free pedestrian street."),
+      paid("Kok Tobe cable car", 900, "1 hr", "Return ticket estimate at sunset."),
+      paid("Big Almaty Lake shared tour", 3200, "Half day", "Shared tour estimate, confirm permits."),
+      paid("Charyn Canyon shared tour", 4200, "Full day", "Long day tour estimate."),
+    ],
+  },
+  "chefchaouen": {
+    dayImages: ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg/1280px-Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Blue_Alley_at_Chefchaouen_-_panoramio.jpg/1280px-Blue_Alley_at_Chefchaouen_-_panoramio.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Ras_El_Maa.jpg/1280px-Ras_El_Maa.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kasbah-de-chefchaouen-with-rif-mountains-in-chefchaouen.jpg/1280px-Kasbah-de-chefchaouen-with-rif-mountains-in-chefchaouen.jpg"],
+    places: [
+      f("Blue medina lanes", "2 hrs", "Free early morning, respect residents."),
+      f("Spanish Mosque sunset", "1 hr", "Free hill view over blue roofs."),
+      f("Ras El Maa spring", "45 mins", "Free river spot at medina edge."),
+      paid("Kasbah museum", 250, "45 mins", "Entry estimate with garden."),
+      paid("Akchour grand taxi", 1200, "Half day", "Return taxi estimate, agree seats first."),
+      paid("Medina hammam", 900, "1 hr", "Local hammam estimate, bring toiletries."),
+    ],
+  },
 };

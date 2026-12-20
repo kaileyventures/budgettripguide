@@ -38,6 +38,10 @@ const COUNTRIES: { country: string; slug: string; usName: string }[] = [
   { country: 'Malaysia', slug: 'malaysia', usName: 'Malaysia' },
   { country: 'Sri Lanka', slug: 'sri-lanka', usName: 'Sri Lanka' },
   { country: 'Cambodia', slug: 'cambodia', usName: 'Cambodia' },
+  { country: 'Laos', slug: 'laos', usName: 'Laos' },
+  { country: 'Georgia', slug: 'georgia', usName: 'Georgia' },
+  { country: 'Kazakhstan', slug: 'kazakhstan', usName: 'Kazakhstan' },
+  { country: 'Morocco', slug: 'morocco', usName: 'Morocco' },
 ];
 
 const MAX_PER_COUNTRY = 3;

@@ -357,4 +357,92 @@ export const guides: Record<string, CityGuide> = {
       { title: 'Ravana Falls and Demodara', morning: 'Tuk tuk to Ravana Falls, swim only where locals do and water is calm.', afternoon: 'Demodara railway loop viewpoint, train spirals under itself.', evening: 'Train onward or last Ella evening.', transport: 'Tuk tuk circuit ₹900-1,400 agreed first.', food: 'Bakery short eats, rice and curry lunch.', cost: 1300 },
     ],
   },
+  "luang-prabang": {
+    stay: { budget: "Hostel near the night market ₹700-1,100 a night. Guesthouse room ₹1,400-2,400.", comfort: "Mekong-view boutique hotel ₹4,000-8,000 a night." },
+    food: { budget: "Night market buffet and noodle shops ₹250-450 a meal.", comfort: "Riverfront Lao dinner ₹1,100-1,800 for two." },
+    gettingAround: "Walk the peninsula. Shared vans to Kuang Si, boats on the Mekong, bicycles for temples.",
+    days: [
+      { title: "Old town and Phou Si", morning: "Wat Xieng Thong and quiet temple lanes before heat.", afternoon: "Royal Palace Museum and a Mekong cafe.", evening: "Climb Mount Phou Si for sunset over both rivers.", transport: "Walking all day.", food: "Khao soi Lao lunch, night market dinner.", cost: 950 },
+      { title: "Kuang Si Falls", morning: "Shared van early to Kuang Si, swim in turquoise pools.", afternoon: "Bear rescue centre and lower pools, slow lunch near the falls.", evening: "Back for the night market.", transport: "Shared van return ₹700-1,000.", food: "Packed snacks, market buffet dinner.", cost: 1400 },
+      { title: "Mekong to Pak Ou", morning: "Slow boat up the Mekong past villages.", afternoon: "Pak Ou Caves with thousands of Buddha statues.", evening: "Sunset drink by the river.", transport: "Shared boat ₹900-1,400, agree total first.", food: "Boat snacks, Lao barbecue dinner.", cost: 1500 },
+      { title: "Alms and waterfalls", morning: "Watch dawn alms quietly from a distance, no flash photos.", afternoon: "Tad Sae falls in wet season or a cooking class.", evening: "Last Mekong sunset.", transport: "Walk plus shared tuk tuk ₹500-800.", food: "Morning market breakfast, noodle soup dinner.", cost: 1200 },
+    ],
+  },
+  "yogyakarta": {
+    stay: { budget: "Hostel near Malioboro or Prawirotaman ₹600-1,100 a night. Guesthouse ₹1,200-2,200.", comfort: "Boutique hotel near the Kraton ₹3,500-7,000 a night." },
+    food: { budget: "Gudeg stalls and angkringan ₹150-350 a meal.", comfort: "Cafe dinner in Prawirotaman ₹900-1,500 for two." },
+    gettingAround: "Grab and Gojek bikes, Trans Jogja buses, trains to Prambanan side. Borobudur needs an early shared tour or bus.",
+    days: [
+      { title: "Borobudur dawn", morning: "Leave before dawn for Borobudur sunrise views from the temple area.", afternoon: "Village lanes and Pawon and Mendut temples nearby.", evening: "Rest, then Malioboro street food.", transport: "Shared sunrise tour ₹1,500-2,500 with entry extra sometimes.", food: "Packed breakfast, gudeg dinner.", cost: 1900 },
+      { title: "Prambanan temples", morning: "Train or Grab to Prambanan early, Hindu temple towers.", afternoon: "Sewu temple in the same complex, quieter.", evening: "Ramayana ballet on show nights or cafe evening.", transport: "Train plus Grab ₹400-700, entry paid separately.", food: "Local warung lunch, angkringan dinner.", cost: 1600 },
+      { title: "Sultan city", morning: "Kraton palace and Taman Sari water castle.", afternoon: "Street art lanes and Prawirotaman cafes.", evening: "Malioboro night walk.", transport: "Grab bikes ₹100-250 a hop.", food: "Bakpia snacks, sate dinner.", cost: 900 },
+      { title: "Cave or volcano view", morning: "Jomblang Cave light shaft tour, book ahead, or Pindul cave tubing.", afternoon: "Rest and souvenir stop at Beringharjo market.", evening: "Last cafe night.", transport: "Shared tour ₹1,800-3,000 depending on cave.", food: "Tour lunch sometimes included, confirm.", cost: 2100 },
+    ],
+  },
+  "da-lat": {
+    stay: { budget: "Hostel near the market ₹500-900 a night. Hotel room ₹1,100-2,000.", comfort: "Pine-view boutique hotel ₹3,000-6,000 a night." },
+    food: { budget: "Night market and banh can stalls ₹200-400 a meal.", comfort: "Cafe brunch and hotpot dinner ₹900-1,500 for two." },
+    gettingAround: "Walk the lake and market. Grab bikes for hills. Scooter only with licence, roads are steep.",
+    days: [
+      { title: "Lake and market", morning: "Xuan Huong Lake loop in cool morning air.", afternoon: "Da Lat market and cathedral lanes.", evening: "Night market food crawl.", transport: "Walking all day.", food: "Banh can breakfast, night market dinner.", cost: 800 },
+      { title: "Crazy House", morning: "Hang Nga Crazy House early for photos without crowds.", afternoon: "Flower garden and old railway station.", evening: "Cafe with a valley view.", transport: "Grab hops ₹150-300 each.", food: "Avocado ice cream, hotpot dinner.", cost: 1100 },
+      { title: "Datanla coaster", morning: "Alpine coaster down to Datanla waterfall.", afternoon: "Truc Lam monastery and cable car views if clear.", evening: "Lake sunset.", transport: "Grab return ₹500-800, coaster ticket extra.", food: "Strawberry snacks, noodle dinner.", cost: 1300 },
+      { title: "Cloud morning", morning: "Lang Biang or a cloud-hunting viewpoint at dawn with a shared tour.", afternoon: "Coffee farm stop, buy beans not a showroom tour.", evening: "Last night market round.", transport: "Shared tour ₹900-1,500.", food: "Coffee breakfast, market dinner.", cost: 1400 },
+    ],
+  },
+  "pokhara": {
+    stay: { budget: "Hostel in Lakeside ₹500-900 a night. Guesthouse room ₹1,100-2,000.", comfort: "Lake-view boutique hotel ₹3,500-7,000 a night." },
+    food: { budget: "Thakali sets and momo shops ₹250-450 a meal.", comfort: "Lakeside cafe dinner ₹1,000-1,700 for two." },
+    gettingAround: "Walk Lakeside. Taxis to Sarangkot and Peace Pagoda trailheads. Boats on Phewa Lake.",
+    days: [
+      { title: "Phewa Lake", morning: "Boat to Tal Barahi temple on the lake.", afternoon: "Lakeside cafes and bookshops.", evening: "Sunset from the lake path.", transport: "Boat hire ₹500-900 shared or private by hour.", food: "Momos lunch, thakali dinner.", cost: 1100 },
+      { title: "Sarangkot sunrise", morning: "Taxi before dawn to Sarangkot for Annapurna sunrise.", afternoon: "Paragliding only with licensed operator, or slow breakfast back in Lakeside.", evening: "Lake evening.", transport: "Taxi return ₹900-1,400 agreed first.", food: "Cafe brunch, Nepali dinner.", cost: 1300 },
+      { title: "Peace Pagoda", morning: "Boat across the lake and hike to World Peace Pagoda.", afternoon: "Pumdikot Shiva statue viewpoint if energy allows.", evening: "Rest by the lake.", transport: "Boat plus taxi ₹700-1,100.", food: "Packed snacks, lakeside dinner.", cost: 1100 },
+      { title: "Falls and caves", morning: "Davis Falls and Gupteshwor Cave across the road.", afternoon: "International Mountain Museum.", evening: "Last Lakeside evening.", transport: "Taxi circuit ₹700-1,100.", food: "Bakery snacks, momo dinner.", cost: 1000 },
+    ],
+  },
+  "sigiriya": {
+    stay: { budget: "Hostel or homestay near Pidurangala ₹700-1,200 a night. Guesthouse ₹1,500-2,800.", comfort: "Jungle boutique hotel ₹5,000-10,000 a night." },
+    food: { budget: "Rice and curry shops ₹300-550 a meal.", comfort: "Homestay dinner ₹800-1,300 for two." },
+    gettingAround: "Tuk tuk between Sigiriya, Pidurangala and Dambulla. Shared jeeps for Minneriya. Buses on the main road.",
+    days: [
+      { title: "Pidurangala dawn", morning: "Climb Pidurangala before sunrise for Sigiriya rock in first light.", afternoon: "Rest, pool or hammock through midday heat.", evening: "Village lake sunset.", transport: "Tuk tuk return ₹500-800.", food: "Hoppers breakfast, rice and curry dinner.", cost: 1000 },
+      { title: "Sigiriya fortress", morning: "Sigiriya rock early, frescoes, mirror wall and summit ruins.", afternoon: "Museum and water gardens on the way out.", evening: "Quiet homestay evening.", transport: "Tuk tuk ₹300-500, foreigner ticket is the big cost.", food: "Fruit stalls, home dinner.", cost: 3200 },
+      { title: "Dambulla caves", morning: "Bus or tuk tuk to Dambulla cave temple.", afternoon: "Golden Temple below and local market.", evening: "Back before dark.", transport: "Bus ₹100-200 or tuk tuk ₹900-1,300 return.", food: "Short eats lunch, curry dinner.", cost: 1200 },
+      { title: "Elephant safari", morning: "Minneriya or Kaudulla safari by shared jeep, season decides the park.", afternoon: "Rest and pack.", evening: "Last jungle sunset.", transport: "Shared jeep plus entry ₹3,500-5,500 per person estimate.", food: "Packed snacks, big dinner.", cost: 4500 },
+    ],
+  },
+  "tbilisi": {
+    stay: { budget: "Hostel in old town or Fabrika ₹900-1,500 a night. Guesthouse room ₹1,800-3,200.", comfort: "Boutique hotel in Sololaki ₹5,000-10,000 a night." },
+    food: { budget: "Khinkali and khachapuri places ₹400-700 a meal.", comfort: "Georgian dinner with wine ₹1,800-3,000 for two." },
+    gettingAround: "Metro, buses and Bolt rides. Cable car to Narikala, funicular to Mtatsminda.",
+    days: [
+      { title: "Old town balconies", morning: "Abanotubani sulphur domes and old town lanes.", afternoon: "Cable car to Narikala fortress and Mother of Georgia.", evening: "Bridge of Peace at blue hour.", transport: "Metro and cable car ₹300-500.", food: "Khinkali lunch, khachapuri dinner.", cost: 1400 },
+      { title: "Sulphur baths", morning: "Book a private sulphur bath room for an hour.", afternoon: "Botanical garden waterfall behind the baths.", evening: "Wine bar in Sololaki.", transport: "Walking, bath room paid separately.", food: "Bakery breakfast, Georgian dinner.", cost: 2200 },
+      { title: "Mtatsminda sunset", morning: "Rustaveli Avenue museums and parliament building.", afternoon: "Funicular up Mtatsminda for city views.", evening: "Dinner back in old town.", transport: "Metro plus funicular ₹400-700.", food: "Churchkhela snacks, mtsvadi dinner.", cost: 1500 },
+      { title: "Chronicle of Georgia", morning: "Metro and taxi to Chronicle of Georgia pillars above Tbilisi Sea.", afternoon: "Fabrika courtyard cafes and shops.", evening: "Last old town evening.", transport: "Bolt return ₹700-1,100.", food: "Cafe brunch, khinkali dinner.", cost: 1300 },
+    ],
+  },
+  "almaty": {
+    stay: { budget: "Hostel near Arbat or Panfilov ₹1,000-1,700 a night. Hotel room ₹2,200-4,000.", comfort: "Mountain-view boutique hotel ₹6,000-12,000 a night." },
+    food: { budget: "Lagman, plov and samsa places ₹450-800 a meal.", comfort: "Georgian or Kazakh dinner ₹2,000-3,500 for two." },
+    gettingAround: "Metro, buses and Yandex Go. Big Almaty Lake and Charyn need shared tours or a driver, permits and road rules change.",
+    days: [
+      { title: "City and Kok Tobe", morning: "Panfilov Park and Ascension Cathedral.", afternoon: "Green Bazaar for dried fruit and nuts.", evening: "Kok Tobe cable car at sunset.", transport: "Metro plus cable car ₹600-900.", food: "Samsa lunch, lagman dinner.", cost: 1600 },
+      { title: "Big Almaty Lake", morning: "Shared tour or driver to Big Almaty Lake turquoise water.", afternoon: "Alma-Arasan gorge stop if the tour includes it.", evening: "Rest in the city.", transport: "Shared tour ₹2,500-4,000, confirm permits and return.", food: "Packed snacks, plov dinner.", cost: 3600 },
+      { title: "Charyn Canyon", morning: "Long shared tour to Charyn Canyon red rock valley.", afternoon: "Walk the Valley of Castles trail.", evening: "Late return, light dinner.", transport: "Shared tour ₹3,000-5,000, full day.", food: "Tour lunch sometimes included, confirm.", cost: 4600 },
+      { title: "Medeu and Shymbulak", morning: "Bus or taxi to Medeu ice rink.", afternoon: "Cable car to Shymbulak mountain views, snow season or green slopes.", evening: "Arbat evening walk.", transport: "Bus plus cable car ₹1,200-2,000.", food: "Cafe brunch, Kazakh dinner.", cost: 2400 },
+    ],
+  },
+  "chefchaouen": {
+    stay: { budget: "Hostel in the medina ₹900-1,500 a night. Riad room ₹1,800-3,400.", comfort: "Boutique riad with terrace ₹5,000-10,000 a night." },
+    food: { budget: "Tagine and harira places ₹450-800 a meal.", comfort: "Terrace dinner in Outa el Hammam ₹1,800-3,000 for two." },
+    gettingAround: "Walk the medina. CTM or Supratours bus from Tangier, Fes or Tetouan. Grand taxi for Akchour.",
+    days: [
+      { title: "Blue lanes early", morning: "Walk blue medina lanes before day-trip crowds.", afternoon: "Kasbah museum and garden.", evening: "Outa el Hammam square tea.", transport: "Walking all day.", food: "Msemen breakfast, tagine dinner.", cost: 1300 },
+      { title: "Ras El Maa sunset", morning: "Ras El Maa spring and river cafes.", afternoon: "Climb to Spanish Mosque for sunset over blue roofs.", evening: "Medina dinner.", transport: "Walking, steep path.", food: "Orange juice, couscous dinner.", cost: 1100 },
+      { title: "Akchour waterfalls", morning: "Grand taxi to Akchour, hike to waterfalls and God Bridge trail.", afternoon: "Swim in cold pools if weather is warm.", evening: "Back to Chefchaouen by evening.", transport: "Grand taxi return ₹900-1,500 shared or private by seat.", food: "Packed snacks, harira dinner.", cost: 1800 },
+      { title: "Slow medina", morning: "Souks for woven blankets and leather, bargain calmly.", afternoon: "Rooftop cafe and mountain views.", evening: "Last blue hour photos.", transport: "Walking all day.", food: "Bakery breakfast, final tagine.", cost: 1200 },
+    ],
+  },
 };
