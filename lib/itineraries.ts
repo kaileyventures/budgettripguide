@@ -221,4 +221,140 @@ export const guides: Record<string, CityGuide> = {
       { title: 'Mount Lavinia', morning: 'Beach morning in Mount Lavinia, swim only where locals swim.', afternoon: 'Back to Colombo, souvenir shopping at Barefoot or Laksala.', evening: 'Last dinner near Galle Face, pack.', transport: 'Train or PickMe ₹300-600.', food: 'Beach cafe lunch, kottu dinner.', cost: 1400 },
     ],
   },
+  bundi: {
+    stay: {
+      budget: 'Guesthouse in the old town below the palace ₹600-1,100 a night. Dorm beds are rare here.',
+      comfort: 'Haveli hotel with a palace view ₹2,000-4,000 a night.',
+    },
+    food: {
+      budget: 'Thali and kachori places near Sadar Bazaar ₹120-220 a meal.',
+      comfort: 'Rooftop cafe near the palace, Rajasthani thali ₹500-800 for two.',
+    },
+    gettingAround: 'Walk the old town. Auto ₹50-100 for the stepwell and lake side. Bus to Kota for trains onward.',
+    days: [
+      { title: 'Garh Palace and Chitrashala', morning: 'Climb to Garh Palace early. Chitrashala murals are the highlight, go slow.', afternoon: 'Blue lanes below the palace, chai stops, rest in the heat.', evening: 'Nawal Sagar lake at dusk, palace reflected in the water.', transport: 'Walking all day, auto back ₹50 if tired.', food: 'Kachori breakfast, thali lunch near Sadar Bazaar.', cost: 650 },
+      { title: 'Taragarh Fort', morning: 'Walk up to Taragarh Fort before it gets hot. Carry water, path is rough.', afternoon: 'Rest, then old town bazaars for miniature paintings and bangles.', evening: 'Sunset from the fort side or a rooftop in town.', transport: 'Walking, auto to the fort base ₹60-100.', food: 'Dal baati at a local dhaba, lassi after.', cost: 600 },
+      { title: 'Stepwells of Bundi', morning: 'Raniji ki Baori, the big carved stepwell, best in morning light.', afternoon: 'Nagar Sagar Kund twin stepwells and the old city gates.', evening: 'Market walk, sweets from the old town shops.', transport: 'Auto circuit ₹200-300, or walk between wells.', food: 'Street chaat dinner, keep small notes.', cost: 550 },
+      { title: 'Sukh Mahal and Jait Sagar', morning: 'Auto out to Sukh Mahal palace on Jait Sagar lake.', afternoon: 'Phool Sagar side lanes, slow afternoon, pack.', evening: 'Last rooftop dinner facing the palace.', transport: 'Auto return to Sukh Mahal ₹250-350 agreed first.', food: 'Thali lunch, rooftop dinner.', cost: 700 },
+    ],
+  },
+  orchha: {
+    stay: {
+      budget: 'Guesthouse near Ram Raja Temple ₹500-1,000 a night.',
+      comfort: 'Heritage hotel by the Betwa river ₹2,500-5,000 a night.',
+    },
+    food: {
+      budget: 'Dhabas on the main road, thali ₹120-200 a meal.',
+      comfort: 'River-view restaurant dinner ₹600-1,000 for two.',
+    },
+    gettingAround: 'Everything central is walkable. Cycle hire ₹100-200 a day for the river side. Auto to Jhansi station ₹300-450 agreed first.',
+    days: [
+      { title: 'Palaces of the fort complex', morning: 'Jahangir Mahal first, then Raja Mahal murals next door.', afternoon: 'Rai Praveen Mahal and the fort gardens, rest after.', evening: 'Betwa river bank as the light drops.', transport: 'Walking, cycle if you hired one.', food: 'Paratha breakfast, thali lunch on the main road.', cost: 600 },
+      { title: 'Temples in town', morning: 'Ram Raja Temple for morning aarti, dress modestly.', afternoon: 'Chaturbhuj Temple, climb for the town view if open.', evening: 'Main road bazaar, chai and snacks.', transport: 'Walking all day.', food: 'Samosa and jalebi from the temple road stalls.', cost: 450 },
+      { title: 'Cenotaphs and the Betwa', morning: 'Cycle to the Bundela cenotaphs on the Betwa bank.', afternoon: 'Shaded riverbank, birdwatching, slow lunch.', evening: 'Sunset behind the chhatris, best photo of the trip.', transport: 'Cycle hire ₹100-200, or walk 20 minutes.', food: 'Dhaba lunch, light dinner in town.', cost: 500 },
+      { title: 'Lakshmi Narayan Temple', morning: 'Walk out to Lakshmi Narayan Temple for the frescoes.', afternoon: 'Phool Bagh gardens, pack, last bazaar round.', evening: 'Auto to Jhansi for an evening train, or one more river sunset.', transport: 'Auto to Jhansi ₹300-450, agree before boarding.', food: 'Thali lunch, train snacks from the bazaar.', cost: 650 },
+    ],
+  },
+  majuli: {
+    stay: {
+      budget: 'Homestay or bamboo cottage near Garamur ₹700-1,200 a night, often with meals.',
+      comfort: 'Riverside resort cottage ₹2,500-4,500 a night.',
+    },
+    food: {
+      budget: 'Assamese thali at homestays and Garamur eateries ₹150-300 a meal.',
+      comfort: 'Homestay fish curry dinner, pay the family rate, ₹400-700 for two.',
+    },
+    gettingAround: 'Cycle hire ₹150-250 a day is the island transport. Shared autos on main roads. Ferries set the schedule, check times a day ahead.',
+    days: [
+      { title: 'Ferry in and island lanes', morning: 'Shared ferry from Nimati Ghat near Jorhat to Majuli. Sit outside, river is huge.', afternoon: 'Check in, hire a cycle, ride the bamboo bridge and paddy lanes.', evening: 'Sunset over the Brahmaputra from the embankment.', transport: 'Ferry ₹50-100 a person, auto to homestay ₹150-300.', food: 'Homestay Assamese thali dinner.', cost: 700 },
+      { title: 'Satra day', morning: 'Auniati Satra, museum of old artefacts, ask before photos.', afternoon: 'Garmur Satra and its prayer hall, monks may explain the routine.', evening: 'Village walk near Garamur, early dinner.', transport: 'Cycle between satras, shared auto if raining.', food: 'Rice, dal, local greens and fish if offered.', cost: 600 },
+      { title: 'Masks and pottery', morning: 'Samaguri Satra mask makers, watch a mask take shape.', afternoon: 'Salmora pottery village if your host can arrange it.', evening: 'Cultural performance at a satra if one is on, ask locally.', transport: 'Cycle or homestay-arranged auto ₹400-600 for the circuit.', food: 'Pitha snacks with tea, thali dinner.', cost: 800 },
+      { title: 'Mishing village and ferry out', morning: 'Stilt houses in a Mishing village, rice beer only if offered politely.', afternoon: 'Pack, cycle to the ghat with time to spare.', evening: 'Ferry back to Nimati Ghat, onward to Jorhat.', transport: 'Ferry ₹50-100, shared auto to Jorhat town.', food: 'Early homestay breakfast, snacks on the ferry.', cost: 650 },
+    ],
+  },
+  ziro: {
+    stay: {
+      budget: 'Homestay in Hong or Hari village ₹800-1,400 a night, meals extra or included, confirm.',
+      comfort: 'Cottage stay in the valley ₹3,000-5,500 a night.',
+    },
+    food: {
+      budget: 'Homestay meals and Ziro town eateries ₹200-350 a meal.',
+      comfort: 'Cafe dinner in Hapoli, momos and local rice dishes ₹700-1,100 for two.',
+    },
+    gettingAround: 'Walk between Apatani villages. Shared taxis in Hapoli town. Private cab for Talley side ₹2,000-3,000 a day, book via homestay.',
+    days: [
+      { title: 'Hong village and paddy fields', morning: 'Walk Hong village lanes with your host or a local guide. Ask before photos of elders.', afternoon: 'Paddy-cum-fish fields, the Apatani farming system up close.', evening: 'Homestay dinner, early night, valley gets cold.', transport: 'Walking, taxi back to Hapoli ₹200-300 if needed.', food: 'Rice, boiled greens, smoked pork or veg thali at the homestay.', cost: 800 },
+      { title: 'Hari and Bamin villages', morning: 'Village-to-village walk, bamboo groves and old houses.', afternoon: 'Local market in Hapoli, woven shawls and cane work.', evening: 'Cafe stop in town, sunset over the fields.', transport: 'Shared taxi hops ₹50-100, mostly walking.', food: 'Momos lunch in Hapoli, homestay dinner.', cost: 750 },
+      { title: 'Kardo forest and Shivlinga', morning: 'Drive to Kardo, walk to the natural Shivlinga in the forest.', afternoon: 'Pine ridges and valley viewpoints on the way back.', evening: 'Rest at the homestay, pack warm layers.', transport: 'Taxi circuit ₹1,200-1,800 agreed first.', food: 'Packed lunch or town eatery, early dinner.', cost: 1100 },
+      { title: 'Talley edge or slow valley day', morning: 'Talley Valley needs permits and a guide, arrange a day ahead. Otherwise a slow paddy walk.', afternoon: 'Souvenir stop, confirm shared sumo timing for departure.', evening: 'Last homestay dinner.', transport: 'Guide and cab if Talley, else walking.', food: 'Homestay meals all day.', cost: 1200 },
+    ],
+  },
+  pai: {
+    stay: {
+      budget: 'Hostel dorm near Walking Street ₹600-1,000 a night. Bungalow room ₹1,200-2,000.',
+      comfort: 'Riverside resort room ₹3,000-6,000 a night.',
+    },
+    food: {
+      budget: 'Night market stalls and local rice shops ₹200-400 a meal.',
+      comfort: 'Cafe brunch and a riverside dinner ₹1,000-1,600 for two.',
+    },
+    gettingAround: 'Walk the town. Scooter ₹500-800 a day only with a licence and helmet. Shared tours from hostels for canyon and springs.',
+    days: [
+      { title: 'Town and river slow start', morning: 'Cafe breakfast, walk the Pai river bamboo bridges.', afternoon: 'Wat Klang in town, then a massage or pool hour.', evening: 'Walking Street night market for dinner, go hungry.', transport: 'Walking all day.', food: 'Khao soi lunch, night market grazing dinner.', cost: 1100 },
+      { title: 'Pai Canyon sunset', morning: 'Slow morning, coffee, book the sunset trip.', afternoon: 'Memorial Bridge and the land split farm if on a shared tour.', evening: 'Pai Canyon ridges at sunset. Narrow paths, proper shoes.', transport: 'Shared tour ₹600-1,000, or scooter with licence.', food: 'Shan noodles lunch, market dinner.', cost: 1300 },
+      { title: 'Hot springs and waterfall', morning: 'Tha Pai hot springs early, before tour groups. Entry is paid, carry swimwear.', afternoon: 'Mor Paeng waterfall for a cold dip if water is flowing.', evening: 'Reggae bars or a quiet riverside dinner.', transport: 'Shared tour or scooter circuit ₹500-900.', food: 'Fruit shake stops, pad thai dinner.', cost: 1400 },
+      { title: 'Temple viewpoint', morning: 'Climb to Wat Phra That Mae Yen, big white Buddha above town.', afternoon: 'Kho Ku So bamboo bridge over rice fields.', evening: 'Last night market round, book the minivan out.', transport: 'Scooter or shared taxi ₹400-700 for the circuit.', food: 'Cafe breakfast, night market dinner.', cost: 1200 },
+    ],
+  },
+  kampot: {
+    stay: {
+      budget: 'Hostel dorm near the riverfront ₹500-900 a night. Guesthouse room ₹1,200-2,000.',
+      comfort: 'Boutique hotel in a colonial shophouse ₹3,500-6,500 a night.',
+    },
+    food: {
+      budget: 'Local rice shops and market stalls ₹250-450 a meal, paid in dollars or riel.',
+      comfort: 'Riverfront restaurant, pepper crab or amok ₹1,200-2,000 for two.',
+    },
+    gettingAround: 'Walk the old town. Bicycle ₹250-400 a day. Tuk tuk day circuit ₹1,500-2,500 agreed with stops listed first.',
+    days: [
+      { title: 'Old town and riverfront', morning: 'Colonial shophouse lanes, old market, durian roundabout photo.', afternoon: 'Riverfront cafe, watch fishing boats on the Praek Tuek Chhu.', evening: 'Sunset boat on the river if shared seats are going.', transport: 'Walking, boat ₹600-1,000 shared.', food: 'Noodle soup breakfast, riverfront dinner.', cost: 1100 },
+      { title: 'Pepper and salt', morning: 'Pepper farm tour, taste green, black and red Kampot pepper.', afternoon: 'Salt fields on the Kep road, bright white pans in dry season.', evening: 'Back to town, night market snacks.', transport: 'Tuk tuk or shared tour ₹1,200-2,000 for the circuit.', food: 'Farm cafe lunch, market dinner.', cost: 1400 },
+      { title: 'Bokor hill station', morning: 'Drive up Bokor mountain, old church and abandoned casino hotel in the mist.', afternoon: 'Waterfall stop on the way down if flowing, viewpoints over the coast.', evening: 'Rest, riverfront dinner.', transport: 'Shared tour ₹1,500-2,500, road is long and winding.', food: 'Packed snacks, big dinner back in town.', cost: 1800 },
+      { title: 'Kep side trip', morning: 'Bus or tuk tuk to Kep, crab market by the sea.', afternoon: 'Kep beach and the old villas, swim if weather is calm.', evening: 'Back to Kampot, last riverfront evening.', transport: 'Shared bus or tuk tuk return ₹800-1,400.', food: 'Crab with Kampot pepper at the market, agree price first.', cost: 1500 },
+    ],
+  },
+  'ninh-binh': {
+    stay: {
+      budget: 'Hostel or homestay in Tam Coc ₹600-1,100 a night, cycle often included.',
+      comfort: 'Boutique homestay with pool in Tam Coc ₹2,800-5,000 a night.',
+    },
+    food: {
+      budget: 'Local pho and rice shops in Tam Coc ₹200-400 a meal.',
+      comfort: 'Goat meat and crispy rice, the local speciality, ₹900-1,500 for two.',
+    },
+    gettingAround: 'Cycle Tam Coc and Bich Dong free on homestay bikes. Grab or taxi to Trang An and Hoa Lu. Train station is in Ninh Binh city.',
+    days: [
+      { title: 'Trang An boat caves', morning: 'Trang An boat route early, rowers take you through cave after cave.', afternoon: 'Rest at the homestay, cycle the rice field lanes.', evening: 'Tam Coc main street dinner.', transport: 'Taxi or Grab return ₹500-800, boat ticket paid at the pier.', food: 'Pho breakfast, goat and crispy rice dinner.', cost: 1500 },
+      { title: 'Tam Coc and Bich Dong', morning: 'Cycle to Bich Dong pagoda built into the cliff, climb to the top shrine.', afternoon: 'Thai Vi temple and village lanes, coffee with a karst view.', evening: 'Sunset over the Tam Coc river from the bridge.', transport: 'Cycle all day, free from most homestays.', food: 'Banh mi lunch, family restaurant dinner.', cost: 800 },
+      { title: 'Hang Mua viewpoint', morning: 'Climb the 500 steps at Hang Mua before heat. Dragon ridge view over Tam Coc.', afternoon: 'Lotus pond at the base, slow cycle back.', evening: 'Night market snacks in Tam Coc.', transport: 'Cycle or Grab ₹300-500 return.', food: 'Egg coffee after the climb, rice shop dinner.', cost: 1000 },
+      { title: 'Hoa Lu old capital', morning: 'Hoa Lu temples of the Dinh and Le kings, small and old.', afternoon: 'Bai Dinh pagoda complex if energy allows, it is huge.', evening: 'Train or bus back to Hanoi, or one more Tam Coc night.', transport: 'Taxi circuit ₹900-1,400 agreed first.', food: 'Local lunch near Hoa Lu, snacks for the train.', cost: 1300 },
+    ],
+  },
+  ella: {
+    stay: {
+      budget: 'Hostel dorm on the main street ₹700-1,200 a night. Homestay room ₹1,500-2,500.',
+      comfort: 'Tea estate bungalow or boutique hotel ₹4,000-8,000 a night.',
+    },
+    food: {
+      budget: 'Rice and curry shops and bakery short eats ₹250-450 a meal.',
+      comfort: 'Main street cafe dinner with a gap view ₹1,200-2,000 for two.',
+    },
+    gettingAround: 'Walk to most trailheads. Tuk tuk for Ravana Falls, agree fare first. Trains from Ella station for Demodara and onward.',
+    days: [
+      { title: 'Nine Arches Bridge', morning: 'Walk through tea fields to Nine Arches Bridge, time it with a train crossing.', afternoon: 'Tea factory tour or a slow cafe afternoon on the main street.', evening: 'Dinner on the main street, early night.', transport: 'Walking, tuk tuk back ₹300-500 if tired.', food: 'Hoppers breakfast, rice and curry dinner.', cost: 1000 },
+      { title: 'Little Adam\'s Peak', morning: 'Sunrise hike up Little Adam\'s Peak, easy trail, big Ella Gap view.', afternoon: 'Rest, cooking class if booked, or waterfall swim nearby.', evening: 'Sunset drink with a valley view.', transport: 'Walking all day.', food: 'Cafe brunch after the hike, kottu dinner.', cost: 1100 },
+      { title: 'Ella Rock hike', morning: 'Ella Rock via the railway track and tea fields. Start early, carry water, guide optional.', afternoon: 'Long rest, massage or pool hour.', evening: 'Main street dinner, pack for tomorrow.', transport: 'Walking, tuk tuk to the trailhead ₹400-600 saves an hour.', food: 'Packed snacks on the hike, big dinner.', cost: 1200 },
+      { title: 'Ravana Falls and Demodara', morning: 'Tuk tuk to Ravana Falls, swim only where locals do and water is calm.', afternoon: 'Demodara railway loop viewpoint, train spirals under itself.', evening: 'Train onward or last Ella evening.', transport: 'Tuk tuk circuit ₹900-1,400 agreed first.', food: 'Bakery short eats, rice and curry lunch.', cost: 1300 },
+    ],
+  },
 };

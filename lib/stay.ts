@@ -1,0 +1,85 @@
+// Stay search links. Plain search pages, no prices promised here.
+// Patterns checked with curl on 2026-12-20:
+// Hostelworld /hostels/asia/<country>/<city>/ 200, Booking searchresults 202,
+// Agoda /city/<city>-<iso2>.html 200, Goibibo find-hotels-in-<city> 200.
+// MakeMyTrip timed out from the sandbox, so India uses Goibibo.
+
+export type StayCity = { name: string; country: string; region?: string };
+export type StayLink = { name: string; note: string; href: string };
+
+const slug = (s: string) =>
+  s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Hostelworld groups by continent, Agoda by ISO country code.
+const CONTINENT: Record<string, string> = {
+  India: 'asia', Thailand: 'asia', Vietnam: 'asia', Indonesia: 'asia',
+  Nepal: 'asia', UAE: 'asia', Singapore: 'asia', Malaysia: 'asia',
+  'Sri Lanka': 'asia', Cambodia: 'asia', Laos: 'asia', Philippines: 'asia',
+  Japan: 'asia', 'South Korea': 'asia', China: 'asia', Taiwan: 'asia',
+  'Hong Kong': 'asia', Bhutan: 'asia', Bangladesh: 'asia', Maldives: 'asia',
+  Turkey: 'europe', Georgia: 'asia', Uzbekistan: 'asia', Kazakhstan: 'asia',
+  Egypt: 'africa', Morocco: 'africa', Kenya: 'africa',
+  France: 'europe', Italy: 'europe', Spain: 'europe', Portugal: 'europe',
+  Germany: 'europe', Netherlands: 'europe', 'United Kingdom': 'europe',
+  Greece: 'europe', Croatia: 'europe', Hungary: 'europe', Poland: 'europe',
+  Australia: 'oceania', 'New Zealand': 'oceania',
+  USA: 'north-america', 'United States': 'north-america', Canada: 'north-america',
+  Mexico: 'north-america', Brazil: 'south-america', Peru: 'south-america',
+};
+
+const ISO2: Record<string, string> = {
+  India: 'in', Thailand: 'th', Vietnam: 'vn', Indonesia: 'id', Nepal: 'np',
+  UAE: 'ae', Singapore: 'sg', Malaysia: 'my', 'Sri Lanka': 'lk',
+  Cambodia: 'kh', Laos: 'la', Philippines: 'ph', Japan: 'jp',
+  'South Korea': 'kr', China: 'cn', Taiwan: 'tw', 'Hong Kong': 'hk',
+  Bhutan: 'bt', Bangladesh: 'bd', Maldives: 'mv', Turkey: 'tr',
+  Georgia: 'ge', Uzbekistan: 'uz', Kazakhstan: 'kz', Egypt: 'eg',
+  Morocco: 'ma', Kenya: 'ke', France: 'fr', Italy: 'it', Spain: 'es',
+  Portugal: 'pt', Germany: 'de', Netherlands: 'nl', 'United Kingdom': 'gb',
+  Greece: 'gr', Croatia: 'hr', Hungary: 'hu', Poland: 'pl',
+  Australia: 'au', 'New Zealand': 'nz', USA: 'us', 'United States': 'us',
+  Canada: 'ca', Mexico: 'mx', Brazil: 'br', Peru: 'pe',
+};
+
+const HW_COUNTRY: Record<string, string> = {
+  UAE: 'united-arab-emirates',
+  USA: 'usa',
+  'United Kingdom': 'england',
+};
+
+export function stayLinks(city: StayCity): StayLink[] {
+  const q = encodeURIComponent(`${city.name}, ${city.country}`);
+  const citySlug = slug(city.name);
+  const continent = CONTINENT[city.country] ?? 'asia';
+  const hwCountry = HW_COUNTRY[city.country] ?? slug(city.country);
+  const iso = ISO2[city.country];
+
+  const links: StayLink[] = [
+    {
+      name: 'Hostelworld',
+      note: 'dorms',
+      href: `https://www.hostelworld.com/hostels/${continent}/${hwCountry}/${citySlug}/`,
+    },
+    {
+      name: 'Booking.com',
+      note: 'hotels',
+      href: `https://www.booking.com/searchresults.html?ss=${q}`,
+    },
+    {
+      name: 'Agoda',
+      note: 'hotels',
+      href: iso
+        ? `https://www.agoda.com/city/${citySlug}-${iso}.html`
+        : `https://www.agoda.com/partners/partnersearch.aspx?textToSearch=${q}`,
+    },
+  ];
+
+  if (city.country === 'India' || city.region === 'India') {
+    links.push({
+      name: 'Goibibo',
+      note: 'India deals',
+      href: `https://www.goibibo.com/hotels/find-hotels-in-${citySlug}/`,
+    });
+  }
+  return links;
+}

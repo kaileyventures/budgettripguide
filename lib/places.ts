@@ -1,5 +1,7 @@
 // Optional add-on places + per-day preview images.
 // All Unsplash URLs below were curl-verified (200, image/jpeg) on 2026-12-20.
+// Hidden-gem cities use real Wikimedia Commons photos, curl-verified
+// (200, image/jpeg) on 2026-12-20, hero image first in dayImages.
 // Costs are rough per-person entry estimates in INR, labelled as estimates in the UI.
 // Free places have cost 0. Foreigner / Indian entry prices differ in some places.
 export type OptionalPlace = { name: string; cost: number; time: string; free: boolean; note: string };
@@ -139,6 +141,94 @@ export const places: Record<string, CityPlaces> = {
       f('Independence Square', '45 mins', 'Free memorial hall and lawns in Cinnamon Gardens.'),
       paid('National Museum', 285, '1-2 hrs', 'About 1,000 Sri Lankan rupees estimate.'),
       f('Mount Lavinia beach', 'Half day', 'Free beach south of the city, swim where locals swim.'),
+    ],
+  },
+  bundi: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bundi_from_the_palace_%284179497435%29.jpg/1280px-Bundi_from_the_palace_%284179497435%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Taragarh.jpg/1280px-Taragarh.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Rani_Ji_ki_Baori_-_Bundi.jpg/1280px-Rani_Ji_ki_Baori_-_Bundi.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bundi_town.jpg/1280px-Bundi_town.jpg'],
+    places: [
+      f('Raniji ki Baori stepwell', '45 mins', 'Carved queen stepwell, free to view from the top.'),
+      f('Nawal Sagar lake', '30 mins', 'Palace reflection at dusk, free from the bank.'),
+      f('Blue lanes of the old town', '1-2 hrs', 'Just walk, chai stops are the only cost.'),
+      f('Nagar Sagar Kund stepwells', '30 mins', 'Twin stepwells by the city gate, free.'),
+      paid('Garh Palace and Chitrashala', 100, '2-3 hrs', 'Indian entry estimate, murals alone are worth it.'),
+      paid('Sukh Mahal on Jait Sagar', 50, '1 hr', 'Entry estimate, auto fare extra, agree it first.'),
+    ],
+  },
+  orchha: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Jahangir_Mahal%2C_Orchha%2C_Madhya_Pradesh%2C_India.jpg/1280px-Jahangir_Mahal%2C_Orchha%2C_Madhya_Pradesh%2C_India.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chhatris_on_the_bank_of_the_Betwa_River%2C_Orchha%2C_Madhya_Pradesh.jpg/1280px-Chhatris_on_the_bank_of_the_Betwa_River%2C_Orchha%2C_Madhya_Pradesh.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Laxmi_Narayan_Temple%2C_Orchha.jpg/1280px-Laxmi_Narayan_Temple%2C_Orchha.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Orchha_Fort_Complex.jpg/1280px-Orchha_Fort_Complex.jpg'],
+    places: [
+      f('Ram Raja Temple aarti', '45 mins', 'Free, dress modestly, mornings are best.'),
+      f('Betwa river cenotaphs at sunset', '1 hr', 'Chhatris from the river bank, free and quiet.'),
+      f('Chaturbhuj Temple', '45 mins', 'Tall Bundela temple in town, free to enter.'),
+      f('Phool Bagh gardens', '45 mins', 'Shaded Mughal-style garden, free to walk.'),
+      paid('Jahangir Mahal and Raja Mahal', 50, '2-3 hrs', 'Fort complex ticket estimate, murals inside Raja Mahal.'),
+      paid('Lakshmi Narayan Temple frescoes', 25, '1 hr', 'Small entry estimate, paintings cover every wall.'),
+    ],
+  },
+  majuli: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/A_bamboo_bridge_on_Luhit_river%2C_Majuli%2C_Assam.jpg/1280px-A_bamboo_bridge_on_Luhit_river%2C_Majuli%2C_Assam.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Passenger_ferry_on_the_river_Brahmaputra%2C_Majuli%2C_Assam.jpg/1280px-Passenger_ferry_on_the_river_Brahmaputra%2C_Majuli%2C_Assam.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/The_main_Gate_of_the_Garmur_Satra_in_Majuli%2C_Assam.jpg/1280px-The_main_Gate_of_the_Garmur_Satra_in_Majuli%2C_Assam.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/A_paddy_field_in_Majuli%2C_Assam.jpg/1280px-A_paddy_field_in_Majuli%2C_Assam.jpg'],
+    places: [
+      f('Bamboo bridge and paddy lanes', '1-2 hrs', 'Cycle the lanes, free, best early morning.'),
+      f('Garmur Satra prayer hall', '1 hr', 'Free to visit respectfully, ask before photos.'),
+      f('Brahmaputra embankment sunset', '1 hr', 'Free river view, carry mosquito repellent.'),
+      f('Mishing stilt village walk', '1-2 hrs', 'Free with your host introducing you.'),
+      paid('Samaguri mask workshop', 200, '1 hr', 'Small fee or donation estimate to watch mask makers.'),
+      paid('Auniati Satra museum', 50, '45 mins', 'Entry estimate for the old artefacts collection.'),
+    ],
+  },
+  ziro: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Paddy_fields_at_Ziro%2C_Arunachal_Pradesh.jpg/1280px-Paddy_fields_at_Ziro%2C_Arunachal_Pradesh.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ziro_and_its_green_valley.jpg/1280px-Ziro_and_its_green_valley.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ziro_town_landscape..jpg/1280px-Ziro_town_landscape..jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Natural_Sivalinga_near_Ziro%2C_Arunachal_Pradesh.jpg/1280px-Natural_Sivalinga_near_Ziro%2C_Arunachal_Pradesh.jpg'],
+    places: [
+      f('Hong village lanes', '2 hrs', 'Free to walk, ask before photographing elders.'),
+      f('Paddy-cum-fish fields', '1 hr', 'Free valley views, best in green season.'),
+      f('Hapoli local market', '1 hr', 'Woven shawls and cane work, free to browse.'),
+      f('Kardo Shivlinga forest walk', '2 hrs', 'Free entry, taxi to Kardo is the cost.'),
+      paid('Local village guide', 500, 'Half day', 'Guide fee estimate, worth it for Apatani customs.'),
+      paid('Talley Valley day trip', 1500, 'Full day', 'Guide, permit help and cab estimate, book a day ahead.'),
+    ],
+  },
+  pai: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pai_canyon.jpg/1280px-Pai_canyon.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Pai_%28Thailand%29.jpg/1280px-Pai_%28Thailand%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Wat_Phra_That_Mae_Yen_1.jpg/1280px-Wat_Phra_That_Mae_Yen_1.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Paddy_fields_in_Pai.jpg/1280px-Paddy_fields_in_Pai.jpg'],
+    places: [
+      f('Pai Canyon sunset', '1-2 hrs', 'Free ridges above the valley, narrow paths, good shoes.'),
+      f('Wat Phra That Mae Yen', '1 hr', 'Free white Buddha viewpoint above town.'),
+      f('Walking Street night market', '2 hrs', 'Free to walk, dinner is the only cost.'),
+      f('Memorial Bridge', '30 mins', 'Free WWII era bridge over the Pai river.'),
+      paid('Tha Pai hot springs', 750, '2 hrs', 'About 300 baht estimate, go early before tour groups.'),
+      paid('Kho Ku So bamboo bridge', 75, '1 hr', 'About 30 baht estimate over rice fields.'),
+    ],
+  },
+  kampot: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Praek_Tuek_Chhu_river_in_Kampot_1.jpg/1280px-Praek_Tuek_Chhu_river_in_Kampot_1.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Durian_Skulptur_in_Kampot%2C_Kambodscha.jpg/1280px-Durian_Skulptur_in_Kampot%2C_Kambodscha.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/02-Pepper_Farm%2C_Kampot-nX-7.jpg/1280px-02-Pepper_Farm%2C_Kampot-nX-7.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Bokor_Church_2020_-_5.jpg/1280px-Bokor_Church_2020_-_5.jpg'],
+    places: [
+      f('Riverfront and old town lanes', '1-2 hrs', 'Colonial shophouses and fishing boats, free.'),
+      f('Durian roundabout', '15 mins', 'Giant durian statue, the town landmark, free.'),
+      f('Pepper farm tour', '1-2 hrs', 'Tours at farms like La Plantation are often free, buy pepper after.'),
+      f('Salt fields on the Kep road', '45 mins', 'Free to view from the road in dry season.'),
+      paid('Sunset river boat', 800, '1-2 hrs', 'Shared boat estimate on the Praek Tuek Chhu.'),
+      paid('Bokor hill station shared tour', 1800, 'Full day', 'Shared tour estimate, old church and casino in the mist.'),
+    ],
+  },
+  'ninh-binh': {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/1280px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Boat_in_Tam_Coc_-_August_2023.jpg/1280px-Boat_in_Tam_Coc_-_August_2023.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/View_from_Hang_Mua.jpg/1280px-View_from_Hang_Mua.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ninh_Binh_Hoa_Lu_%2821560%29.jpg/1280px-Ninh_Binh_Hoa_Lu_%2821560%29.jpg'],
+    places: [
+      f('Bich Dong pagoda', '1 hr', 'Cliff pagoda near Tam Coc, free, climb to the top shrine.'),
+      f('Tam Coc rice field cycle', '2 hrs', 'Free on a homestay cycle, karst views everywhere.'),
+      f('Thai Vi temple and village lanes', '1 hr', 'Free, quiet lanes off the Tam Coc road.'),
+      f('Hoa Lu old capital temples', '1 hr', 'Small grounds, mostly free to walk, parking extra.'),
+      paid('Trang An boat route', 850, '2-3 hrs', 'About 250,000 dong estimate, caves and temples by rowboat.'),
+      paid('Hang Mua viewpoint', 340, '1-2 hrs', 'About 100,000 dong estimate, 500 steps to the dragon ridge.'),
+    ],
+  },
+  ella: {
+    dayImages: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Nine_Arch_Bridge_Ella.jpg/1280px-Nine_Arch_Bridge_Ella.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ella_Gap_%28Valley%29%2C_Sri_Lanka.jpg/1280px-Ella_Gap_%28Valley%29%2C_Sri_Lanka.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Little_Adam%27s_Peak%2C_Ella%2C_Sri_Lanka.jpg/1280px-Little_Adam%27s_Peak%2C_Ella%2C_Sri_Lanka.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/LK-ravana-falls-01.jpg/1280px-LK-ravana-falls-01.jpg'],
+    places: [
+      f('Nine Arches Bridge', '1-2 hrs', 'Free, walk through tea fields, time a train crossing.'),
+      f('Little Adam\'s Peak', '2 hrs', 'Free sunrise hike, easy trail, Ella Gap view.'),
+      f('Ella Rock', '3-4 hrs', 'Free hike via railway track, start early, carry water.'),
+      f('Ravana Falls', '1 hr', 'Free roadside waterfall, swim only where locals do.'),
+      paid('Tea factory tour', 500, '1 hr', 'Tour and tasting estimate near Ella.'),
+      paid('Flying Ravana zipline', 2500, '1 hr', 'Optional thrill estimate, skip it and the trip loses nothing.'),
     ],
   },
 };
