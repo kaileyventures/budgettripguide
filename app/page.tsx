@@ -1,10 +1,31 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { jsonLd, SITE } from '@/lib/seo';
 import Image from 'next/image';
 import { cities, inr } from '@/lib/cities';
 import Planner from '@/components/Planner';
 import Currency from '@/components/Currency';
 import { CityGrid, Checklist } from '@/components/Chrome';
 import Updates from '@/components/Updates';
+
+export const metadata: Metadata = {
+  title: { absolute: 'BudgetTripGuide: Budget Trip Cost Per Day, India and Abroad' },
+  description:
+    'Budget trip cost per day for 20 cities, including hidden gems. Day by day plans, hostel and hotel links, live currency, solo tips and scam alerts.',
+  alternates: { canonical: '/' },
+  openGraph: { url: SITE },
+};
+
+const FAQS = [
+  ['What does the per day cost include?',
+   'Stay, food, local travel and sights for one person, budget style. Flights, visa and shopping are extra. Prices are planning estimates, check before you book.'],
+  ['Which cities are covered?',
+   '20 cities across India and abroad, including hidden gems like Bundi, Orchha, Majuli, Ziro, Pai, Kampot, Ninh Binh and Ella.'],
+  ['Is it useful for solo travellers?',
+   'Yes. Every city has solo stay areas, a scam to skip, emergency numbers and a day plan you can copy or download.'],
+  ['Where do daily updates come from?',
+   'Official travel advice from the UK, US and Canada governments, checked daily. Indian passport visa rules can differ, so confirm before booking.'],
+] as const;
 
 export default function Home() {
   // Index picks, in order, skipping any slug the data does not have.
@@ -17,8 +38,37 @@ export default function Home() {
     .filter((c) => ['agra', 'bangkok', 'goa', 'hanoi', 'bali'].includes(c.slug))
     .slice(0, 5);
 
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE,
+        name: 'BudgetTripGuide',
+        description: 'Budget trip cost per day for cities in India and abroad.',
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'ItemList', name: 'Budget cities priced per day',
+        numberOfItems: cities.length,
+        itemListElement: cities.map((c, i) => ({
+          '@type': 'ListItem', position: i + 1,
+          name: `${c.name} budget trip, ${inr(c.perDay)} a day`,
+          url: `${SITE}/cities/${c.slug}`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: FAQS.map(([q, a]) => ({
+          '@type': 'Question', name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
       <div className="hero2">
         <div className="hero2-left">
           <p className="eyebrow">BudgetTripGuide · India and abroad</p>
@@ -47,7 +97,9 @@ export default function Home() {
             <span className="ph" data-parallax="0.035">
               <Image
                 src={hero.img}
-                alt={`${hero.name}, ${hero.country}`}
+                alt={`${hero.name}, ${hero.country}, budget trip at ${inr(hero.perDay)} a day`}
+                sizes="(max-width: 760px) 100vw, 42vw"
+                fetchPriority="high"
                 width={900}
                 height={1200}
                 priority
@@ -70,7 +122,7 @@ export default function Home() {
         <CityGrid cities={cities} />
       </section>
 
-      <section id="itinerary">
+      <section id="planner">
         <div className="sec-head">
           <h2>Plan it</h2>
           <p className="sub">Pick city, days, style. Copy the plan.</p>
@@ -118,6 +170,16 @@ export default function Home() {
           <p className="sub">Official advice, checked daily.</p>
         </div>
         <Updates />
+      </section>
+
+
+      <section id="faq">
+        <h2>Quick answers</h2>
+        <div className="faqs">
+          {FAQS.map(([q, a]) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </div>
       </section>
 
       <section className="band">

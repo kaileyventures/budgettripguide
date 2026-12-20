@@ -430,3 +430,8 @@ input,textarea{caret-color:var(--accent)}
  .footgrid{gap:24px 18px;padding-bottom:26px}
  .backtop{width:44px;height:44px;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+
+.faqs{display:grid;gap:10px;max-width:860px}
+.faqs details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card,var(--surface,transparent))}
+.faqs summary{cursor:pointer;font-weight:700}
+.faqs p{margin:10px 0 2px;color:var(--muted)}
