@@ -43,18 +43,45 @@ const TZ_HOME: Record<string, string> = {
   'Asia/Dhaka': 'BD', 'Asia/Karachi': 'PK', 'Asia/Riyadh': 'SA',
   'Asia/Qatar': 'QA', 'Africa/Johannesburg': 'ZA', 'Africa/Nairobi': 'KE',
   'Africa/Cairo': 'EG', 'Europe/Istanbul': 'TR', 'America/Sao_Paulo': 'BR',
-  'America/Mexico_City': 'MX',
+  'America/Mexico_City': 'MX', 'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE',
+  'Europe/Zagreb': 'HR', 'Europe/Helsinki': 'FI', 'Europe/Riga': 'LV',
+  'Europe/Vilnius': 'LT', 'Europe/Bucharest': 'RO', 'Europe/Budapest': 'HU',
+  'Europe/Prague': 'CZ', 'Atlantic/Reykjavik': 'IS', 'Europe/Tirane': 'AL',
+  'Europe/Belgrade': 'RS', 'Europe/Kyiv': 'UA', 'Europe/Kiev': 'UA',
+  'Europe/Minsk': 'BY', 'Asia/Yerevan': 'AM', 'Asia/Baku': 'AZ',
+  'Europe/Moscow': 'RU', 'Asia/Thimphu': 'BT', 'Indian/Maldives': 'MV',
+  'Asia/Yangon': 'MM', 'Asia/Taipei': 'TW', 'Asia/Brunei': 'BN',
+  'Asia/Ulaanbaatar': 'MN', 'Asia/Tashkent': 'UZ', 'Asia/Baghdad': 'IQ',
+  'Asia/Tehran': 'IR', 'Asia/Jerusalem': 'IL', 'Asia/Amman': 'JO',
+  'Asia/Beirut': 'LB', 'Asia/Bahrain': 'BH', 'Africa/Lagos': 'NG',
+  'Africa/Accra': 'GH', 'Africa/Dar_es_Salaam': 'TZ', 'Africa/Kampala': 'UG',
+  'Africa/Addis_Ababa': 'ET', 'Africa/Algiers': 'DZ', 'Africa/Tunis': 'TN',
+  'Indian/Mauritius': 'MU', 'Africa/Windhoek': 'NA', 'Africa/Lusaka': 'ZM',
+  'Africa/Luanda': 'AO', 'Africa/Dakar': 'SN', 'Africa/Kigali': 'RW',
+  'Africa/Maputo': 'MZ', 'Africa/Harare': 'ZW', 'America/Panama': 'PA',
+  'America/Costa_Rica': 'CR', 'America/Guatemala': 'GT',
+  'America/Santo_Domingo': 'DO', 'America/Jamaica': 'JM',
+  'America/Port_of_Spain': 'TT', 'America/Nassau': 'BS', 'America/Belize': 'BZ',
+  'America/Montevideo': 'UY', 'America/Asuncion': 'PY', 'America/La_Paz': 'BO',
+  'America/Guayaquil': 'EC', 'America/El_Salvador': 'SV',
+  'America/Tegucigalpa': 'HN', 'America/Managua': 'NI', 'America/Havana': 'CU',
+  'America/Port-au-Prince': 'HT', 'America/Guyana': 'GY',
+  'Pacific/Fiji': 'FJ', 'Pacific/Port_Moresby': 'PG', 'Pacific/Guadalcanal': 'SB',
+  'Pacific/Efate': 'VU', 'Pacific/Apia': 'WS', 'Pacific/Tongatapu': 'TO',
+  'Pacific/Noumea': 'NC', 'Pacific/Tahiti': 'PF',
 };
 
 function browserGuess(): string | null {
-  try {
-    const region = new Intl.Locale(navigator.language).region;
-    if (isHomeCode(region)) return region!.toUpperCase();
-  } catch { /* older browser */ }
+  // Timezone first: a phone in India set to English (UK) is still in India.
+  // The Cloudflare country from /api/geo overrides this guess when it loads.
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (TZ_HOME[tz]) return TZ_HOME[tz];
   } catch { /* ignore */ }
+  try {
+    const region = new Intl.Locale(navigator.language).region;
+    if (isHomeCode(region)) return region!.toUpperCase();
+  } catch { /* older browser */ }
   return null;
 }
 
@@ -71,7 +98,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     if (isHomeCode(manual)) { setCode(manual!.toUpperCase()); return; }
     const guess = browserGuess();
     if (guess) setCode(guess);
-    fetch('/api/geo')
+    fetch('/api/geo', { cache: 'no-store' })
       .then((r) => r.json())
       .then((d) => { if (isHomeCode(d?.country)) setCode(d.country.toUpperCase()); })
       .catch(() => {});
@@ -140,6 +167,8 @@ export function HomeSwitcher() {
         value={home.code}
         onChange={setHome}
         ariaLabel="Your country, prices and visa notes follow this"
+        searchable
+        searchPlaceholder="Search country or currency"
         options={HOME_COUNTRIES.map((c) => ({
           value: c.code, label: `${c.code} · ${c.currency}`, hint: c.name,
         }))}
