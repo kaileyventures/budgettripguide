@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Budget travel planner for India and the world.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#101613',
-    theme_color: '#123c2e',
+    background_color: '#171a21',
+    theme_color: '#1d2735',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
