@@ -1,7 +1,7 @@
 // Real travel updates, fetched on the server from GOV.UK foreign travel
 // advice Atom feeds (UK Foreign, Commonwealth and Development Office).
-// One feed per country covered by the site. Next.js caches each fetch and
-// revalidates it once a day, so the section syncs daily with no cron job.
+// One feed per country covered by the site. Called by /api/updates, whose response is cached for a day
+// at the edge, so the section syncs daily with no cron job and no R2.
 // Nothing here is written by us: title, summary, date and link all come
 // from the feed, and the source is shown next to every item.
 
@@ -48,7 +48,7 @@ function tag(xml: string, name: string): string {
 async function fetchFeed(country: string, slug: string): Promise<TravelUpdate | null> {
   try {
     const res = await fetch(`https://www.gov.uk/foreign-travel-advice/${slug}.atom`, {
-      next: { revalidate: 86400 },
+      cache: 'no-store',
       headers: { accept: 'application/atom+xml' },
     });
     if (!res.ok) return null;
