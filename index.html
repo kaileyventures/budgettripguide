@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BudgetTripGuide - Travel more, spend less</title>
+<meta name="description" content="Budget-first travel planner for solo travellers. Build an itinerary, check live currency rates, read scam alerts and local updates for India and the world.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c5b4c'/%3E%3Cpath d='M14 44 L32 18 L50 44 L40 44 L32 31 L24 44 Z' fill='%23f4c95d'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fbfcfa; --surface:#ffffff; --ink:#16211d; --muted:#5c6b64; --line:#dde5df;
+  --brand:#0c5b4c; --brand-ink:#ffffff; --accent:#d99a26; --accent-soft:#f7ecd2;
+  --danger:#b23a2e; --danger-soft:#fbeae7; --ok:#177245; --ok-soft:#e3f2e8;
+  --shadow:0 18px 40px rgba(18,38,31,.10);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#101613; --surface:#171f1b; --ink:#edf3ef; --muted:#a7b5ad; --line:#2a362f;
+  --brand:#2e9c82; --brand-ink:#0b1713; --accent:#e8b64c; --accent-soft:#2c2617;
+  --danger:#e07a6b; --danger-soft:#33201d; --ok:#5fc98d; --ok-soft:#1c2e24;
+  --shadow:0 18px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12}
+.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+section{padding:64px 0 8px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;flex:none}
+.logo span em{font-style:normal;color:var(--brand)}
+nav{margin-left:auto;display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:600}
+nav a:hover{color:var(--ink)}
+.toggle{margin-left:6px;width:52px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--surface);position:relative;cursor:pointer;flex:none}
+.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--brand);transition:transform .2s}
+html[data-theme="dark"] .toggle i{transform:translateX(22px);background:var(--accent)}
+@media(max-width:760px){nav{display:none}.toggle{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:52px 0 56px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.04}
+.hero p{color:var(--muted);font-size:18px;margin:18px 0 26px;max-width:52ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:1px solid var(--brand);padding:13px 22px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:active{transform:translateY(1px)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:480px;object-fit:cover;border-radius:18px}
+.stub{position:absolute;left:18px;bottom:18px;right:18px;background:var(--surface);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:14px;align-items:center}
+.stub b{font-family:var(--serif);font-size:19px}
+.stub small{color:var(--muted);display:block}
+.stub .price{text-align:right}
+.stub .price b{color:var(--brand);font-size:22px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-photo img{height:320px}}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:18px 16px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-size:17px}
+.strip span{color:var(--muted);font-size:14px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip div{border-left:0;padding-left:0}}
+
+/* planner */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:360px 1fr;gap:34px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:14px;font-weight:700;margin:0 0 8px}
+select,input[type=number]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
+.field{margin-bottom:18px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:11px 6px;background:transparent;border:0;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--brand);color:var(--brand-ink)}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.range-row b{color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--muted);font-weight:600}
+.checks input{display:none}
+.checks label:has(input:checked){background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.total-line .big{font-family:var(--serif);font-size:38px}
+.total-line small{color:var(--muted)}
+.bars{margin:18px 0 6px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.bar-row .track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar-row .fill{height:100%;width:100%;background:var(--brand);border-radius:99px;transform-origin:left;transition:transform .35s}
+.bar-row .amt{text-align:right;font-weight:700}
+.days{margin-top:20px;border-top:1px solid var(--line)}
+.day{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day b{color:var(--brand);font-size:14px;padding-top:2px}
+.day p{color:var(--muted);font-size:15px}
+.day p b{color:var(--ink);font-size:15px}
+.plan-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:13px;margin-top:12px}
+
+/* cities */
+.filters{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}
+.filters button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.cities{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.cities{grid-template-columns:1fr}}
+.city{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.city img{height:160px;width:100%;object-fit:cover}
+.city .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.city h3{font-family:var(--serif);font-size:21px}
+.city .where{color:var(--muted);font-size:14px}
+.city .meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:14px}
+.city .meta b{color:var(--brand)}
+.city button{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--brand);background:transparent;color:var(--brand);font-weight:700;cursor:pointer;font-family:inherit}
+.city button:hover{background:var(--brand);color:var(--brand-ink)}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.tag.lux{background:var(--accent-soft);color:var(--accent)}
+
+/* converter + updates */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.conv-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.swap{width:44px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.conv-out{font-family:var(--serif);font-size:34px;margin:20px 0 4px;word-break:break-word}
+.rate-line{color:var(--muted);font-size:14px}
+.quick{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.quick td{padding:9px 0;border-top:1px solid var(--line)}
+.quick td:last-child{text-align:right;font-weight:700}
+.update{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.update:last-child{border-bottom:0}
+.update time{color:var(--muted);font-size:13px;padding-top:3px}
+.update p{color:var(--muted);font-size:15px}
+.update p b{color:var(--ink)}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:2px;margin-left:6px}
+.pill.new{background:var(--ok-soft);color:var(--ok)}
+.pill.changed{background:var(--accent-soft);color:var(--accent)}
+.pill.gone{background:var(--danger-soft);color:var(--danger)}
+
+/* solo + scams */
+.rows{margin-top:26px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:17px}
+.row p{color:var(--muted);max-width:68ch}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+.checklist{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.checklist h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.progress i{display:block;height:100%;width:100%;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.task input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin-top:1px}
+.task span{font-size:15px}
+.task small{display:block;color:var(--muted)}
+.task input:checked + span{text-decoration:line-through;color:var(--muted)}
+.scam{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.scam th{text-align:left;padding:10px 12px 10px 0;border-bottom:2px solid var(--ink);font-size:13px;color:var(--muted)}
+.scam td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.scam td:first-child{font-weight:700;white-space:nowrap}
+.scam td:last-child{color:var(--muted)}
+@media(max-width:700px){.scam thead{display:none}.scam tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.scam td{display:block;border:0;padding:2px 0}}
+
+/* luxury */
+.luxury{margin-top:64px;background:#14231e;color:#eef4f0;border-radius:20px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+html[data-theme="dark"] .luxury{background:#0d1512;border:1px solid var(--line)}
+.luxury h2{color:#fff}
+.luxury p{color:#b9c8c0;margin-top:12px;max-width:52ch}
+.luxury img{height:280px;width:100%;object-fit:cover;border-radius:14px}
+.luxury .btn{background:var(--accent);border-color:var(--accent);color:#221a08;margin-top:22px}
+@media(max-width:860px){.luxury{grid-template-columns:1fr;padding:28px}}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:700;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="BudgetTripGuide home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0c5b4c"/><path d="M14 44 L32 18 L50 44 L40 44 L32 31 L24 44 Z" fill="#f4c95d"/></svg>
+      <span>Budget<em>Trip</em>Guide</span>
+    </a>
+    <nav>
+      <a href="#planner">Planner</a><a href="#cities">City plans</a><a href="#currency">Currency</a>
+      <a href="#solo">Solo travel</a><a href="#updates">Updates</a>
+    </nav>
+    <button class="toggle" id="themeBtn" aria-label="Switch colour theme"><i></i></button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>See more of the world for less money.</h1>
+      <p>Honest daily budgets, ready itineraries and the things solo travellers actually get stuck on. Built budget first, with comfort and luxury when you want them, in India and abroad.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#planner">Plan my trip</a>
+        <a class="btn ghost" href="#cities">Browse city budgets</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80" alt="Taj Mahal at sunrise across the reflecting pool">
+      <div class="stub">
+        <div><b>Agra in 2 days</b><small>Stay, food, local travel and entry, per person</small></div>
+        <div class="price"><b class="num">₹3,850</b><small>budget style</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div><b>Daily currency sync</b><span>Rates refresh every visit</span></div>
+    <div><b>Solo-first guides</b><span>Safety, stays and scams covered</span></div>
+    <div><b>Local updates</b><span>New rules in, outdated info out</span></div>
+    <div><b>Real daily costs</b><span>Stay, food, travel, activities</span></div>
+  </div>
+
+  <section id="planner">
+    <h2>Build your itinerary</h2>
+    <p class="lede">Pick a city, set your days and travel style. You get a day-by-day plan and a full cost break-up you can copy or download.</p>
+    <div class="panel grid2">
+      <div>
+        <div class="field">
+          <label class="f" for="citySel">Destination</label>
+          <select id="citySel"></select>
+        </div>
+        <div class="field">
+          <label class="f" for="daysRange">Trip length</label>
+          <input type="range" id="daysRange" min="1" max="14" value="4">
+          <div class="range-row"><span>1 day</span><b id="daysOut">4 days</b><span>14 days</span></div>
+        </div>
+        <div class="field">
+          <label class="f">Travel style</label>
+          <div class="seg" id="styleSeg" role="group" aria-label="Travel style">
+            <button type="button" data-style="budget" class="on">Budget</button>
+            <button type="button" data-style="comfort">Comfort</button>
+            <button type="button" data-style="luxury">Luxury</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="f" for="peopleSel">Travellers</label>
+          <select id="peopleSel">
+            <option value="1">Just me (solo)</option><option value="2">2 people</option>
+            <option value="3">3 people</option><option value="4">4 people</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f">I care about</label>
+          <div class="checks" id="interestChecks">
+            <label><input type="checkbox" value="food" checked>Food</label>
+            <label><input type="checkbox" value="history" checked>History</label>
+            <label><input type="checkbox" value="nature">Nature</label>
+            <label><input type="checkbox" value="nightlife">Nightlife</label>
+            <label><input type="checkbox" value="shopping">Shopping</label>
+          </div>
+        </div>
+        <p class="note">Costs are per person per day in rupees, based on typical local prices. International cities are converted at recent rates, so treat totals as a planning estimate.</p>
+      </div>
+      <div aria-live="polite">
+        <div class="total-line">
+          <div><div class="big num" id="totalOut">₹0</div><small id="totalSub"></small></div>
+          <div style="text-align:right"><b class="num" id="perDayOut"></b><br><small>per person, per day</small></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="days" id="dayList"></div>
+        <div class="plan-actions">
+          <button class="btn" id="copyBtn" type="button">Copy itinerary</button>
+          <button class="btn ghost" id="dlBtn" type="button">Download as text</button>
+        </div>
+        <p class="note" id="copyNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cities">
+    <h2>Ready city budget plans</h2>
+    <p class="lede">Starting points with honest per-day costs. Open any city in the planner to stretch it to your days and style.</p>
+    <div class="filters" id="cityFilters">
+      <button type="button" data-f="all" class="on">All</button>
+      <button type="button" data-f="domestic">India</button>
+      <button type="button" data-f="international">International</button>
+      <button type="button" data-f="luxury">Luxury picks</button>
+    </div>
+    <div class="cities" id="cityGrid"></div>
+  </section>
+
+  <section id="currency">
+    <h2>Currency, synced daily</h2>
+    <p class="lede">Live mid-market rates, refreshed when you open this page. If the rate service is unreachable, recent saved rates are used and marked clearly.</p>
+    <div class="split">
+      <div class="panel" style="margin-top:0">
+        <div class="conv-row">
+          <div><label class="f" for="amtIn">Amount</label><input type="number" id="amtIn" value="10000" min="0"></div>
+          <button class="swap" id="swapBtn" type="button" aria-label="Swap currencies">⇄</button>
+          <div><label class="f" for="toSel">Convert to</label><select id="toSel"></select></div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label class="f" for="fromSel">From</label><select id="fromSel"></select>
+        </div>
+        <div class="conv-out num" id="convOut">-</div>
+        <p class="rate-line" id="rateLine">Loading live rates...</p>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3 style="font-family:var(--serif);font-size:22px">What ₹1,000 buys you</h3>
+        <table class="quick" id="quickTable"></table>
+        <p class="note">Card and ATM rates abroad are usually 1 to 3 percent worse than these mid-market rates. Always decline conversion at foreign ATMs and pay in local currency.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="solo">
+    <h2>Travelling solo, sorted</h2>
+    <p class="lede">The problems solo travellers actually hit, and the fix for each. No generic advice.</p>
+    <div class="rows">
+      <div class="row"><h3>Staying safe alone</h3><p>Share your live location with one trusted person, save the local emergency number before you land, and book the first night near a metro or main road. Arriving after dark in a new city is where most solo trouble starts, so plan landings before evening where you can.</p></div>
+      <div class="row"><h3>Eating alone, cheaply</h3><p>Street stalls and lunch thalis are built for one. In most of Asia a full solo meal costs less than a coffee back home. Skip restaurants with touts outside, eat where the queue is local, and carry small notes because stalls rarely break big ones.</p></div>
+      <div class="row"><h3>Single-room pricing</h3><p>Hotels charge per room, so solo travellers pay double per head. Hostel privates, guesthouses and homestays price closer to per person. Our city budgets use solo pricing, not twin-share maths.</p></div>
+      <div class="row"><h3>Money without a backup</h3><p>Carry two cards from different banks, keep them in separate bags, and hold one day of cash in local currency. Tell your bank your travel dates so the first foreign transaction does not freeze the card.</p></div>
+      <div class="row"><h3>Meeting people, when you want</h3><p>Free walking tours, hostel common rooms and group day trips are the low-effort way. You get company for a day and your own plan back the next morning.</p></div>
+    </div>
+    <div class="checklist">
+      <h3>Before you leave: solo checklist</h3>
+      <p style="color:var(--muted)" id="checkCount">0 of 7 done</p>
+      <div class="progress"><i id="checkBar"></i></div>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <section id="scams">
+    <h2>Scam alerts</h2>
+    <p class="lede">The classics that still catch budget travellers every week, and how to walk past them.</p>
+    <table class="scam">
+      <thead><tr><th>Where</th><th>The trick</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Delhi, Agra</td><td>Driver says your hotel or the Taj Mahal entrance is closed, then takes you to a commission shop.</td><td>Book rides in the app, trust the map pin, and walk to the official gate yourself.</td></tr>
+        <tr><td>Bangkok</td><td>“Grand Palace closed today” from a helpful stranger, followed by a cheap tuk-tuk tour of gem shops.</td><td>It is almost never closed. Thank them and keep walking to the main gate.</td></tr>
+        <tr><td>Goa, Bali</td><td>Scooter rental claims old scratches are yours and holds your passport as deposit.</td><td>Film the scooter before riding. Never leave your passport, offer a cash deposit instead.</td></tr>
+        <tr><td>Any airport</td><td>Unofficial taxi desk inside arrivals quotes triple the app fare.</td><td>Use the official prepaid counter or the ride app pickup point outside.</td></tr>
+        <tr><td>Hanoi</td><td>Street vendor hands you fruit or a hat for a photo, then demands payment.</td><td>Nothing is free in a tourist street. Decline before it touches your hands.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="updates">
+    <h2>Local updates</h2>
+    <p class="lede">What changed recently, and what we removed because it went out of date. Guides are only useful if they stay current.</p>
+    <div class="panel" style="margin-top:26px;padding-top:8px;padding-bottom:8px">
+      <div class="update"><time>18 Dec 2026</time><p><b>Thailand visa-free entry for Indians extended</b><span class="pill new">New</span><br>Indian passport holders keep 60-day visa-free entry into 2027. Bangkok and Phuket plans updated.</p></div>
+      <div class="update"><time>15 Dec 2026</time><p><b>Jaipur composite ticket price revised</b><span class="pill changed">Changed</span><br>The combined monument ticket for foreign visitors moved up. Jaipur daily budget raised by ₹120.</p></div>
+      <div class="update"><time>12 Dec 2026</time><p><b>Old Manali bus stand timings removed</b><span class="pill gone">Outdated</span><br>HRTC shifted departures to the new terminal. The old timetable page is deleted so nobody plans around it.</p></div>
+      <div class="update"><time>9 Dec 2026</time><p><b>Vietnam e-visa processing note</b><span class="pill changed">Changed</span><br>Approvals are taking 4 to 5 working days in peak season. Apply a week before flying, not three days.</p></div>
+      <div class="update"><time>5 Dec 2026</time><p><b>Kathmandu airport ride prices added</b><span class="pill new">New</span><br>Fixed prepaid taxi fares from Tribhuvan airport to Thamel, so the first negotiation of the trip is already done.</p></div>
+    </div>
+    <p class="note">Sample update feed for this first version. In production each entry links to its source and the guide page it changed.</p>
+  </section>
+
+  <div class="luxury">
+    <div>
+      <h2>Budget first. Luxury when it counts.</h2>
+      <p>Some trips deserve the upgrade: a heritage haveli in Jaipur, a pool villa in Bali, one great meal instead of five average ones. Switch any plan above to Luxury and see exactly what the step up costs, line by line.</p>
+      <a class="btn" href="#planner" id="luxBtn">Try a luxury plan</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1000&q=80" alt="Bali temple gate with mountains behind">
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:var(--ink)">BudgetTripGuide</b><br>Budget travel, planned honestly.</div>
+    <div>Developed by <a href="https://yallahhabibi.is-a.dev/">Yallah Habibi</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var theme=store.get("btg-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+document.documentElement.setAttribute("data-theme",theme);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  theme=theme==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",theme);store.set("btg-theme",theme);
+});
+
+var CITIES=[
+ {id:"jaipur",name:"Jaipur",where:"Rajasthan, India",kind:"domestic",img:"1477587458883-47145ed94245",best:"Oct to Feb",
+  costs:{budget:[700,600,300,400],comfort:[1800,1200,600,900],luxury:[6500,3500,2000,3000]},
+  days:["Amber Fort early, before the crowds","Hawa Mahal and the old city bazaars","City Palace and Jantar Mantar","Nahargarh Fort for sunset over the city","Albert Hall Museum and a lassi at Lassiwala","Day trip to Abhaneri stepwell","Slow morning, block-printing workshop"]},
+ {id:"goa",name:"Goa",where:"India",kind:"domestic",img:"1512343879784-a960bf40e7f2",best:"Nov to Feb",
+  costs:{budget:[1200,900,500,600],comfort:[2800,1800,900,1200],luxury:[9000,4500,2500,4000]},
+  days:["North Goa beaches, Anjuna to Vagator","Old Goa churches and Panjim Latin quarter","Dudhsagar falls day trip","South Goa, Palolem and a quiet beach day","Spice farm tour and local fish thali","Flea market and sunset at Chapora Fort","Kayaking in the backwaters"]},
+ {id:"manali",name:"Manali",where:"Himachal, India",kind:"domestic",img:"1506905925346-21bda4d32df4",best:"Mar to Jun, Oct",
+  costs:{budget:[900,700,400,800],comfort:[2200,1300,800,1500],luxury:[7500,3800,2200,3500]},
+  days:["Old Manali cafes and Hadimba Temple","Solang Valley activities","Jogini Falls walk","Naggar Castle and Roerich gallery","Atal Tunnel to Sissu and back","Vashisht hot springs","River rafting near Kullu"]},
+ {id:"agra",name:"Agra",where:"Uttar Pradesh, India",kind:"domestic",img:"1548013146-72479768bada",best:"Oct to Feb",
+  costs:{budget:[650,550,300,425],comfort:[1700,1100,600,900],luxury:[8000,4000,2000,3000]},
+  days:["Taj Mahal at sunrise, Agra Fort after","Mehtab Bagh and Itmad-ud-Daulah","Fatehpur Sikri day trip","Sadar Bazaar food walk","Taj nature walk and quieter viewpoints","Marble inlay workshop visit","Early train onward, buffer morning"]},
+ {id:"bangkok",name:"Bangkok",where:"Thailand",kind:"international",img:"1508009603885-50cf7c579365",best:"Nov to Feb",
+  costs:{budget:[1100,900,350,500],comfort:[3000,2000,700,1300],luxury:[11000,6000,2500,5000]},
+  days:["Grand Palace and Wat Pho","Canal boat to Wat Arun and Thonburi","Chatuchak or Pratunam markets","Ayutthaya day trip by train","Chinatown street food at night","Jim Thompson House and Siam","Floating market morning trip"]},
+ {id:"hanoi",name:"Hanoi",where:"Vietnam",kind:"international",img:"1509030450996-dd1a26dda07a",best:"Oct to Apr",
+  costs:{budget:[900,700,250,400],comfort:[2400,1500,500,1000],luxury:[9000,5000,2000,4000]},
+  days:["Old Quarter walk and Hoan Kiem Lake","Temple of Literature and Hoa Lo Prison","Ha Long Bay overnight cruise starts","Train street and egg coffee","Ninh Binh day trip","Vietnamese cooking class","Museums and a slow last evening"]},
+ {id:"bali",name:"Bali",where:"Indonesia",kind:"international",img:"1537996194471-e657df975ab4",best:"Apr to Oct",lux:true,
+  costs:{budget:[1300,900,500,700],comfort:[3500,2200,1000,1800],luxury:[14000,7000,3000,6000]},
+  days:["Ubud rice terraces and Monkey Forest","Tirta Empul and coffee plantations","Uluwatu temple and kecak at sunset","Nusa Penida day trip","Seminyak beach and cafes","Mount Batur sunrise trek","Waterfall circuit near Ubud"]},
+ {id:"kathmandu",name:"Kathmandu",where:"Nepal",kind:"international",img:"1544735716-392fe2489ffa",best:"Oct to Nov, Mar",
+  costs:{budget:[800,600,250,350],comfort:[2000,1200,500,900],luxury:[7000,3800,1800,3000]},
+  days:["Kathmandu Durbar Square and Thamel","Swayambhunath and Boudhanath","Patan old city","Bhaktapur day trip","Nagarkot sunrise over the Himalaya","Pashupatinath and local momo crawl","Garden of Dreams, slow finish"]}
+];
+var LABELS=["Stay","Food","Local travel","Activities"];
+var state={city:"jaipur",days:4,style:"budget",people:1};
+var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+var cityById=function(id){for(var i=0;i<CITIES.length;i++)if(CITIES[i].id===id)return CITIES[i];return CITIES[0]};
+
+var citySel=document.getElementById("citySel");
+CITIES.forEach(function(c){var o=document.createElement("option");o.value=c.id;o.textContent=c.name+" - "+c.where;citySel.appendChild(o)});
+citySel.addEventListener("change",function(){state.city=citySel.value;renderPlan()});
+
+var daysRange=document.getElementById("daysRange");
+daysRange.addEventListener("input",function(){state.days=+daysRange.value;renderPlan()});
+document.getElementById("peopleSel").addEventListener("change",function(e){state.people=+e.target.value;renderPlan()});
+var seg=document.getElementById("styleSeg");
+seg.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  state.style=b.getAttribute("data-style");
+  seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  renderPlan();
+});
+document.getElementById("interestChecks").addEventListener("change",renderPlan);
+document.getElementById("luxBtn").addEventListener("click",function(){
+  state.style="luxury";
+  seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-style")==="luxury")});
+  renderPlan();
+});
+
+function planText(){
+  var c=cityById(state.city),costs=c.costs[state.style];
+  var perDay=costs.reduce(function(a,b){return a+b},0);
+  var lines=["BudgetTripGuide itinerary","",c.name+", "+c.where+" - "+state.days+" days, "+state.style+", "+state.people+(state.people===1?" traveller (solo)":" travellers"),
+    "Total: "+inr(perDay*state.days*state.people)+" ("+inr(perDay)+" per person per day)","","Cost break-up per person:"];
+  LABELS.forEach(function(l,i){lines.push("- "+l+": "+inr(costs[i]*state.days))});
+  lines.push("","Day by day:");
+  for(var d=0;d<state.days;d++)lines.push("Day "+(d+1)+": "+c.days[d%c.days.length]);
+  lines.push("","Estimates in INR. Check live currency rates before you travel.");
+  return lines.join("\n");
+}
+function renderPlan(){
+  var c=cityById(state.city),costs=c.costs[state.style];
+  document.getElementById("daysOut").textContent=state.days+(state.days===1?" day":" days");
+  var perDay=costs.reduce(function(a,b){return a+b},0);
+  document.getElementById("totalOut").textContent=inr(perDay*state.days*state.people);
+  document.getElementById("totalSub").textContent=c.name+" · "+state.days+" days · "+state.style+" · "+(state.people===1?"solo":state.people+" people");
+  document.getElementById("perDayOut").textContent=inr(perDay);
+  var max=Math.max.apply(null,costs);
+  document.getElementById("bars").innerHTML=LABELS.map(function(l,i){
+    return '<div class="bar-row"><span>'+l+'</span><div class="track"><div class="fill" style="transform:scaleX('+(costs[i]/max).toFixed(3)+')"></div></div><span class="amt num">'+inr(costs[i]*state.days)+'</span></div>';
+  }).join("");
+  var picks=[].slice.call(document.querySelectorAll("#interestChecks input:checked")).map(function(x){return x.value});
+  var html="";
+  for(var d=0;d<state.days;d++){
+    html+='<div class="day"><b>Day '+(d+1)+'</b><p><b>'+c.days[d%c.days.length]+'</b><br>Budget for the day: '+inr(perDay)+' per person'+(picks.length?" · focus: "+picks.join(", "):"")+'</p></div>';
+  }
+  document.getElementById("dayList").innerHTML=html;
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var note=document.getElementById("copyNote");
+  function done(){note.textContent="Itinerary copied. Paste it anywhere."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(planText()).then(done,function(){note.textContent="Copy blocked by the browser. Use Download instead."})}
+  else note.textContent="Copy is not available here. Use Download instead.";
+});
+document.getElementById("dlBtn").addEventListener("click",function(){
+  var blob=new Blob([planText()],{type:"text/plain"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="budgettripguide-"+state.city+"-"+state.days+"days.txt";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+/* city cards */
+var grid=document.getElementById("cityGrid");
+function renderCities(f){
+  grid.innerHTML=CITIES.filter(function(c){
+    if(f==="all")return true; if(f==="luxury")return !!c.lux||c.costs.luxury[0]>=7000; return c.kind===f;
+  }).map(function(c){
+    var perDay=c.costs.budget.reduce(function(a,b){return a+b},0);
+    return '<article class="city"><img loading="lazy" src="https://images.unsplash.com/photo-'+c.img+'?w=700&q=80" alt="'+c.name+'">'
+      +'<div class="body"><span class="tag'+(c.lux?" lux":"")+'">'+(c.lux?"Luxury pick":c.kind==="domestic"?"India":"International")+'</span>'
+      +'<h3>'+c.name+'</h3><p class="where">'+c.where+' · Best '+c.best+'</p>'
+      +'<div class="meta"><span>Budget per day</span><b class="num">'+inr(perDay)+'</b></div>'
+      +'<button type="button" data-city="'+c.id+'">Plan '+c.name+'</button></div></article>';
+  }).join("");
+}
+renderCities("all");
+document.getElementById("cityFilters").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  renderCities(b.getAttribute("data-f"));
+});
+grid.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-city]");if(!b)return;
+  state.city=b.getAttribute("data-city");citySel.value=state.city;renderPlan();
+  document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+});
+
+/* checklist */
+var TASKS=[
+ ["Passport, visa and copies saved offline","Photos of documents in your phone and email"],
+ ["Two bank cards, kept in separate bags","Tell both banks your travel dates"],
+ ["First night booked near transport","Arrive in daylight where you can"],
+ ["Local emergency number saved","Plus your hotel address in the local language"],
+ ["Live location shared with one person","Someone who will actually check in"],
+ ["One day of local cash in hand","Small notes for stalls, buses and tips"],
+ ["Offline maps and translation downloaded","Works when the SIM does not"]
+];
+var taskList=document.getElementById("taskList");
+taskList.innerHTML=TASKS.map(function(t,i){
+  return '<label class="task"><input type="checkbox" data-i="'+i+'"><span>'+t[0]+'<small>'+t[1]+'</small></span></label>';
+}).join("");
+function renderCheck(){
+  var boxes=taskList.querySelectorAll("input"),done=0;
+  boxes.forEach(function(b){if(b.checked)done++});
+  document.getElementById("checkCount").textContent=done+" of "+boxes.length+" done"+(done===boxes.length?" - you are ready to go":"");
+  document.getElementById("checkBar").style.transform="scaleX("+(done/boxes.length)+")";
+}
+taskList.addEventListener("change",renderCheck);
+
+/* currency */
+var CURR={INR:"Indian rupee",USD:"US dollar",EUR:"Euro",GBP:"British pound",AED:"UAE dirham",THB:"Thai baht",VND:"Vietnamese dong",IDR:"Indonesian rupiah",NPR:"Nepalese rupee",SGD:"Singapore dollar"};
+var FALLBACK={INR:1,USD:0.0112,EUR:0.0103,GBP:0.0088,AED:0.0411,THB:0.36,VND:285,IDR:182,NPR:1.6,SGD:0.0144};
+var rates=null,live=false,rateDate="";
+var fromSel=document.getElementById("fromSel"),toSel=document.getElementById("toSel");
+Object.keys(CURR).forEach(function(code){
+  [fromSel,toSel].forEach(function(sel){var o=document.createElement("option");o.value=code;o.textContent=code+" - "+CURR[code];sel.appendChild(o)});
+});
+fromSel.value="INR";toSel.value="THB";
+function fmt(n,code){
+  var digits=n>=1000?0:(n>=10?2:4);
+  return n.toLocaleString("en-IN",{minimumFractionDigits:digits,maximumFractionDigits:digits})+" "+code;
+}
+function renderConv(){
+  if(!rates)return;
+  var amt=parseFloat(document.getElementById("amtIn").value)||0;
+  var from=fromSel.value,to=toSel.value;
+  var out=amt/rates[from]*rates[to];
+  document.getElementById("convOut").textContent=fmt(out,to);
+  document.getElementById("rateLine").textContent="1 "+from+" = "+fmt(rates[to]/rates[from],to)
+    +(live?" · live rate"+(rateDate?", "+rateDate:""):" · saved rate, live service unreachable");
+  document.getElementById("quickTable").innerHTML=["THB","VND","IDR","NPR","AED","USD"].map(function(code){
+    return "<tr><td>"+CURR[code]+"</td><td class='num'>"+fmt(1000*rates[code],code)+"</td></tr>";
+  }).join("");
+}
+["amtIn","fromSel","toSel"].forEach(function(id){document.getElementById(id).addEventListener("input",renderConv)});
+document.getElementById("swapBtn").addEventListener("click",function(){
+  var t=fromSel.value;fromSel.value=toSel.value;toSel.value=t;renderConv();
+});
+function useFallback(){rates=FALLBACK;live=false;renderConv()}
+if(window.fetch){
+  fetch("https://open.er-api.com/v6/latest/INR").then(function(r){return r.json()}).then(function(d){
+    if(d&&d.result==="success"&&d.rates&&d.rates.USD){
+      rates={};Object.keys(CURR).forEach(function(code){rates[code]=d.rates[code]||FALLBACK[code]});
+      live=true;rateDate=d.time_last_update_utc?new Date(d.time_last_update_utc).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+      renderConv();
+    }else useFallback();
+  }).catch(useFallback);
+}else useFallback();
+
+renderPlan();renderCheck();
+})();
+</script>
+</body>
+</html>
