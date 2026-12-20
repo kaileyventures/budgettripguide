@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: '%s | BudgetTripGuide',
   },
   description:
-    'Know the cost before you go. Budget trip cost per day for 28 cities in India and abroad, with day plans, stay links, currency rates, solo tips and scam alerts.',
+    'Daily budget for 28 cities in India and abroad, with day plans, stay links and currency rates.',
   applicationName: SITE_NAME,
   authors: [{ name: 'Yallah Habibi', url: 'https://yallahhabibi.is-a.dev/' }],
   creator: 'Yallah Habibi',
@@ -38,12 +38,12 @@ export const metadata: Metadata = {
   keywords: [
     'budget travel', 'trip cost per day', 'budget itinerary',
     'cheap travel India', 'international budget trip', 'solo travel tips',
-    'hidden gem places', 'hostel budget', 'currency converter',
+    'hostel budget', 'currency converter',
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'BudgetTripGuide: Know the cost before you go',
-    description: '28 cities priced per day. Day plans, stay, currency, solo tips.',
+    title: 'BudgetTripGuide: Budget Trip Cost Per Day',
+    description: 'Daily budget, day plans, stay links and currency rates for 28 cities.',
     url: SITE,
     siteName: SITE_NAME,
     locale: 'en_IN',
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BudgetTripGuide: Know the cost before you go',
-    description: '28 cities priced per day. Day plans, stay, currency, solo tips.',
+    title: 'BudgetTripGuide: Budget Trip Cost Per Day',
+    description: 'Daily budget, day plans, stay links and currency rates for 28 cities.',
     images: [OG_IMAGE],
   },
   robots: {
@@ -84,19 +84,11 @@ export default function RootLayout({
                   <svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" strokeWidth="3"/><path d="M32 16l-4.5 11.5L16 32l4.5-11.5z" fill="currentColor"/></svg>
                 </span>
                 <div>
-                  <h2>Know the cost before you go?</h2>
-                  <p>28 cities priced per day.</p>
-                  <Link className="foot-cta" href="/#planner">↘ Plan a trip</Link>
-                  <Link className="foot-cta" href="/#cities">↘ Browse cities</Link>
+                  <h2>Plan your next trip</h2>
+                  <Link className="foot-cta" href="/#planner">Plan a trip</Link>
+                  <Link className="foot-cta" href="/#cities">Browse cities</Link>
                 </div>
               </div>
-              <nav aria-label="Explore">
-                <h3>Explore</h3>
-                <Link href="/#cities">Cities</Link>
-                <Link href="/#planner">Plan</Link>
-                <Link href="/#currency">Currency</Link>
-                <Link href="/#updates">Updates</Link>
-              </nav>
               <nav aria-label="Popular cities">
                 <h3>Cities</h3>
                 <Link href="/cities/bangkok">Bangkok</Link>
