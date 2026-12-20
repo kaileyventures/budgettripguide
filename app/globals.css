@@ -664,3 +664,11 @@ footer nav:last-child a:hover{background:transparent;border-color:transparent}
 .hero2-cta .textlink{margin-left:18px;font-weight:600}
 @media(max-width:860px){.infogrid{grid-template-columns:1fr 1fr}.hero2-cta .textlink{margin-left:14px}}
 @media(max-width:430px){.infogrid{grid-template-columns:1fr}}
+
+/* Visitor country switcher in the header */
+.home-switch{margin-left:8px}
+.home-switch .select-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;white-space:nowrap}
+.home-switch .select-menu{right:0;left:auto;min-width:240px;max-height:320px;overflow:auto}
+.price-note{margin:10px 0 0}
+@media(max-width:860px){.home-switch{margin-left:8px}.home-switch .select-btn{padding:7px 10px;font-size:12px}.toggle{margin-left:8px}}
+@media(max-width:480px){.nav{gap:8px}.brand{font-size:17px}.home-switch .select-btn{padding:6px 8px;font-size:11px;gap:4px}.toggle{padding:6px 10px;font-size:12px;margin-left:0}}

@@ -6,6 +6,7 @@ import Parallax from '@/components/Parallax';
 import BackToTop from '@/components/BackToTop';
 import { Sora, Inter } from 'next/font/google';
 import { OG_IMAGE, SITE, SITE_NAME } from '@/lib/seo';
+import { LocaleProvider } from '@/components/Locale';
 
 const display = Sora({
   subsets: ['latin'],
@@ -73,6 +74,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <LocaleProvider>
         <Header />
         <Parallax />
         <main>{children}</main>
@@ -115,6 +117,7 @@ export default function RootLayout({
           <div className="foot-huge" aria-hidden="true">Budget<b>Trip</b>Guide</div>
         </footer>
         <BackToTop />
+        </LocaleProvider>
       </body>
     </html>
   );

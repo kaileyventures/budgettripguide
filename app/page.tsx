@@ -8,6 +8,7 @@ import Currency from '@/components/Currency';
 import { CityGrid, Checklist } from '@/components/Chrome';
 import Updates from '@/components/Updates';
 import HeroRotator from '@/components/HeroRotator';
+import { Money, PriceNote } from '@/components/Locale';
 
 export const metadata: Metadata = {
   title: { absolute: 'BudgetTripGuide: Budget Trip Cost Per Day, India and Abroad' },
@@ -64,11 +65,12 @@ export default function Home() {
               <Link key={c.slug} href={`/cities/${c.slug}`}>
                 <span className="index-name">{c.name}<small>{c.country}</small></span>
                 <span className="index-dots" aria-hidden="true" />
-                <span className="index-price">{inr(c.perDay)}<small>/day</small></span>
+                <span className="index-price"><Money amount={c.perDay} /><small>/day</small></span>
               </Link>
             ))}
           </nav>
 
+          <PriceNote />
           <p className="hero2-cta">
             <a className="btn" href="#planner">Plan a trip</a>
             <a className="textlink" href="#cities">All {cities.length} cities</a>
