@@ -4,16 +4,18 @@ import './globals.css';
 import { Header } from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
 import BackToTop from '@/components/BackToTop';
-import { Fraunces, Inter } from 'next/font/google';
+import { Sora, Inter } from 'next/font/google';
 import { OG_IMAGE, SITE, SITE_NAME } from '@/lib/seo';
 
-const display = Fraunces({
+const display = Sora({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
 });
+// latin-ext carries the rupee sign (U+20B9), which Sora does not have.
+// Heading stacks fall back to this font for ₹, see globals.css.
 const body = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-body',
   display: 'swap',
 });
