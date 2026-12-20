@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | BudgetTripGuide',
   },
   description:
-    'Know the cost before you go. Budget trip cost per day for 20 cities in India and abroad, with day plans, stay links, currency rates, solo tips and scam alerts.',
+    'Know the cost before you go. Budget trip cost per day for 28 cities in India and abroad, with day plans, stay links, currency rates, solo tips and scam alerts.',
   applicationName: SITE_NAME,
   authors: [{ name: 'Yallah Habibi', url: 'https://yallahhabibi.is-a.dev/' }],
   creator: 'Yallah Habibi',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     title: 'BudgetTripGuide: Know the cost before you go',
-    description: '20 cities priced per day. Day plans, stay, currency, solo tips.',
+    description: '28 cities priced per day. Day plans, stay, currency, solo tips.',
     url: SITE,
     siteName: SITE_NAME,
     locale: 'en_IN',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BudgetTripGuide: Know the cost before you go',
-    description: '20 cities priced per day. Day plans, stay, currency, solo tips.',
+    description: '28 cities priced per day. Day plans, stay, currency, solo tips.',
     images: [OG_IMAGE],
   },
   robots: {

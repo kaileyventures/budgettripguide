@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/cities/${c.slug}`,
       changeFrequency: 'monthly' as const,
       priority: c.hidden ? 0.7 : 0.85,
-      images: [c.img.replace(/&/g, '&amp;')],
+      images: [c.img.replace(/&/g, '&amp;')], // Next writes image URLs raw; escape & for valid XML
     })),
   ];
 }

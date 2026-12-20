@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { jsonLd, SITE } from '@/lib/seo';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
+import { Icon, shortText } from '@/components/Visual';
 import { cities, inr } from '@/lib/cities';
 import Planner from '@/components/Planner';
 import Currency from '@/components/Currency';
 import { CityGrid, Checklist } from '@/components/Chrome';
 import Updates from '@/components/Updates';
+import HeroRotator from '@/components/HeroRotator';
 
 export const metadata: Metadata = {
   title: { absolute: 'BudgetTripGuide: Budget Trip Cost Per Day, India and Abroad' },
   description:
-    'Budget trip cost per day for 20 cities, including hidden gems. Day by day plans, hostel and hotel links, live currency, solo tips and scam alerts.',
+    'Budget trip cost per day for 28 cities, including hidden gems. Day by day plans, hostel and hotel links, live currency, solo tips and scam alerts.',
   alternates: { canonical: '/' },
   openGraph: { url: SITE },
 };
@@ -20,7 +22,7 @@ const FAQS = [
   ['What does the per day cost include?',
    'Stay, food, local travel and sights for one person, budget style. Flights, visa and shopping are extra. Prices are planning estimates, check before you book.'],
   ['Which cities are covered?',
-   '20 cities across India and abroad, including hidden gems like Bundi, Orchha, Majuli, Ziro, Pai, Kampot, Ninh Binh and Ella.'],
+   '28 cities across India and abroad, including hidden gems like Bundi, Pai, Luang Prabang, Yogyakarta, Tbilisi, Almaty and Chefchaouen.'],
   ['Is it useful for solo travellers?',
    'Yes. Every city has solo stay areas, a scam to skip, emergency numbers and a day plan you can copy or download.'],
   ['Where do daily updates come from?',
@@ -33,7 +35,9 @@ export default function Home() {
     .map((slug) => cities.find((c) => c.slug === slug))
     .filter((c) => c !== undefined);
   const index = (picks.length >= 4 ? picks : cities).slice(0, 5);
-  const hero = cities.find((c) => c.slug === 'bali') ?? cities[0];
+  const heroCities = ['bali', 'chefchaouen', 'bangkok', 'luang-prabang', 'jaipur', 'almaty', 'ella', 'tbilisi']
+    .map((slug) => cities.find((c) => c.slug === slug))
+    .filter((c) => c !== undefined);
   const scams = cities
     .filter((c) => ['agra', 'bangkok', 'goa', 'hanoi', 'bali'].includes(c.slug))
     .slice(0, 5);
@@ -92,26 +96,7 @@ export default function Home() {
           </p>
         </div>
 
-        <Link className="ticket" href={`/cities/${hero.slug}`} aria-label={`${hero.name}, ${inr(hero.perDay)} a day`}>
-          <span className="ticket-photo">
-            <span className="ph" data-parallax="0.035">
-              <Image
-                src={hero.img}
-                alt={`${hero.name}, ${hero.country}, budget trip at ${inr(hero.perDay)} a day`}
-                sizes="(max-width: 760px) 100vw, 42vw"
-                fetchPriority="high"
-                width={900}
-                height={1200}
-                priority
-              />
-            </span>
-            <span className="stamp">{cities.length} cities priced</span>
-          </span>
-          <span className="ticket-stub">
-            <span><b>{hero.name}</b>, {hero.country}</span>
-            <span>{inr(hero.perDay)} a day</span>
-          </span>
-        </Link>
+        <HeroRotator cities={heroCities} total={cities.length} />
       </div>
 
       <section id="cities">
@@ -150,17 +135,16 @@ export default function Home() {
 
       <section id="scams">
         <h2>Scams to skip</h2>
-        <div className="tablewrap">
-          <table>
-            <tbody>
-              {scams.map((c) => (
-                <tr key={c.slug}>
-                  <td><Link href={`/cities/${c.slug}`}>{c.name}</Link></td>
-                  <td>{c.scam}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="scamgrid">
+          {scams.map((c) => (
+            <Link className="scamcard" key={c.slug} href={`/cities/${c.slug}`}>
+              <SafeImage src={c.img} alt={`${c.name}, ${c.country}`} width={320} height={200} sizes="(max-width: 760px) 44vw, 20vw" loading="lazy" />
+              <span className="scamcard-body">
+                <b><Icon name="shield" />{c.name}</b>
+                <span>{shortText(c.scam, 76)}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
