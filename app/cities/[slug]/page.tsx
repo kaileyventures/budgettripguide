@@ -10,12 +10,7 @@ import { CountryUpdate } from '@/components/Updates';
 import { jsonLd, SITE } from '@/lib/seo';
 import SafeImage from '@/components/SafeImage';
 import { InfoGrid } from '@/components/Visual';
-
-const ADVICE_SLUG: Record<string, string> = {
-  UAE: 'united-arab-emirates',
-  USA: 'usa',
-  'United States': 'usa',
-};
+import { HomeAdviceLink, Money, PriceNote } from '@/components/Locale';
 
 export function generateStaticParams() {
   return cities.map((c) => ({ slug: c.slug }));
@@ -70,9 +65,6 @@ export default async function CityPage({
       Number(b.region === c.region) - Number(a.region === c.region)
       || Number(Boolean(b.hidden)) - Number(Boolean(a.hidden)));
   const mapsQuery = encodeURIComponent(`${c.name}, ${c.country}`);
-  const adviceSlug = ADVICE_SLUG[c.country]
-    ?? c.country.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const advice = `https://www.gov.uk/foreign-travel-advice/${adviceSlug}`;
   const url = `${SITE}/cities/${c.slug}`;
   const graph = {
     '@context': 'https://schema.org',
@@ -108,7 +100,7 @@ export default async function CityPage({
           <nav className="meta" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href="/#cities">Cities</Link> / {c.name} · {c.country} · Best {c.best}
           </nav>
-          <h1>{c.name} on {inr(c.perDay)} a day</h1>
+          <h1>{c.name} on <Money amount={c.perDay} /> a day</h1>
           <p className="lede">{c.blurb}</p>
         </div>
         <div className="heroimg" data-parallax="0.04">
@@ -128,9 +120,10 @@ export default async function CityPage({
       <section id="cost">
         <h2>Cost</h2>
         <p className="sub">Per person, flights not included.</p>
+        <PriceNote />
         <p className="costline">
-          2 days {inr(c.perDay * 2)} · 3 days {inr(c.perDay * 3)} · 5 days {inr(c.perDay * 5)}
-          <span>Luxury {inr(c.luxuryPerDay)} a day</span>
+          2 days <Money amount={c.perDay * 2} /> · 3 days <Money amount={c.perDay * 3} /> · 5 days <Money amount={c.perDay * 5} />
+          <span>Luxury <Money amount={c.luxuryPerDay} /> a day</span>
         </p>
         <div className="pricerows">
           {([
@@ -141,12 +134,12 @@ export default async function CityPage({
           ] as const).map(([, k, v]) => (
             <div className="pricerow" key={k}>
               <span className="pricerow-main"><b>{k}</b><span className="minibar"><i style={{ transform: `scaleX(${v / c.perDay})` }} /></span></span>
-              <strong>{inr(v)}/day</strong>
+              <strong><Money amount={v} />/day</strong>
             </div>
           ))}
           <div className="pricerow totalrow">
             <span className="pricerow-main"><b>Total</b><small>per person, budget</small></span>
-            <strong>{inr(c.perDay)}/day</strong>
+            <strong><Money amount={c.perDay} />/day</strong>
           </div>
         </div>
         <h3 className="planhead">Stay in {c.name}</h3>
@@ -162,16 +155,16 @@ export default async function CityPage({
         <InfoGrid items={[
           ...(info ? [
             { icon: 'plane', label: 'Airport / station', text: info.airport },
-            { icon: 'ticket', label: 'Visa, Indian passport', text: info.visa },
+            { icon: 'ticket', label: 'Visa', text: info.visa, kind: 'visa' as const, dest: c.country },
             { icon: 'ticket', label: 'Pass', text: info.pass },
-            { icon: 'phone', label: 'SIM', text: info.sim },
+            { icon: 'phone', label: 'SIM', text: info.sim, kind: 'sim' as const, dest: c.country },
           ] : []),
           ...(guide ? [{ icon: 'bus', label: `Around ${c.name}`, text: guide.gettingAround }] : []),
         ]} />
           <p className="linkrow">
           <a className="btn" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noreferrer">Maps</a>
           <a className="btn ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`} target="_blank" rel="noreferrer">Directions</a>
-          <a className="btn ghost" href={advice} target="_blank" rel="noreferrer">{c.country} advice</a>
+          <HomeAdviceLink destCountry={c.country} />
         </p>
       </section>
 
@@ -202,7 +195,7 @@ export default async function CityPage({
             <Link key={x.slug} href={`/cities/${x.slug}`}>
               <SafeImage src={x.img} alt={`${x.name}, ${x.country}`} width={320} height={200} sizes="(max-width: 760px) 44vw, 22vw" loading="lazy" />
               <b>{x.name}</b>
-              <span>{x.country} · {inr(x.perDay)}/day</span>
+              <span>{x.country} · <Money amount={x.perDay} />/day</span>
             </Link>
           ))}
         </div>
