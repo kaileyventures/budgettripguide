@@ -13,10 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const city = cities.find((item) => item.slug === slug);
   if (!city) return { title: 'City not found' };
-  return {
-    title: `${city.name} on a budget: ${inr(city.perDay)} a day`,
-    description: city.blurb,
-  };
+  return { title: `${city.name} on a budget: ${inr(city.perDay)} a day`, description: city.blurb };
 }
 
 export default async function CityPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,18 +34,22 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <div className="stats">
             <div><strong>{inr(city.stay)}</strong><span>Stay / night</span></div>
             <div><strong>{inr(city.food)}</strong><span>Food / day</span></div>
-            <div><strong>{inr(city.transport)}</strong><span>Transport / day</span></div>
-            <div><strong>{inr(city.activities)}</strong><span>Activities / day</span></div>
+            <div><strong>{inr(city.travel)}</strong><span>Transport / day</span></div>
+            <div><strong>{inr(city.act)}</strong><span>Activities / day</span></div>
           </div>
-          <h2>Highlights</h2>
-          <ul>{city.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+          <h2>Suggested days</h2>
+          <ul>{city.days.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p><strong>Solo safety:</strong> {city.solo}</p>
+          <p><strong>Watch out:</strong> {city.scam}</p>
         </section>
         {guide && (
           <section className="section">
-            <h2>Where to stay, eat and get around</h2>
-            <p>{guide.stay}</p>
-            <p>{guide.food}</p>
-            <p>{guide.gettingAround}</p>
+            <h2>Where to stay and eat</h2>
+            <p><strong>Budget stay:</strong> {guide.stay.budget}</p>
+            <p><strong>Comfort stay:</strong> {guide.stay.comfort}</p>
+            <p><strong>Budget food:</strong> {guide.food.budget}</p>
+            <p><strong>Comfort food:</strong> {guide.food.comfort}</p>
+            <p><strong>Getting around:</strong> {guide.gettingAround}</p>
             <h2>Day by day</h2>
             {guide.days.map((day) => (
               <article key={day.title}>
@@ -66,25 +67,20 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         {info && (
           <section className="section">
             <h2>Practical information</h2>
-            <p><strong>Lodging:</strong> {info.lodging}</p>
+            <h3>Lodging</h3>
+            <ul>{info.lodging.map((item) => <li key={`${item.type}-${item.area}`}>{item.type} in {item.area}: {item.price}</li>)}</ul>
             <p><strong>Transport pass:</strong> {info.pass}</p>
             <p><strong>SIM / eSIM:</strong> {info.sim}</p>
+            <p><strong>Food spots:</strong> {info.foodSpots}</p>
             <p><strong>Visa:</strong> {info.visa}</p>
             <p><strong>Airport:</strong> {info.airport}</p>
+            <p><strong>Packing:</strong> {info.packing}</p>
             <p><strong>Emergency:</strong> {info.emergency}</p>
-            <h3>Food spots</h3>
-            <ul>{info.foodSpots.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h3>Packing</h3>
-            <ul>{info.packing.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         )}
         <section className="section">
           <h2>More budget cities</h2>
-          <ul>
-            {others.map((item) => (
-              <li key={item.slug}><Link href={`/cities/${item.slug}`}>{item.name}, {item.country} — {inr(item.perDay)} a day</Link></li>
-            ))}
-          </ul>
+          <ul>{others.map((item) => <li key={item.slug}><Link href={`/cities/${item.slug}`}>{item.name}, {item.country} — {inr(item.perDay)} a day</Link></li>)}</ul>
         </section>
       </main>
       <footer className="section"><p>BudgetTripGuide — realistic daily budgets, checked before you book.</p></footer>
