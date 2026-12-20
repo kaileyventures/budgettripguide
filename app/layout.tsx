@@ -102,6 +102,7 @@ export default function RootLayout({
               </nav>
               <nav aria-label="Travel help">
                 <h3>Help</h3>
+                <Link href="/luxury">Luxury guide</Link>
                 <Link href="/#solo">Solo</Link>
                 <Link href="/#scams">Scam alerts</Link>
                 <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noreferrer">UK advice</a>

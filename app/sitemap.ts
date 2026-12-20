@@ -5,6 +5,10 @@ import { SITE } from '@/lib/seo';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, changeFrequency: 'weekly', priority: 1 },
+    {
+      url: `${SITE}/luxury`, changeFrequency: 'monthly', priority: 0.9,
+      images: [(cities.find((c) => c.slug === 'bali')?.img ?? cities[0].img).replace(/&/g, '&amp;')],
+    },
     ...cities.map((c) => ({
       url: `${SITE}/cities/${c.slug}`,
       changeFrequency: 'monthly' as const,

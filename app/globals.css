@@ -791,3 +791,58 @@ footer nav a:hover{transform:translateX(4px)}
 .scamrows b{display:block;font-size:15px}
 .scamrows small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
 @media(max-width:760px){.scamrows{grid-template-columns:1fr}}
+
+/* Luxury page */
+.lux-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:36px}
+.lux-hero .heroimg img{height:430px}
+@media(max-width:860px){.lux-hero{grid-template-columns:1fr;gap:26px}.lux-hero .heroimg img{height:260px}}
+.lux-tools{margin-top:26px;display:grid;gap:14px}
+.lux-filters{margin-top:0;flex-wrap:wrap}
+.lux-searchrow{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;max-width:760px}
+.lux-searchrow input,.lux-searchrow select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.lux-tools .meta{margin:0}
+.lux-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.lux-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:96px}
+.lux-card>img{width:100%;height:230px;object-fit:cover;display:block;background:var(--sand)}
+.lux-pad{padding:22px}
+.lux-title{display:flex;justify-content:space-between;gap:18px;align-items:start}
+.lux-title h2{font-size:34px;margin:0}
+.lux-title .meta{margin:4px 0 0}
+.lux-from{text-align:right;white-space:nowrap}
+.lux-from span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.lux-from b{color:var(--accent-text);font-size:20px}
+.lux-area{color:var(--muted);margin:14px 0 18px}
+.lux-area b{color:var(--ink)}
+.lux-tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lux-tier{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.lux-tier-five{border-color:var(--saffron);background:var(--sand)}
+.lux-tier-head{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lux-tier-head b{color:var(--accent-text)}
+.lux-tier-head span{color:var(--muted)}
+.lux-tier-head strong{color:var(--ink);font-size:24px}
+.lux-rows{margin:0}
+.lux-rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lux-rows dt{color:var(--muted)}
+.lux-rows dd{margin:0;font-weight:650;text-align:right}
+.lux-rows .lux-total{border-bottom:0}
+.lux-rows .lux-total dd{color:var(--accent-text);font-size:18px}
+.lux-links{display:grid;gap:8px;margin-top:12px}
+.lux-links a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-weight:650}
+.lux-links a:hover{border-color:var(--accent)}
+.lux-links span{color:var(--muted);font-weight:500;font-size:13px;text-align:right}
+.lux-details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.lux-details summary{cursor:pointer;font-weight:700}
+.lux-details ul{margin:12px 0;padding-left:20px;color:var(--muted)}
+.lux-details p{color:var(--muted)}
+.lux-budgetlink{margin:16px 0 0}
+.lux-budgetlink a{color:var(--accent-text);font-weight:700}
+@media(max-width:1100px){.lux-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .lux-searchrow{grid-template-columns:1fr}
+ .lux-card>img{height:190px}
+ .lux-pad{padding:18px 16px}
+ .lux-title h2{font-size:30px}
+ .lux-from b{font-size:17px}
+ .lux-tiers{grid-template-columns:1fr}
+ .lux-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}
+}

@@ -132,9 +132,9 @@ export default function Home() {
       <section className="band">
         <div className="band-row luxury-row">
           <div className="luxury-copy">
-            <h2>Luxury prices</h2>
-            <p className="sub">Every city also has a luxury daily price. Pick Luxury in the planner to compare.</p>
-            <a className="btn" href="#planner">Compare prices</a>
+            <h2>Want luxury?</h2>
+            <p className="sub">4-star and 5-star prices for every city, with private tour costs.</p>
+            <Link className="btn" href="/luxury">See luxury guide</Link>
           </div>
           <SafeImage
             className="luxury-img"
