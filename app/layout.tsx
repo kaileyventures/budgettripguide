@@ -78,10 +78,12 @@ export default function RootLayout({
           <div className="wrap">
             <div className="footgrid">
               <div className="footbrand">
+                <span className="foot-stamp">28 cities priced</span>
                 <Link className="brand" href="/">
                   Budget<b>Trip</b>Guide
                 </Link>
-                <p>Costs first. Plan second.</p>
+                <p>Know the cost<br />before you go.</p>
+                <span className="foot-route" aria-hidden="true"><i /><i /><i /><i /></span>
               </div>
               <nav aria-label="Explore">
                 <h3>Explore</h3>
@@ -111,7 +113,7 @@ export default function RootLayout({
               </nav>
             </div>
             <div className="footbase">
-              <span>Estimates only. Photos: Unsplash, Wikimedia Commons.</span>
+              <span>Estimates only. Check before you book.</span>
               <span>
                 Developed by{' '}
                 <a href="https://yallahhabibi.is-a.dev/">Yallah Habibi</a>
