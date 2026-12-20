@@ -1,9 +1,24 @@
-import { getTravelUpdates, getCountryUpdate, formatDate } from '@/lib/updates';
+'use client';
+import { useEffect, useState } from 'react';
+import type { TravelUpdate } from '@/lib/updates';
+import { formatDate } from '@/lib/updates';
 
-// Server component. The fetch behind it revalidates every 86400 seconds,
-// so this section syncs once a day from the official feeds.
-export default async function Updates() {
-  const updates = await getTravelUpdates();
+// Client fetch from /api/updates, cached a day at the edge.
+// Pages stay static, so no R2 incremental cache is needed.
+function useUpdates() {
+  const [updates, setUpdates] = useState<TravelUpdate[] | null>(null);
+  useEffect(() => {
+    fetch('/api/updates')
+      .then((r) => r.json())
+      .then((d) => setUpdates(d.updates ?? []))
+      .catch(() => setUpdates([]));
+  }, []);
+  return updates;
+}
+
+export default function Updates() {
+  const updates = useUpdates();
+  if (updates === null) return <p className="sub">Loading official updates...</p>;
   if (updates.length === 0) {
     return (
       <p className="sub">
@@ -41,8 +56,9 @@ export default async function Updates() {
   );
 }
 
-export async function CountryUpdate({ country }: { country: string }) {
-  const u = await getCountryUpdate(country);
+export function CountryUpdate({ country }: { country: string }) {
+  const updates = useUpdates();
+  const u = updates?.find((x) => x.country === country);
   if (!u) return null;
   return (
     <section>
