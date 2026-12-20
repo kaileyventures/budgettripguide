@@ -164,35 +164,37 @@ export default function Planner({ initial = 'bangkok' }: { initial?: string }) {
       {days > guide.days.length && <p className="meta">Extra days repeat the best bits, slower.</p>}
 
       {optional.length > 0 && (
-        <>
-          <h3 className="planhead">Add places</h3>
-          <label className="freerow">
-            <input type="checkbox" checked={freeFirst} onChange={(e) => setFreeFirst(e.target.checked)} />
-            <span>Free first</span>
-            <span className="meta">{optional.filter((pl) => pl.free).length} of {optional.length} free</span>
-          </label>
+        <div className="addplaces">
+          <div className="addplaces-head">
+            <div>
+              <h3 className="planhead">Add extra places</h3>
+              <p>Tap a place to add it to your plan and total.</p>
+            </div>
+            <button type="button" className={`free-toggle${freeFirst ? ' on' : ''}`} aria-pressed={freeFirst} onClick={() => setFreeFirst(!freeFirst)}>
+              Free first <span>{optional.filter((pl) => pl.free).length} free</span>
+            </button>
+          </div>
           <div className="placegrid">
             {optional.map((pl) => {
               const on = added.includes(pl.name);
               return (
-                <label key={pl.name} className={`placecard${on ? ' on' : ''}`}>
-                  <input type="checkbox" checked={on} onChange={() => togglePlace(pl.name)} aria-label={`Add ${pl.name}`} />
-                  <span>
-                    <b>{pl.name}</b>{' '}
-                    {pl.free ? <span className="tag">Free</span> : <span className="tag">{inr(pl.cost)} est.</span>}
-                    <span className="meta place-meta">{pl.time}</span>
-                    <span className="place-note">{pl.note}</span>
+                <button type="button" key={pl.name} className={`placecard${on ? ' on' : ''}`} aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${pl.name}. ${pl.note}`} onClick={() => togglePlace(pl.name)}>
+                  <span className="place-check" aria-hidden="true">{on ? '✓' : '+'}</span>
+                  <span className="place-main">
+                    <b>{pl.name}</b>
+                    <small>{pl.time}</small>
                   </span>
-                </label>
+                  <span className={`place-price${pl.free ? ' free' : ''}`}>{pl.free ? 'FREE' : inr(pl.cost)}</span>
+                </button>
               );
             })}
           </div>
-          {addedPlaces.length > 0 && (
-            <p className="meta" style={{ marginTop: 12 }}>
-              Added: {addedPlaces.map((pl) => pl.name).join(', ')} · {inr(addedPerPerson)}/person
-            </p>
-          )}
-        </>
+          <div className={`added-bar${addedPlaces.length ? ' on' : ''}`} aria-live="polite">
+            {addedPlaces.length
+              ? <><b>{addedPlaces.length} added</b><span>{addedPlaces.map((pl) => pl.name).join(' · ')}</span><strong>+{inr(addedPerPerson * people)}</strong></>
+              : <><b>Nothing added yet</b><span>Free places are marked FREE.</span></>}
+          </div>
+        </div>
       )}
 
       <h3 className="planhead">Stay and food</h3>

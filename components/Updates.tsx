@@ -14,17 +14,23 @@ function useUpdates() {
   return updates;
 }
 
+function shortSource(source: string) {
+  if (source.includes('GOV.UK')) return 'UK advice';
+  if (source.includes('Canada')) return 'Canada advice';
+  if (source.includes('State')) return 'US advice';
+  return source;
+}
+
 function UpdateCard({ u }: { u: TravelUpdate }) {
   return (
-    <article className="update">
-      <p className="meta">
-        <span className="tag">{u.country}</span> {formatDate(u.updated)} · {u.source}
-      </p>
-      <p className="update-text"><strong>{u.title}</strong></p>
-      <p className="meta">
-        <a href={u.link} target="_blank" rel="noreferrer">Read</a>
-      </p>
-    </article>
+    <a className="update" aria-label={`${u.country}: ${u.title}`} href={u.link} target="_blank" rel="noreferrer">
+      <span className="update-country">{u.country}</span>
+      <span className="update-main">
+        <strong>{u.title}</strong>
+        <small>{formatDate(u.updated)} · {shortSource(u.source)}</small>
+      </span>
+      <span className="update-arrow" aria-hidden="true">↗</span>
+    </a>
   );
 }
 
@@ -49,7 +55,7 @@ export default function Updates() {
           <UpdateCard key={`${u.country}-${u.source}-${u.link}`} u={u} />
         ))}
       </div>
-      <p className="meta" style={{ marginTop: 14 }}>
+      <p className="meta updates-note">
         Official UK, US and Canada advice. Indian passport rules can differ.
       </p>
     </>
