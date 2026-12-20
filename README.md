@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://budgettripguide.pages.dev"><strong>Open the live site</strong></a>
   &nbsp;·&nbsp; <a href="#what-it-does">Features</a>
-  &nbsp;·&nbsp; <a href="#cities">Cities</a>
+  &nbsp;·&nbsp; <a href="#architecture">Architecture</a>
   &nbsp;·&nbsp; <a href="#how-a-plan-works">How a plan works</a>
   &nbsp;·&nbsp; <a href="#run-it-locally">Run locally</a>
   &nbsp;·&nbsp; <a href="#deploy">Deploy</a>
@@ -68,38 +68,108 @@ The site is built phone first, app-like and compact, with a light and a dark
 theme. Photos are real, every image URL is verified, and a local fallback
 photo loads if a photo host ever fails, so nothing shows as a broken image.
 
-## Cities
+## Architecture
 
-28 cities in all, 8 in India and 20 international. Hidden gems are marked
-with ◆. Prices are per person per day, budget style, flights extra.
+The site is data driven. City content lives in typed TypeScript files, pages
+are generated from that data at build time, and only two things stay live at
+runtime: currency rates and official travel updates.
 
-**India**
+```mermaid
+flowchart TD
+    subgraph Data["lib/ - typed content, single source of truth"]
+        C[cities.ts<br/>28 cities, per day costs]
+        I[itineraries.ts<br/>day by day plans]
+        P[places.ts<br/>optional places]
+        PR[practical.ts<br/>visa, SIM, airport, emergency]
+        ST[stay.ts<br/>stay search links]
+        SEO[seo.ts<br/>site URL, structured data]
+    end
 
-| City | ₹/day | | City | ₹/day |
-|---|---:|---|---|---:|
-| Jaipur | 1,600 | | Bundi ◆ | 1,300 |
-| Goa | 1,900 | | Orchha ◆ | 1,250 |
-| Manali | 1,500 | | Majuli ◆ | 1,400 |
-| Agra | 1,700 | | Ziro ◆ | 1,700 |
+    subgraph Pages["app/ - Next.js App Router"]
+        HOME[page.tsx<br/>home, planner, currency]
+        CITY["cities/[slug]/page.tsx<br/>one static page per city"]
+        META[sitemap.ts + robots.ts<br/>generated from city data]
+        API["api/updates/route.ts<br/>daily updates endpoint"]
+    end
 
-**International**
+    subgraph UI["components/ - client pieces"]
+        PL[Planner.tsx]
+        CU[Currency.tsx]
+        UP[Updates.tsx]
+        HR[HeroRotator.tsx]
+        SI[SafeImage.tsx<br/>photo fallback]
+        CH[Chrome.tsx<br/>cards, filters]
+    end
 
-| City | Country | ₹/day | City | Country | ₹/day |
-|---|---|---:|---|---|---:|
-| Bangkok | Thailand | 2,600 | Pai ◆ | Thailand | 2,200 |
-| Hanoi | Vietnam | 2,100 | Kampot ◆ | Cambodia | 2,100 |
-| Bali | Indonesia | 2,800 | Ninh Binh ◆ | Vietnam | 1,900 |
-| Kathmandu | Nepal | 1,800 | Ella ◆ | Sri Lanka | 2,000 |
-| Dubai | UAE | 5,200 | Luang Prabang ◆ | Laos | 2,300 |
-| Singapore | Singapore | 5,800 | Yogyakarta ◆ | Indonesia | 2,400 |
-| Kuala Lumpur | Malaysia | 2,700 | Da Lat ◆ | Vietnam | 2,100 |
-| Colombo | Sri Lanka | 2,300 | Pokhara ◆ | Nepal | 1,900 |
-| Sigiriya ◆ | Sri Lanka | 2,300 | Tbilisi ◆ | Georgia | 3,000 |
-| Almaty ◆ | Kazakhstan | 3,200 | Chefchaouen ◆ | Morocco | 3,400 |
+    subgraph Live["Live sources"]
+        FX[Daily exchange rates]
+        GOV[GOV.UK advice]
+        US[US State Department]
+        CA[Government of Canada]
+    end
 
-Each city has its own page with per day costs, best months to visit, a
-detailed plan, stay and food picks, how to reach, solo notes, the local scam
-to skip and the latest official update for that country.
+    C --> HOME
+    C --> CITY
+    C --> META
+    I --> PL
+    P --> PL
+    PR --> CITY
+    ST --> CITY
+    SEO --> HOME
+    SEO --> CITY
+    HOME --> PL
+    HOME --> CU
+    HOME --> UP
+    HOME --> HR
+    CITY --> PL
+    CITY --> UP
+    PL --> SI
+    CH --> SI
+    FX --> CU
+    GOV --> API
+    US --> API
+    CA --> API
+    API -->|edge cached 1 day| UP
+    HOME --> CF[Cloudflare Pages]
+    CITY --> CF
+    API --> CF
+```
+
+### How the pieces fit
+
+| Layer | What lives there | Why |
+|---|---|---|
+| `lib/` | All city content as typed data: costs, plans, places, practical info, stay links, SEO constants | One place to edit. Adding a city is a data change, not a page change |
+| `app/` | Home page, one generated page per city, sitemap, robots, manifest and the updates API route | Static pages for speed and search ranking, one small dynamic route for fresh updates |
+| `components/` | Planner, currency converter, updates list, hero rotator, cards, dropdowns, image fallback | Interactive pieces stay isolated, pages stay mostly server rendered |
+| `assets/` | Fallback photo and app icons, imported in code | They ship inside the build output, so they cannot 404 in production |
+| `app/globals.css` | The whole design system: palette, light and dark themes, mobile layout | One stylesheet, no utility soup, easy to audit |
+
+### Request flow
+
+1. **Build time:** Next.js reads `lib/` and generates the home page plus a
+   static page for every city, with metadata, canonical URLs and structured
+   data baked in. The sitemap and robots file come from the same data.
+2. **Visit:** Cloudflare Pages serves the static page. The planner, currency
+   converter and hero run in the browser from the same typed data.
+3. **Currency:** the converter fetches daily rates in the browser. If the
+   feed fails or returns an implausible number, it falls back to saved rates
+   and labels them on the page.
+4. **Updates:** `/api/updates` reads the UK, US and Canada advice feeds,
+   merges them per country and returns JSON cached at the edge for a day
+   (`s-maxage=86400`). One feed failing never blanks the section.
+5. **Photos:** every image goes through `SafeImage`. If the optimizer or the
+   photo host fails, it retries the direct URL, then a local fallback photo,
+   so a broken image never reaches the reader.
+
+### Adding a city
+
+1. Add the city and its per day costs to `lib/cities.ts`.
+2. Add its day plan to `lib/itineraries.ts`, optional places to
+   `lib/places.ts` and practical info to `lib/practical.ts`.
+3. Verify every photo URL returns a real image before shipping.
+4. Build. The city page, home card, sitemap entry and structured data are
+   generated automatically.
 
 ## Data, honestly
 
