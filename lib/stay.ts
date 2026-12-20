@@ -41,6 +41,9 @@ const ISO2: Record<string, string> = {
   Canada: 'ca', Mexico: 'mx', Brazil: 'br', Peru: 'pe',
 };
 
+// Some sites list the city under its older name.
+const CITY_SLUG: Record<string, string> = { Mysuru: 'mysore' };
+
 const HW_COUNTRY: Record<string, string> = {
   UAE: 'united-arab-emirates',
   USA: 'usa',
@@ -49,7 +52,7 @@ const HW_COUNTRY: Record<string, string> = {
 
 export function stayLinks(city: StayCity, home?: { code: string; currency: string }): StayLink[] {
   const q = encodeURIComponent(`${city.name}, ${city.country}`);
-  const citySlug = slug(city.name);
+  const citySlug = CITY_SLUG[city.name] ?? slug(city.name);
   const continent = CONTINENT[city.country] ?? 'asia';
   const hwCountry = HW_COUNTRY[city.country] ?? slug(city.country);
   const iso = ISO2[city.country];
@@ -93,7 +96,7 @@ export function luxuryStayLinks(
   home?: { code: string; currency: string },
 ): StayLink[] {
   const q = encodeURIComponent(`${city.name}, ${city.country}`);
-  const citySlug = slug(city.name);
+  const citySlug = CITY_SLUG[city.name] ?? slug(city.name);
   const iso = ISO2[city.country];
   const links: StayLink[] = [
     {

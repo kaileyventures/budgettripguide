@@ -27,7 +27,7 @@ export type TravelUpdate = {
   source: string;
 };
 
-const COUNTRIES: { country: string; slug: string; usName: string }[] = [
+const COUNTRIES: { country: string; slug: string; usName: string; caSlug?: string }[] = [
   { country: 'India', slug: 'india', usName: 'India' },
   { country: 'Thailand', slug: 'thailand', usName: 'Thailand' },
   { country: 'Vietnam', slug: 'vietnam', usName: 'Vietnam' },
@@ -42,6 +42,11 @@ const COUNTRIES: { country: string; slug: string; usName: string }[] = [
   { country: 'Georgia', slug: 'georgia', usName: 'Georgia' },
   { country: 'Kazakhstan', slug: 'kazakhstan', usName: 'Kazakhstan' },
   { country: 'Morocco', slug: 'morocco', usName: 'Morocco' },
+  { country: 'Turkey', slug: 'turkey', usName: 'Turkey', caSlug: 'turkiye' },
+  { country: 'Egypt', slug: 'egypt', usName: 'Egypt' },
+  { country: 'Portugal', slug: 'portugal', usName: 'Portugal' },
+  { country: 'Hungary', slug: 'hungary', usName: 'Hungary' },
+  { country: 'Uzbekistan', slug: 'uzbekistan', usName: 'Uzbekistan' },
 ];
 
 const MAX_PER_COUNTRY = 3;
@@ -167,7 +172,7 @@ async function fetchUsState(): Promise<TravelUpdate[]> {
 
 async function fetchCanada(c: (typeof COUNTRIES)[number]): Promise<TravelUpdate | null> {
   const html = await fetchText(
-    `https://travel.gc.ca/destinations/${c.slug}`,
+    `https://travel.gc.ca/destinations/${c.caSlug ?? c.slug}`,
     'text/html',
   );
   if (!html) return null;
@@ -186,7 +191,7 @@ async function fetchCanada(c: (typeof COUNTRIES)[number]): Promise<TravelUpdate 
     title: heading ? decode(heading) : `${c.country} travel advice`,
     summary,
     updated,
-    link: `https://travel.gc.ca/destinations/${c.slug}`,
+    link: `https://travel.gc.ca/destinations/${c.caSlug ?? c.slug}`,
     source: 'Government of Canada travel advice',
   };
 }

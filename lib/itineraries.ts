@@ -10,12 +10,6 @@ export type DayPlan = {
   food: string;
   cost: number; // INR estimate for the day, excluding stay
 };
-export type CityGuide = {
-  stay: { budget: string; comfort: string };
-  food: { budget: string; comfort: string };
-  gettingAround: string;
-  days: DayPlan[];
-};
 
 export const guides: Record<string, CityGuide> = {
   jaipur: {
@@ -445,4 +439,241 @@ export const guides: Record<string, CityGuide> = {
       { title: "Slow medina", morning: "Souks for woven blankets and leather, bargain calmly.", afternoon: "Rooftop cafe and mountain views.", evening: "Last blue hour photos.", transport: "Walking all day.", food: "Bakery breakfast, final tagine.", cost: 1200 },
     ],
   },
+  "delhi": {
+    stay: { budget: "Hostel or guesthouse in Paharganj, Karol Bagh, price in lodging rows below.", comfort: "Hotel in Connaught Place, Hauz Khas." },
+    food: { budget: "Old Delhi chaat and parathas ₹150-300.", comfort: "Khan Market or CP dinner ₹900-1,500 for two." },
+    gettingAround: "Metro plus app cabs. Walk Old Delhi early.",
+    days: [
+      { title: "Humayun Tomb", morning: "Humayun Tomb. Mughal garden tomb, go early.", afternoon: "Jama Masjid. Old Delhi mosque, dress modestly.", evening: "Dinner near Paharganj, Karol Bagh, early night if tomorrow starts early.", transport: "Metro plus app cabs. Walk Old Delhi early.", food: "Old Delhi chaat and parathas ₹150-300", cost: 1000 },
+      { title: "Chandni Chowk food walk", morning: "Chandni Chowk food walk. Free to walk, pay for food.", afternoon: "Lodhi Gardens. Tombs and lawns, best morning.", evening: "Dinner near Paharganj, Karol Bagh, early night if tomorrow starts early.", transport: "Metro plus app cabs. Walk Old Delhi early.", food: "Old Delhi chaat and parathas ₹150-300", cost: 1050 },
+      { title: "Qutub Minar", morning: "Qutub Minar. Mehrauli tower complex.", afternoon: "Agrasen ki Baoli. Stepwell near Connaught Place.", evening: "Dinner near Paharganj, Karol Bagh, early night if tomorrow starts early.", transport: "Metro plus app cabs. Walk Old Delhi early.", food: "Old Delhi chaat and parathas ₹150-300", cost: 1150 },
+      { title: "Red Fort", morning: "Red Fort. Closed Mondays in recent schedules, check first.", afternoon: "Hauz Khas Village. Lake, ruins and cafes.", evening: "Dinner near Paharganj, Karol Bagh, early night if tomorrow starts early.", transport: "Metro plus app cabs. Walk Old Delhi early.", food: "Old Delhi chaat and parathas ₹150-300", cost: 1200 },
+    ],
+  },
+  "mumbai": {
+    stay: { budget: "Hostel or guesthouse in Andheri, Bandra hostels, price in lodging rows below.", comfort: "Hotel in Bandra, Colaba." },
+    food: { budget: "Vada pav, Irani cafe, thali ₹150-350.", comfort: "Bandra or Colaba dinner ₹1,200-2,000 for two." },
+    gettingAround: "Local train off-peak, metro, app cabs. Avoid peak crowds with luggage.",
+    days: [
+      { title: "Gateway of India", morning: "Gateway of India. Harbour landmark, early is calmer.", afternoon: "Marine Drive. Sunset promenade.", evening: "Dinner near Andheri, Bandra hostels, early night if tomorrow starts early.", transport: "Local train off-peak, metro, app cabs. Avoid peak crowds with luggage.", food: "Vada pav, Irani cafe, thali ₹150-350", cost: 1200 },
+      { title: "Bandra Bandstand", morning: "Bandra Bandstand. Sea-facing walk.", afternoon: "Elephanta Caves. Ferry plus entry estimate, closed Mondays in recent schedules.", evening: "Dinner near Andheri, Bandra hostels, early night if tomorrow starts early.", transport: "Local train off-peak, metro, app cabs. Avoid peak crowds with luggage.", food: "Vada pav, Irani cafe, thali ₹150-350", cost: 1300 },
+      { title: "Chhatrapati Shivaji Terminus", morning: "Chhatrapati Shivaji Terminus. View the facade, heritage tours are separate.", afternoon: "Dhobi Ghat viewpoint. View from bridge, do not enter work areas.", evening: "Dinner near Andheri, Bandra hostels, early night if tomorrow starts early.", transport: "Local train off-peak, metro, app cabs. Avoid peak crowds with luggage.", food: "Vada pav, Irani cafe, thali ₹150-350", cost: 1400 },
+      { title: "Sanjay Gandhi National Park", morning: "Sanjay Gandhi National Park. Forest inside the city, Kanheri Caves extra.", afternoon: "Juhu Beach. Street food and sunset.", evening: "Dinner near Andheri, Bandra hostels, early night if tomorrow starts early.", transport: "Local train off-peak, metro, app cabs. Avoid peak crowds with luggage.", food: "Vada pav, Irani cafe, thali ₹150-350", cost: 1500 },
+    ],
+  },
+  "varanasi": {
+    stay: { budget: "Hostel or guesthouse in Assi Ghat, Godowlia, price in lodging rows below.", comfort: "Hotel in Assi, Cantonment." },
+    food: { budget: "Kachori, lassi, chaat ₹120-300.", comfort: "Cafe or hotel dinner ₹700-1,200 for two." },
+    gettingAround: "Walk ghats and lanes, e-rickshaws for longer hops.",
+    days: [
+      { title: "Sunrise boat ride", morning: "Sunrise boat ride. Shared boat estimate, agree route first.", afternoon: "Ganga Aarti. Free from ghat steps, arrive early.", evening: "Dinner near Assi Ghat, Godowlia, early night if tomorrow starts early.", transport: "Walk ghats and lanes, e-rickshaws for longer hops.", food: "Kachori, lassi, chaat ₹120-300", cost: 750 },
+      { title: "Assi Ghat morning", morning: "Assi Ghat morning. Yoga, chai and river light.", afternoon: "Kashi Vishwanath corridor. Entry rules and queues change, carry ID.", evening: "Dinner near Assi Ghat, Godowlia, early night if tomorrow starts early.", transport: "Walk ghats and lanes, e-rickshaws for longer hops.", food: "Kachori, lassi, chaat ₹120-300", cost: 800 },
+      { title: "Sarnath", morning: "Sarnath. Buddhist site outside town.", afternoon: "Manikarnika Ghat. Observe quietly, no photos of cremations.", evening: "Dinner near Assi Ghat, Godowlia, early night if tomorrow starts early.", transport: "Walk ghats and lanes, e-rickshaws for longer hops.", food: "Kachori, lassi, chaat ₹120-300", cost: 900 },
+      { title: "Bharat Kala Bhavan", morning: "Bharat Kala Bhavan. BHU museum.", afternoon: "Old city lanes. Silk, sweets and temples.", evening: "Dinner near Assi Ghat, Godowlia, early night if tomorrow starts early.", transport: "Walk ghats and lanes, e-rickshaws for longer hops.", food: "Kachori, lassi, chaat ₹120-300", cost: 950 },
+    ],
+  },
+  "udaipur": {
+    stay: { budget: "Hostel or guesthouse in Old city, Lal Ghat, price in lodging rows below.", comfort: "Hotel in Lake Pichola edge." },
+    food: { budget: "Thali and kachori ₹150-350.", comfort: "Rooftop dinner ₹900-1,600 for two." },
+    gettingAround: "Walk old city, autos and app cabs for Sajjangarh.",
+    days: [
+      { title: "City Palace", morning: "City Palace. Museum estimate, lake views inside.", afternoon: "Lake Pichola boat. Shared boat estimate, sunset slots fill.", evening: "Dinner near Old city, Lal Ghat, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs for Sajjangarh.", food: "Thali and kachori ₹150-350", cost: 900 },
+      { title: "Jagdish Temple", morning: "Jagdish Temple. Carved temple near palace.", afternoon: "Gangaur Ghat. Free lakefront steps.", evening: "Dinner near Old city, Lal Ghat, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs for Sajjangarh.", food: "Thali and kachori ₹150-350", cost: 950 },
+      { title: "Sajjangarh Monsoon Palace", morning: "Sajjangarh Monsoon Palace. Sunset hill palace, transport extra.", afternoon: "Bagore Ki Haveli dance. Evening folk show estimate.", evening: "Dinner near Old city, Lal Ghat, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs for Sajjangarh.", food: "Thali and kachori ₹150-350", cost: 1050 },
+      { title: "Fateh Sagar Lake", morning: "Fateh Sagar Lake. Promenade and snacks.", afternoon: "Saheliyon Ki Bari. Garden fountains.", evening: "Dinner near Old city, Lal Ghat, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs for Sajjangarh.", food: "Thali and kachori ₹150-350", cost: 1100 },
+    ],
+  },
+  "rishikesh": {
+    stay: { budget: "Hostel or guesthouse in Tapovan, Upper Tapovan, price in lodging rows below.", comfort: "Hotel in Tapovan, river side." },
+    food: { budget: "Cafe thali and momos ₹180-400.", comfort: "River cafe dinner ₹800-1,400 for two." },
+    gettingAround: "Walk bridges, shared autos, scooter only with licence.",
+    days: [
+      { title: "Triveni Ghat Aarti", morning: "Triveni Ghat Aarti. Free evening ceremony.", afternoon: "Beatles Ashram. Forest murals, entry estimate.", evening: "Dinner near Tapovan, Upper Tapovan, early night if tomorrow starts early.", transport: "Walk bridges, shared autos, scooter only with licence.", food: "Cafe thali and momos ₹180-400", cost: 850 },
+      { title: "Ram Jhula walk", morning: "Ram Jhula walk. Bridge and ashram lanes.", afternoon: "Neer Garh Waterfall. Short hike, entry estimate.", evening: "Dinner near Tapovan, Upper Tapovan, early night if tomorrow starts early.", transport: "Walk bridges, shared autos, scooter only with licence.", food: "Cafe thali and momos ₹180-400", cost: 900 },
+      { title: "Ganga rafting", morning: "Ganga rafting. Licensed operator estimate, season dependent.", afternoon: "Parmarth Niketan. Ashram and Ganga views.", evening: "Dinner near Tapovan, Upper Tapovan, early night if tomorrow starts early.", transport: "Walk bridges, shared autos, scooter only with licence.", food: "Cafe thali and momos ₹180-400", cost: 1000 },
+      { title: "Kunjapuri sunrise", morning: "Kunjapuri sunrise. Shared cab estimate, clear mornings best.", afternoon: "Tapovan cafes. Free to walk, coffee optional.", evening: "Dinner near Tapovan, Upper Tapovan, early night if tomorrow starts early.", transport: "Walk bridges, shared autos, scooter only with licence.", food: "Cafe thali and momos ₹180-400", cost: 1050 },
+    ],
+  },
+  "kochi": {
+    stay: { budget: "Hostel or guesthouse in Fort Kochi, Mattancherry, price in lodging rows below.", comfort: "Hotel in Fort Kochi heritage stays." },
+    food: { budget: "Kerala meals and seafood ₹180-450.", comfort: "Fort Kochi dinner ₹900-1,600 for two." },
+    gettingAround: "Walk Fort Kochi, ferries and metro to Ernakulam.",
+    days: [
+      { title: "Chinese fishing nets", morning: "Chinese fishing nets. Free to watch, fish buying optional.", afternoon: "Mattancherry Palace. Murals, closed Fridays in recent schedules.", evening: "Dinner near Fort Kochi, Mattancherry, early night if tomorrow starts early.", transport: "Walk Fort Kochi, ferries and metro to Ernakulam.", food: "Kerala meals and seafood ₹180-450", cost: 950 },
+      { title: "Jew Town lanes", morning: "Jew Town lanes. Spice and antique shops.", afternoon: "St Francis Church. Old European church in India.", evening: "Dinner near Fort Kochi, Mattancherry, early night if tomorrow starts early.", transport: "Walk Fort Kochi, ferries and metro to Ernakulam.", food: "Kerala meals and seafood ₹180-450", cost: 1000 },
+      { title: "Fort Kochi beach walk", morning: "Fort Kochi beach walk. Sunset and street art.", afternoon: "Kathakali show. Makeup viewing plus show estimate.", evening: "Dinner near Fort Kochi, Mattancherry, early night if tomorrow starts early.", transport: "Walk Fort Kochi, ferries and metro to Ernakulam.", food: "Kerala meals and seafood ₹180-450", cost: 1100 },
+      { title: "Cherai Beach", morning: "Cherai Beach. Bus or cab estimate, calm beach.", afternoon: "Kumbalangi village. Backwater village tour estimate.", evening: "Dinner near Fort Kochi, Mattancherry, early night if tomorrow starts early.", transport: "Walk Fort Kochi, ferries and metro to Ernakulam.", food: "Kerala meals and seafood ₹180-450", cost: 1150 },
+    ],
+  },
+  "hampi": {
+    stay: { budget: "Hostel or guesthouse in Hampi Bazaar, Virupapur Gaddi, price in lodging rows below.", comfort: "Hotel in Kamalapur, Hospet." },
+    food: { budget: "Thali and cafe meals ₹150-350.", comfort: "Resort or cafe dinner ₹800-1,400 for two." },
+    gettingAround: "Cycle, walk, autos for distant ruins.",
+    days: [
+      { title: "Virupaksha Temple", morning: "Virupaksha Temple. Living temple at bazaar end.", afternoon: "Vittala Temple. Stone chariot complex estimate.", evening: "Dinner near Hampi Bazaar, Virupapur Gaddi, early night if tomorrow starts early.", transport: "Cycle, walk, autos for distant ruins.", food: "Thali and cafe meals ₹150-350", cost: 750 },
+      { title: "Matanga Hill sunrise", morning: "Matanga Hill sunrise. Best free view, climb in light.", afternoon: "Hampi Bazaar. Ruined market street.", evening: "Dinner near Hampi Bazaar, Virupapur Gaddi, early night if tomorrow starts early.", transport: "Cycle, walk, autos for distant ruins.", food: "Thali and cafe meals ₹150-350", cost: 800 },
+      { title: "Lotus Mahal", morning: "Lotus Mahal. Royal enclosure ticket area.", afternoon: "Coracle ride. Shared estimate, agree route.", evening: "Dinner near Hampi Bazaar, Virupapur Gaddi, early night if tomorrow starts early.", transport: "Cycle, walk, autos for distant ruins.", food: "Thali and cafe meals ₹150-350", cost: 900 },
+      { title: "Anjanadri Hill", morning: "Anjanadri Hill. Sunset across the river.", afternoon: "Sanapur Lake. Boulders and sunset.", evening: "Dinner near Hampi Bazaar, Virupapur Gaddi, early night if tomorrow starts early.", transport: "Cycle, walk, autos for distant ruins.", food: "Thali and cafe meals ₹150-350", cost: 950 },
+    ],
+  },
+  "mysuru": {
+    stay: { budget: "Hostel or guesthouse in Gokulam, Devaraja Market side, price in lodging rows below.", comfort: "Hotel in City centre, Gokulam." },
+    food: { budget: "Mysore dosa and meals ₹120-300.", comfort: "Hotel dinner ₹800-1,400 for two." },
+    gettingAround: "Autos and app cabs, walk palace and market.",
+    days: [
+      { title: "Mysore Palace", morning: "Mysore Palace. Entry estimate, illumination on select evenings.", afternoon: "Devaraja Market. Flowers, spices, bananas.", evening: "Dinner near Gokulam, Devaraja Market side, early night if tomorrow starts early.", transport: "Autos and app cabs, walk palace and market.", food: "Mysore dosa and meals ₹120-300", cost: 850 },
+      { title: "Chamundi Hill", morning: "Chamundi Hill. Temple and city view, transport extra.", afternoon: "St Philomena Cathedral. Gothic church.", evening: "Dinner near Gokulam, Devaraja Market side, early night if tomorrow starts early.", transport: "Autos and app cabs, walk palace and market.", food: "Mysore dosa and meals ₹120-300", cost: 900 },
+      { title: "Brindavan Gardens", morning: "Brindavan Gardens. Fountain timings change, check first.", afternoon: "Jaganmohan Palace art. Painting gallery estimate.", evening: "Dinner near Gokulam, Devaraja Market side, early night if tomorrow starts early.", transport: "Autos and app cabs, walk palace and market.", food: "Mysore dosa and meals ₹120-300", cost: 1000 },
+      { title: "Karanji Lake", morning: "Karanji Lake. Birds and walk.", afternoon: "Gokulam cafes. Yoga neighbourhood, coffee optional.", evening: "Dinner near Gokulam, Devaraja Market side, early night if tomorrow starts early.", transport: "Autos and app cabs, walk palace and market.", food: "Mysore dosa and meals ₹120-300", cost: 1050 },
+    ],
+  },
+  "amritsar": {
+    stay: { budget: "Hostel or guesthouse in Near Golden Temple, Hall Bazaar, price in lodging rows below.", comfort: "Hotel in Mall Road, Ranjit Avenue." },
+    food: { budget: "Kulcha, lassi, langar ₹100-300.", comfort: "Punjabi dinner ₹700-1,200 for two." },
+    gettingAround: "Walk old city, autos and app cabs.",
+    days: [
+      { title: "Golden Temple", morning: "Golden Temple. Free entry, langar for all.", afternoon: "Jallianwala Bagh. Memorial garden.", evening: "Dinner near Near Golden Temple, Hall Bazaar, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs.", food: "Kulcha, lassi, langar ₹100-300", cost: 750 },
+      { title: "Partition Museum", morning: "Partition Museum. Entry estimate.", afternoon: "Wagah Border ceremony. Shared cab estimate, arrive early.", evening: "Dinner near Near Golden Temple, Hall Bazaar, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs.", food: "Kulcha, lassi, langar ₹100-300", cost: 800 },
+      { title: "Hall Bazaar food walk", morning: "Hall Bazaar food walk. Free to walk, pay for food.", afternoon: "Gobindgarh Fort. Shows and museum estimate.", evening: "Dinner near Near Golden Temple, Hall Bazaar, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs.", food: "Kulcha, lassi, langar ₹100-300", cost: 900 },
+      { title: "Ram Bagh gardens", morning: "Ram Bagh gardens. Maharaja Ranjit Singh museum area.", afternoon: "Pul Kanjri. Shared transport estimate, border village.", evening: "Dinner near Near Golden Temple, Hall Bazaar, early night if tomorrow starts early.", transport: "Walk old city, autos and app cabs.", food: "Kulcha, lassi, langar ₹100-300", cost: 950 },
+    ],
+  },
+  "darjeeling": {
+    stay: { budget: "Hostel or guesthouse in Mall Road, Chowrasta, price in lodging rows below.", comfort: "Hotel in Mall Road heritage stays." },
+    food: { budget: "Momos, thukpa, bakery ₹150-400.", comfort: "Cafe dinner ₹900-1,500 for two." },
+    gettingAround: "Walk Mall Road, shared jeeps, toy train joy ride.",
+    days: [
+      { title: "Tiger Hill sunrise", morning: "Tiger Hill sunrise. Shared jeep estimate, clear sky needed.", afternoon: "Batasia Loop. Toy train loop and memorial.", evening: "Dinner near Mall Road, Chowrasta, early night if tomorrow starts early.", transport: "Walk Mall Road, shared jeeps, toy train joy ride.", food: "Momos, thukpa, bakery ₹150-400", cost: 950 },
+      { title: "Himalayan Mountaineering Institute", morning: "Himalayan Mountaineering Institute. Museum and zoo ticket area estimate.", afternoon: "Happy Valley Tea Estate. Tour estimate, check open days.", evening: "Dinner near Mall Road, Chowrasta, early night if tomorrow starts early.", transport: "Walk Mall Road, shared jeeps, toy train joy ride.", food: "Momos, thukpa, bakery ₹150-400", cost: 1000 },
+      { title: "Chowrasta Mall walk", morning: "Chowrasta Mall walk. Free ridge walk.", afternoon: "Japanese Peace Pagoda. Quiet hill pagoda.", evening: "Dinner near Mall Road, Chowrasta, early night if tomorrow starts early.", transport: "Walk Mall Road, shared jeeps, toy train joy ride.", food: "Momos, thukpa, bakery ₹150-400", cost: 1100 },
+      { title: "Toy train joy ride", morning: "Toy train joy ride. Season price estimate, book early.", afternoon: "Mahakal Temple. Hilltop temple above Mall.", evening: "Dinner near Mall Road, Chowrasta, early night if tomorrow starts early.", transport: "Walk Mall Road, shared jeeps, toy train joy ride.", food: "Momos, thukpa, bakery ₹150-400", cost: 1150 },
+    ],
+  },
+  "siem-reap": {
+    stay: { budget: "Hostel or guesthouse in Pub Street edge, Wat Damnak, price in lodging rows below.", comfort: "Hotel in Old Market, riverside." },
+    food: { budget: "Khmer meals and markets ₹350-700.", comfort: "Riverside dinner ₹1,400-2,400 for two." },
+    gettingAround: "Tuk tuk day hire, bicycle for town, shared tours.",
+    days: [
+      { title: "Angkor Wat sunrise", morning: "Angkor Wat sunrise. One-day Angkor Pass estimate in INR.", afternoon: "Bayon Temple. Included with Angkor Pass.", evening: "Dinner near Pub Street edge, Wat Damnak, early night if tomorrow starts early.", transport: "Tuk tuk day hire, bicycle for town, shared tours.", food: "Khmer meals and markets ₹350-700", cost: 1300 },
+      { title: "Ta Prohm", morning: "Ta Prohm. Tree roots, included with pass.", afternoon: "Old Market. Free to browse.", evening: "Dinner near Pub Street edge, Wat Damnak, early night if tomorrow starts early.", transport: "Tuk tuk day hire, bicycle for town, shared tours.", food: "Khmer meals and markets ₹350-700", cost: 1400 },
+      { title: "Pub Street", morning: "Pub Street. Free walk, drinks optional.", afternoon: "Tonle Sap floating village. Boat tour estimate, water level matters.", evening: "Dinner near Pub Street edge, Wat Damnak, early night if tomorrow starts early.", transport: "Tuk tuk day hire, bicycle for town, shared tours.", food: "Khmer meals and markets ₹350-700", cost: 1500 },
+      { title: "Wat Damnak", morning: "Wat Damnak. Quiet pagoda.", afternoon: "Phare Circus. Ticket estimate, book ahead.", evening: "Dinner near Pub Street edge, Wat Damnak, early night if tomorrow starts early.", transport: "Tuk tuk day hire, bicycle for town, shared tours.", food: "Khmer meals and markets ₹350-700", cost: 1600 },
+    ],
+  },
+  "chiang-mai": {
+    stay: { budget: "Hostel or guesthouse in Old City, Nimman, price in lodging rows below.", comfort: "Hotel in Old City boutique stays." },
+    food: { budget: "Night market and khao soi ₹250-550.", comfort: "Nimman dinner ₹1,200-2,200 for two." },
+    gettingAround: "Walk old city, songthaew, Grab.",
+    days: [
+      { title: "Wat Chedi Luang", morning: "Wat Chedi Luang. Old city temple estimate.", afternoon: "Doi Suthep. Temple entry plus shared transport estimate.", evening: "Dinner near Old City, Nimman, early night if tomorrow starts early.", transport: "Walk old city, songthaew, Grab.", food: "Night market and khao soi ₹250-550", cost: 1350 },
+      { title: "Sunday Walking Street", morning: "Sunday Walking Street. Free market entry.", afternoon: "Wat Phra Singh. Old city temple estimate.", evening: "Dinner near Old City, Nimman, early night if tomorrow starts early.", transport: "Walk old city, songthaew, Grab.", food: "Night market and khao soi ₹250-550", cost: 1450 },
+      { title: "Warorot Market", morning: "Warorot Market. Local market, free entry.", afternoon: "Elephant sanctuary visit. Choose ethical no-riding operator, estimate.", evening: "Dinner near Old City, Nimman, early night if tomorrow starts early.", transport: "Walk old city, songthaew, Grab.", food: "Night market and khao soi ₹250-550", cost: 1550 },
+      { title: "Bua Tong Sticky Falls", morning: "Bua Tong Sticky Falls. Shared transport estimate.", afternoon: "Nimman cafes. Free to walk.", evening: "Dinner near Old City, Nimman, early night if tomorrow starts early.", transport: "Walk old city, songthaew, Grab.", food: "Night market and khao soi ₹250-550", cost: 1650 },
+    ],
+  },
+  "ho-chi-minh-city": {
+    stay: { budget: "Hostel or guesthouse in District 1, Pham Ngu Lao, price in lodging rows below.", comfort: "Hotel in District 1, District 3." },
+    food: { budget: "Pho, banh mi, com tam ₹250-550.", comfort: "District 1 dinner ₹1,200-2,200 for two." },
+    gettingAround: "Grab bike or car, metro lines expanding, walk District 1.",
+    days: [
+      { title: "War Remnants Museum", morning: "War Remnants Museum. Entry estimate.", afternoon: "Ben Thanh Market. Free entry, bargain.", evening: "Dinner near District 1, Pham Ngu Lao, early night if tomorrow starts early.", transport: "Grab bike or car, metro lines expanding, walk District 1.", food: "Pho, banh mi, com tam ₹250-550", cost: 1300 },
+      { title: "Notre Dame Cathedral exterior", morning: "Notre Dame Cathedral exterior. Renovation may limit entry.", afternoon: "Central Post Office. Free to enter.", evening: "Dinner near District 1, Pham Ngu Lao, early night if tomorrow starts early.", transport: "Grab bike or car, metro lines expanding, walk District 1.", food: "Pho, banh mi, com tam ₹250-550", cost: 1400 },
+      { title: "Cu Chi Tunnels", morning: "Cu Chi Tunnels. Shared tour estimate.", afternoon: "Mekong Delta day. Shared tour estimate.", evening: "Dinner near District 1, Pham Ngu Lao, early night if tomorrow starts early.", transport: "Grab bike or car, metro lines expanding, walk District 1.", food: "Pho, banh mi, com tam ₹250-550", cost: 1500 },
+      { title: "Bui Vien walking street", morning: "Bui Vien walking street. Free walk.", afternoon: "Independence Palace. Entry estimate.", evening: "Dinner near District 1, Pham Ngu Lao, early night if tomorrow starts early.", transport: "Grab bike or car, metro lines expanding, walk District 1.", food: "Pho, banh mi, com tam ₹250-550", cost: 1600 },
+    ],
+  },
+  "penang": {
+    stay: { budget: "Hostel or guesthouse in George Town, Chulia Street, price in lodging rows below.", comfort: "Hotel in George Town heritage stays." },
+    food: { budget: "Hawker centres ₹300-650.", comfort: "Heritage cafe dinner ₹1,300-2,400 for two." },
+    gettingAround: "Walk George Town, Rapid Penang bus, Grab.",
+    days: [
+      { title: "George Town street art", morning: "George Town street art. Free lanes and murals.", afternoon: "Clan Jetties. Free walk, respect homes.", evening: "Dinner near George Town, Chulia Street, early night if tomorrow starts early.", transport: "Walk George Town, Rapid Penang bus, Grab.", food: "Hawker centres ₹300-650", cost: 1450 },
+      { title: "Penang Hill funicular", morning: "Penang Hill funicular. Foreigner ticket estimate.", afternoon: "Kek Lok Si Temple. Free main areas, pagoda or lift extra.", evening: "Dinner near George Town, Chulia Street, early night if tomorrow starts early.", transport: "Walk George Town, Rapid Penang bus, Grab.", food: "Hawker centres ₹300-650", cost: 1550 },
+      { title: "Pinang Peranakan Mansion", morning: "Pinang Peranakan Mansion. Entry estimate.", afternoon: "Gurney Drive hawker food. Free entry, pay for food.", evening: "Dinner near George Town, Chulia Street, early night if tomorrow starts early.", transport: "Walk George Town, Rapid Penang bus, Grab.", food: "Hawker centres ₹300-650", cost: 1650 },
+      { title: "Entopia Butterfly Farm", morning: "Entopia Butterfly Farm. Ticket and transport estimate.", afternoon: "Batu Ferringhi beach. Free beach, bus or Grab extra.", evening: "Dinner near George Town, Chulia Street, early night if tomorrow starts early.", transport: "Walk George Town, Rapid Penang bus, Grab.", food: "Hawker centres ₹300-650", cost: 1800 },
+    ],
+  },
+  "kandy": {
+    stay: { budget: "Hostel or guesthouse in Kandy Lake, station side, price in lodging rows below.", comfort: "Hotel in Lake view hotels." },
+    food: { budget: "Rice and curry, bakeries ₹300-650.", comfort: "Lake hotel dinner ₹1,200-2,200 for two." },
+    gettingAround: "Walk lake, PickMe, buses and trains.",
+    days: [
+      { title: "Temple of the Tooth", morning: "Temple of the Tooth. Foreigner entry estimate, dress modestly.", afternoon: "Kandy Lake walk. Free lake loop.", evening: "Dinner near Kandy Lake, station side, early night if tomorrow starts early.", transport: "Walk lake, PickMe, buses and trains.", food: "Rice and curry, bakeries ₹300-650", cost: 1150 },
+      { title: "Royal Botanic Gardens", morning: "Royal Botanic Gardens. Foreigner entry estimate.", afternoon: "Bahiravokanda Buddha. Viewpoint estimate.", evening: "Dinner near Kandy Lake, station side, early night if tomorrow starts early.", transport: "Walk lake, PickMe, buses and trains.", food: "Rice and curry, bakeries ₹300-650", cost: 1250 },
+      { title: "Kandy Market", morning: "Kandy Market. Free entry.", afternoon: "Udawatta Kele Sanctuary. Forest entry estimate.", evening: "Dinner near Kandy Lake, station side, early night if tomorrow starts early.", transport: "Walk lake, PickMe, buses and trains.", food: "Rice and curry, bakeries ₹300-650", cost: 1350 },
+      { title: "Cultural dance show", morning: "Cultural dance show. Ticket estimate.", afternoon: "Train to Ella. Reserved seat estimate, book early.", evening: "Dinner near Kandy Lake, station side, early night if tomorrow starts early.", transport: "Walk lake, PickMe, buses and trains.", food: "Rice and curry, bakeries ₹300-650", cost: 1450 },
+    ],
+  },
+  "galle": {
+    stay: { budget: "Hostel or guesthouse in Galle Fort, Unawatuna, price in lodging rows below.", comfort: "Hotel in Fort boutique stays." },
+    food: { budget: "Rice curry and cafes ₹350-750.", comfort: "Fort dinner ₹1,400-2,600 for two." },
+    gettingAround: "Walk fort, PickMe, coastal buses and trains.",
+    days: [
+      { title: "Galle Fort ramparts", morning: "Galle Fort ramparts. Free sunset walk.", afternoon: "Galle Lighthouse. Free exterior view.", evening: "Dinner near Galle Fort, Unawatuna, early night if tomorrow starts early.", transport: "Walk fort, PickMe, coastal buses and trains.", food: "Rice curry and cafes ₹350-750", cost: 1200 },
+      { title: "Dutch Reformed Church", morning: "Dutch Reformed Church. Free entry, donations optional.", afternoon: "Unawatuna Beach. Free beach, transport extra.", evening: "Dinner near Galle Fort, Unawatuna, early night if tomorrow starts early.", transport: "Walk fort, PickMe, coastal buses and trains.", food: "Rice curry and cafes ₹350-750", cost: 1300 },
+      { title: "Japanese Peace Pagoda", morning: "Japanese Peace Pagoda. Free, transport extra.", afternoon: "Sea turtle hatchery. Choose ethical release practices, estimate.", evening: "Dinner near Galle Fort, Unawatuna, early night if tomorrow starts early.", transport: "Walk fort, PickMe, coastal buses and trains.", food: "Rice curry and cafes ₹350-750", cost: 1400 },
+      { title: "Mirissa whale watching", morning: "Mirissa whale watching. Season and operator estimate.", afternoon: "Fort lanes cafes. Free to walk.", evening: "Dinner near Galle Fort, Unawatuna, early night if tomorrow starts early.", transport: "Walk fort, PickMe, coastal buses and trains.", food: "Rice curry and cafes ₹350-750", cost: 1500 },
+    ],
+  },
+  "istanbul": {
+    stay: { budget: "Hostel or guesthouse in Sultanahmet, Kadikoy, price in lodging rows below.", comfort: "Hotel in Beyoglu, Sultanahmet." },
+    food: { budget: "Simit, kebab, lokanta meals ₹500-1,000.", comfort: "Beyoglu dinner ₹2,000-3,600 for two." },
+    gettingAround: "Istanbulkart for metro, tram, ferry.",
+    days: [
+      { title: "Hagia Sophia", morning: "Hagia Sophia. Visitor ticket estimate, rules change.", afternoon: "Blue Mosque. Free outside prayer times.", evening: "Dinner near Sultanahmet, Kadikoy, early night if tomorrow starts early.", transport: "Istanbulkart for metro, tram, ferry.", food: "Simit, kebab, lokanta meals ₹500-1,000", cost: 2350 },
+      { title: "Grand Bazaar", morning: "Grand Bazaar. Free entry, bargain.", afternoon: "Bosphorus ferry. Public ferry estimate.", evening: "Dinner near Sultanahmet, Kadikoy, early night if tomorrow starts early.", transport: "Istanbulkart for metro, tram, ferry.", food: "Simit, kebab, lokanta meals ₹500-1,000", cost: 2500 },
+      { title: "Topkapi Palace", morning: "Topkapi Palace. Ticket estimate, harem may be extra.", afternoon: "Galata Tower area. Free streets, tower ticket extra.", evening: "Dinner near Sultanahmet, Kadikoy, early night if tomorrow starts early.", transport: "Istanbulkart for metro, tram, ferry.", food: "Simit, kebab, lokanta meals ₹500-1,000", cost: 2700 },
+      { title: "Kadikoy market", morning: "Kadikoy market. Free food lanes.", afternoon: "Basilica Cistern. Ticket estimate.", evening: "Dinner near Sultanahmet, Kadikoy, early night if tomorrow starts early.", transport: "Istanbulkart for metro, tram, ferry.", food: "Simit, kebab, lokanta meals ₹500-1,000", cost: 2900 },
+    ],
+  },
+  "cairo": {
+    stay: { budget: "Hostel or guesthouse in Downtown, Zamalek, price in lodging rows below.", comfort: "Hotel in Zamalek, Garden City." },
+    food: { budget: "Koshary, ful, bakeries ₹300-650.", comfort: "Zamalek dinner ₹1,500-2,800 for two." },
+    gettingAround: "Metro, Uber or Careem, driver for Giza and Saqqara.",
+    days: [
+      { title: "Giza Pyramids", morning: "Giza Pyramids. Plateau entry estimate, transport extra.", afternoon: "Grand Egyptian Museum. Ticket estimate, book official.", evening: "Dinner near Downtown, Zamalek, early night if tomorrow starts early.", transport: "Metro, Uber or Careem, driver for Giza and Saqqara.", food: "Koshary, ful, bakeries ₹300-650", cost: 1900 },
+      { title: "Khan el-Khalili", morning: "Khan el-Khalili. Free bazaar entry.", afternoon: "Citadel of Saladin. Entry estimate.", evening: "Dinner near Downtown, Zamalek, early night if tomorrow starts early.", transport: "Metro, Uber or Careem, driver for Giza and Saqqara.", food: "Koshary, ful, bakeries ₹300-650", cost: 2050 },
+      { title: "Coptic Cairo", morning: "Coptic Cairo. Churches free or donation.", afternoon: "Nile felucca. Shared or private estimate, agree total.", evening: "Dinner near Downtown, Zamalek, early night if tomorrow starts early.", transport: "Metro, Uber or Careem, driver for Giza and Saqqara.", food: "Koshary, ful, bakeries ₹300-650", cost: 2200 },
+      { title: "Al-Azhar Park", morning: "Al-Azhar Park. Entry estimate, sunset views.", afternoon: "Saqqara. Entry plus shared transport estimate.", evening: "Dinner near Downtown, Zamalek, early night if tomorrow starts early.", transport: "Metro, Uber or Careem, driver for Giza and Saqqara.", food: "Koshary, ful, bakeries ₹300-650", cost: 2350 },
+    ],
+  },
+  "lisbon": {
+    stay: { budget: "Hostel or guesthouse in Intendente, Alfama hostels, price in lodging rows below.", comfort: "Hotel in Baixa, Chiado." },
+    food: { budget: "Tasca meals and pastries ₹900-1,600.", comfort: "Chiado dinner ₹3,000-5,000 for two." },
+    gettingAround: "Metro, tram, walk hills, Bolt or Uber.",
+    days: [
+      { title: "Alfama lanes", morning: "Alfama lanes. Free old-town walk.", afternoon: "Belem Tower exterior. Free outside, entry extra.", evening: "Dinner near Intendente, Alfama hostels, early night if tomorrow starts early.", transport: "Metro, tram, walk hills, Bolt or Uber.", food: "Tasca meals and pastries ₹900-1,600", cost: 3650 },
+      { title: "Jeronimos Monastery", morning: "Jeronimos Monastery. Ticket estimate.", afternoon: "Tram 28 ride. Ticket estimate, pickpockets watch.", evening: "Dinner near Intendente, Alfama hostels, early night if tomorrow starts early.", transport: "Metro, tram, walk hills, Bolt or Uber.", food: "Tasca meals and pastries ₹900-1,600", cost: 3950 },
+      { title: "Miradouro da Senhora do Monte", morning: "Miradouro da Senhora do Monte. Free viewpoint.", afternoon: "LX Factory. Free entry creative lanes.", evening: "Dinner near Intendente, Alfama hostels, early night if tomorrow starts early.", transport: "Metro, tram, walk hills, Bolt or Uber.", food: "Tasca meals and pastries ₹900-1,600", cost: 4200 },
+      { title: "Sintra day trip", morning: "Sintra day trip. Train plus palace estimate.", afternoon: "Time Out Market. Free entry, food extra.", evening: "Dinner near Intendente, Alfama hostels, early night if tomorrow starts early.", transport: "Metro, tram, walk hills, Bolt or Uber.", food: "Tasca meals and pastries ₹900-1,600", cost: 4500 },
+    ],
+  },
+  "budapest": {
+    stay: { budget: "Hostel or guesthouse in District VII, District VIII edge, price in lodging rows below.", comfort: "Hotel in District V, VI, VII." },
+    food: { budget: "Langos, market food ₹700-1,300.", comfort: "District VII dinner ₹2,400-4,200 for two." },
+    gettingAround: "Metro, tram, walk, Bolt.",
+    days: [
+      { title: "Hungarian Parliament exterior", morning: "Hungarian Parliament exterior. Free Danube view, tours extra.", afternoon: "Fisherman Bastion. Lower terraces free.", evening: "Dinner near District VII, District VIII edge, early night if tomorrow starts early.", transport: "Metro, tram, walk, Bolt.", food: "Langos, market food ₹700-1,300", cost: 2900 },
+      { title: "Buda Castle area", morning: "Buda Castle area. Free grounds and views.", afternoon: "Szechenyi Baths. Ticket estimate, bring swimwear.", evening: "Dinner near District VII, District VIII edge, early night if tomorrow starts early.", transport: "Metro, tram, walk, Bolt.", food: "Langos, market food ₹700-1,300", cost: 3100 },
+      { title: "Central Market Hall", morning: "Central Market Hall. Free entry.", afternoon: "Ruin bars District VII. Free entry usually, drinks extra.", evening: "Dinner near District VII, District VIII edge, early night if tomorrow starts early.", transport: "Metro, tram, walk, Bolt.", food: "Langos, market food ₹700-1,300", cost: 3350 },
+      { title: "Gellert Hill", morning: "Gellert Hill. Free viewpoint climb.", afternoon: "Danube evening walk. Free lights and bridges.", evening: "Dinner near District VII, District VIII edge, early night if tomorrow starts early.", transport: "Metro, tram, walk, Bolt.", food: "Langos, market food ₹700-1,300", cost: 3550 },
+    ],
+  },
+  "tashkent": {
+    stay: { budget: "Hostel or guesthouse in Mirzo Ulugbek, Yunusobod, price in lodging rows below.", comfort: "Hotel in City centre, Mirabad." },
+    food: { budget: "Plov, samsa, bazaar food ₹350-750.", comfort: "Centre dinner ₹1,400-2,600 for two." },
+    gettingAround: "Metro, Yandex Go, walk centre.",
+    days: [
+      { title: "Chorsu Bazaar", morning: "Chorsu Bazaar. Free entry market.", afternoon: "Tashkent Metro stations. Rides estimate, photos rules posted.", evening: "Dinner near Mirzo Ulugbek, Yunusobod, early night if tomorrow starts early.", transport: "Metro, Yandex Go, walk centre.", food: "Plov, samsa, bazaar food ₹350-750", cost: 1650 },
+      { title: "Amir Timur Museum", morning: "Amir Timur Museum. Entry estimate.", afternoon: "Hazrati Imam Complex. Free grounds, museum extra.", evening: "Dinner near Mirzo Ulugbek, Yunusobod, early night if tomorrow starts early.", transport: "Metro, Yandex Go, walk centre.", food: "Plov, samsa, bazaar food ₹350-750", cost: 1800 },
+      { title: "Magic City Park", morning: "Magic City Park. Free entry areas.", afternoon: "Plov Centre lunch. Meal estimate.", evening: "Dinner near Mirzo Ulugbek, Yunusobod, early night if tomorrow starts early.", transport: "Metro, Yandex Go, walk centre.", food: "Plov, samsa, bazaar food ₹350-750", cost: 1900 },
+      { title: "Tashkent TV Tower exterior", morning: "Tashkent TV Tower exterior. Free view, observation extra.", afternoon: "Samarkand day train. Train estimate, book early.", evening: "Dinner near Mirzo Ulugbek, Yunusobod, early night if tomorrow starts early.", transport: "Metro, Yandex Go, walk centre.", food: "Plov, samsa, bazaar food ₹350-750", cost: 2050 },
+    ],
+  },
+};
+export type CityGuide = {
+  stay: { budget: string; comfort: string };
+  food: { budget: string; comfort: string };
+  gettingAround: string;
+  days: DayPlan[];
 };
