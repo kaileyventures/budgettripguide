@@ -85,3 +85,36 @@ export function stayLinks(city: StayCity, home?: { code: string; currency: strin
   }
   return links;
 }
+
+/** Hotel search links pre-filtered to one star class where the site supports it. */
+export function luxuryStayLinks(
+  city: StayCity,
+  stars: 4 | 5,
+  home?: { code: string; currency: string },
+): StayLink[] {
+  const q = encodeURIComponent(`${city.name}, ${city.country}`);
+  const citySlug = slug(city.name);
+  const iso = ISO2[city.country];
+  const links: StayLink[] = [
+    {
+      name: 'Booking.com',
+      note: `${stars}-star hotels`,
+      href: `https://www.booking.com/searchresults.html?ss=${q}&group_adults=1&no_rooms=1&nflt=${encodeURIComponent(`class=${stars}`)}${home ? `&selected_currency=${home.currency}` : ''}`,
+    },
+    {
+      name: 'Agoda',
+      note: 'premium hotels',
+      href: iso
+        ? `https://www.agoda.com/city/${citySlug}-${iso}.html`
+        : `https://www.agoda.com/partners/partnersearch.aspx?textToSearch=${q}`,
+    },
+  ];
+  if ((city.country === 'India' || city.region === 'India') && (!home || home.code === 'IN')) {
+    links.push({
+      name: 'Goibibo',
+      note: 'India deals',
+      href: `https://www.goibibo.com/hotels/find-hotels-in-${citySlug}/`,
+    });
+  }
+  return links;
+}
