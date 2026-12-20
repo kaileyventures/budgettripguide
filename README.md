@@ -53,7 +53,7 @@ the site points you to the official source to confirm before you travel.
 | **Solo traveller help** | Safety, eating alone, single room pricing, money backup and meeting people, with a tick-off checklist. |
 | **Scam alerts** | The known trap in each city, from gem shop tuk tuks in Bangkok to scooter damage claims in Pai. |
 | **Daily local updates** | Official travel advice from the UK, US and Canada, fetched per country, cached at the edge for a day, shown with source and date. The words are theirs, nothing is written by us. |
-| **Luxury, honestly** | Luxury per day prices sit beside budget ones on every city, so upgrading is a choice with a number on it. |
+| **Luxury, honestly** | A separate [luxury guide](https://budgettripguide.pages.dev/luxury) prices 4-star and 5-star stays for every city: room range, food, private tour, 3-day total and star-filtered hotel search links, in the visitor currency. |
 
 ## How a plan works
 
@@ -237,7 +237,7 @@ npm run deploy    # build with OpenNext, then deploy
 ## Project layout
 
 ```text
-app/          pages, city pages, sitemap, robots, manifest, /api/updates
+app/          home, luxury page, city pages, sitemap, robots, manifest, /api/updates
 components/   planner, currency, updates, hero, chrome, image fallback
 lib/          cities, itineraries, places, practical info, stay links, updates
 assets/       fallback photo and app icons, imported so they ship with the build
