@@ -2,7 +2,12 @@
 import Image, { type ImageProps } from 'next/image';
 import { useEffect, useState } from 'react';
 
-export const FALLBACK_IMG = '/fallback.jpg'; // local copy, loads even if a photo host is down
+import fallbackImg from '../assets/fallback.jpg';
+
+// Imported, not in public/: the Pages build does not copy public/ to the
+// live site, so /fallback.jpg 404s there. A static import lands in
+// _next/static, which the build does copy.
+export const FALLBACK_IMG = fallbackImg.src;
 
 export default function SafeImage(props: ImageProps) {
   // 0 = Next optimizer, 1 = direct photo URL, 2 = local fallback.
