@@ -48,7 +48,7 @@ the site points you to the official source to confirm before you travel.
 | **Add extra places** | Six optional places per city as tap cards. Places that cost nothing come first, paid ones show an estimate, and the trip total updates as you tap. |
 | **Hidden gems** | 16 of the 28 cities are smaller places most guides skip, from Bundi and Majuli in India to Pai, Ella, Tbilisi and Chefchaouen abroad. Same detailed planning as the big cities. |
 | **Stay search** | Hostels, dorms, guesthouses and budget hotels as area + type + realistic price range, with search links to Hostelworld, Booking.com and Agoda, plus Goibibo for India. The tip on every city page: pick pay at property, skip prepaid. |
-| **Live currency** | Daily exchange rates for every city currency, a clearly labelled saved rate if the live feed is down, and a plain answer to what ₹1,000 buys where you are going. |
+| **Live currency** | Prices follow the visitor. Country is detected from Cloudflare, so a visitor in the USA sees dollars and US passport notes, a visitor in India sees rupees and Indian passport notes. A country switcher in the top bar overrides it. Daily exchange rates convert the INR estimates, with a clearly labelled saved rate if the live feed is down. |
 | **Before you go** | Visa checklist for Indian passports, airport to city options with prices, SIM and eSIM notes, transport passes, packing notes and real emergency numbers, per city. |
 | **Solo traveller help** | Safety, eating alone, single room pricing, money backup and meeting people, with a tick-off checklist. |
 | **Scam alerts** | The known trap in each city, from gem shop tuk tuks in Bangkok to scooter damage claims in Pai. |
