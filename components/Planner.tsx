@@ -6,7 +6,7 @@ import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
 import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
-import { InfoGrid } from '@/components/Visual';
+import { Icon, InfoGrid } from '@/components/Visual';
 import { FALLBACK_IMG } from '@/components/SafeImage';
 import { useLocale } from '@/components/Locale';
 import { simText, visaText } from '@/lib/locale';
@@ -197,10 +197,10 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
         { icon: 'food', label: 'Comfort food', text: guide.food.comfort },
       ]} />
       {info.lodging.length > 0 && (
-        <div className="pricerows">
+        <div className="pricerows lodgingrows">
           {info.lodging.map((l) => (
             <div className="pricerow" key={l.type}>
-              <span className="pricerow-main"><b>{l.type}</b><small>{l.area}</small></span>
+              <span className="info-icon"><Icon name="bed" /></span><span className="pricerow-main"><b>{l.type}</b><small>{l.area}</small></span>
               <strong>{convert(l.price)}</strong>
             </div>
           ))}

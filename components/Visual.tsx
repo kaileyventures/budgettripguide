@@ -31,6 +31,14 @@ export function Icon({ name }: { name: string }) {
 
 export type InfoItem = { icon: string; label: string; text: string; chip?: string; kind?: 'visa' | 'sim'; dest?: string };
 
+function shortText(body: string) {
+  let s = body.replace(/\s+/g, ' ').trim();
+  s = s.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, '');
+  s = s.replace(/,?\s*(?:about\s*)?[₹$€£][\d,]+(?:\s*[-–]\s*[\d,]+)?.*$/i, '').trim();
+  if (s.length > 74) s = s.slice(0, 74).replace(/\s+\S*$/, '') + '…';
+  return s;
+}
+
 export function InfoGrid({ items }: { items: InfoItem[] }) {
   const { home, text } = useLocale();
   return (
@@ -42,14 +50,19 @@ export function InfoGrid({ items }: { items: InfoItem[] }) {
           : item.kind === 'sim' && item.dest
             ? simText(home, item.dest, item.text)
             : item.text;
+        const full = text(body);
         return (
-          <article className="infocard" key={item.label}>
-            <h4>{label}{item.chip && <span className="info-price">{text(item.chip)}</span>}</h4>
-            <p>{text(body)}</p>
-          </article>
+          <details className="inforow" key={item.label}>
+            <summary>
+              <span className="info-icon"><Icon name={item.icon} /></span>
+              <span className="info-main"><b>{label}</b><small>{shortText(full)}</small></span>
+              {item.chip && <span className="info-price">{text(item.chip)}</span>}
+              <span className="info-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <p>{full}</p>
+          </details>
         );
       })}
     </div>
   );
 }
-
