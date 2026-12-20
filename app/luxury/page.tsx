@@ -11,7 +11,7 @@ const url = `${SITE}/luxury`;
 const bali = cities.find((c) => c.slug === 'bali') ?? cities[0];
 const title = 'Luxury Trip Guide: 4-Star and 5-Star Cost Per Day';
 const description =
-  '4-star and 5-star luxury trip cost per day for 28 cities in India and abroad. Room, food, private tour, 3-day total and hotel search links, shown in your currency.';
+  '4-star and 5-star luxury trip cost per day for 49 cities in India and abroad. Room, food, private tour, 3-day total and hotel search links, shown in your currency.';
 
 export const metadata: Metadata = {
   title,
