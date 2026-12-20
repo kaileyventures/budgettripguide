@@ -100,9 +100,9 @@ export function StayRow({ city }: { city: StayCity }) {
     <div className="stayrow">
       <div className="staylinks">
         {stayLinks(city, home).map((l) => (
-          <a key={l.name} href={l.href} target="_blank" rel="noreferrer">
+          <a key={l.name} href={l.href} target="_blank" rel="noreferrer" aria-label={`Check ${l.note} prices on ${l.name}`}>
             <b>{l.name}</b>
-            <span>{l.note} · Check price</span>
+            <span>{l.note}<i className="stay-check"> · Check price</i></span>
           </a>
         ))}
       </div>

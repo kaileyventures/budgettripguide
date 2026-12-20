@@ -144,11 +144,18 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
             <div className="daybody">
               <div className="dayhead"><b>Day {i + 1}</b><h4>{d.title}</h4><span className="daycost">{money(d.cost)}/day</span></div>
               <div className="timeline">
-                <p><span><b>Morning</b>{convert(d.morning)}</span></p>
-                <p><span><b>Afternoon</b>{convert(d.afternoon)}</span></p>
-                <p><span><b>Evening</b>{convert(d.evening)}</span></p>
-                <p><span><b>Transport</b>{convert(d.transport)}</span></p>
-                <p><span><b>Food</b>{convert(d.food)}</span></p>
+                {([
+                  ['Morning', d.morning],
+                  ['Afternoon', d.afternoon],
+                  ['Evening', d.evening],
+                  ['Transport', d.transport],
+                  ['Food', d.food],
+                ] as const).map(([label, value]) => (
+                  <div className="tl-row" key={label}>
+                    <b>{label}</b>
+                    <p>{convert(value)}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </article>
