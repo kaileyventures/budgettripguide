@@ -1,0 +1,212 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+import { cities, inr } from '@/lib/cities';
+import { guides } from '@/lib/itineraries';
+import { practical } from '@/lib/practical';
+import Planner from '@/components/Planner';
+import { StayRow } from '@/components/Chrome';
+import { CountryUpdate } from '@/components/Updates';
+
+const ADVICE_SLUG: Record<string, string> = {
+  UAE: 'united-arab-emirates',
+  USA: 'usa',
+  'United States': 'usa',
+};
+
+export function generateStaticParams() {
+  return cities.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const c = cities.find((x) => x.slug === slug);
+  if (!c) return {};
+  return {
+    title: `${c.name} budget trip, ${inr(c.perDay)} a day`,
+    description: `${c.blurb} Cost, day plan, stay and food for ${c.name}, ${c.country}.`,
+    openGraph: { title: `${c.name} on a budget`, images: [c.img] },
+  };
+}
+
+export default async function CityPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const c = cities.find((x) => x.slug === slug);
+  if (!c) notFound();
+  const info = practical[c.slug];
+  const guide = guides[c.slug];
+  const hidden = (c as { hidden?: boolean }).hidden;
+  const others = cities.filter((x) => x.slug !== c.slug);
+  const mapsQuery = encodeURIComponent(`${c.name}, ${c.country}`);
+  const adviceSlug = ADVICE_SLUG[c.country]
+    ?? c.country.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const advice = `https://www.gov.uk/foreign-travel-advice/${adviceSlug}`;
+  const json = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: `${c.name}, ${c.country}`,
+    description: c.blurb,
+  };
+
+  return (
+    <div className="wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      />
+
+      <div className="hero cityhero">
+        <div>
+          <p className="meta">
+            <Link href="/#cities">Cities</Link> / {c.country} · Best {c.best}
+            {hidden && <> <span className="tag gem">Hidden gem</span></>}
+          </p>
+          <h1>{c.name} on {inr(c.perDay)} a day</h1>
+          <p className="lede">{c.blurb}</p>
+          <div className="total">
+            <div><b>{inr(c.perDay)}</b><span>budget / day</span></div>
+            <div><b>{inr(c.perDay * 3)}</b><span>3 days</span></div>
+            <div><b>{c.currency}</b><span>currency</span></div>
+          </div>
+          <p className="hero2-cta">
+            <a className="btn" href="#cost">Cost</a>
+            <a className="btn ghost" href="#itinerary">Plan days</a>
+          </p>
+        </div>
+        <div className="heroimg" data-parallax="0.04">
+          <Image src={c.img} alt={`${c.name}, ${c.country}`} width={1200} height={800} priority />
+        </div>
+      </div>
+
+      <nav className="jump" aria-label={`On this page, ${c.name}`}>
+        <a href="#cost">Cost</a>
+        <a href="#reach">Reach</a>
+        <a href="#itinerary">Plan</a>
+        <a href="#solo">Solo</a>
+        <a href="#updates">Updates</a>
+        <a href="#other-cities">More cities</a>
+      </nav>
+
+      <section id="cost">
+        <h2>Cost</h2>
+        <p className="sub">Per person. Flights extra.</p>
+        <div className="costcards">
+          {[2, 3, 5].map((d) => (
+            <article className="costcard" key={d}>
+              <p className="meta">{d} days</p>
+              <b>{inr(c.perDay * d)}</b>
+              <span>budget</span>
+              <span>Luxury {inr(c.luxuryPerDay * d)}</span>
+            </article>
+          ))}
+        </div>
+        <table>
+          <tbody>
+            {(
+              [
+                ['Stay', c.stay],
+                ['Food', c.food],
+                ['Travel', c.travel],
+                ['Sights', c.act],
+              ] as const
+            ).map(([k, v]) => (
+              <tr key={k}><td>{k}</td><td>{inr(v)}/day</td></tr>
+            ))}
+            <tr><td><b>Total</b></td><td><b>{inr(c.perDay)}/day</b></td></tr>
+          </tbody>
+        </table>
+        <h3 className="planhead">Stay in {c.name}</h3>
+        <StayRow city={c} />
+        <p className="meta">
+          More days or people? <a className="textlink" href="#itinerary">Use the planner</a>.
+          Paying in {c.currency}? <Link className="textlink" href="/#currency">Currency rate</Link>.
+        </p>
+      </section>
+
+      <section id="reach">
+        <h2>Getting there</h2>
+        <div className="cols">
+          <div>
+            {info && (
+              <>
+                <h3 className="planhead">Airport / station</h3>
+                <p className="sub">{info.airport}</p>
+                <h3 className="planhead">Visa, Indian passport</h3>
+                <p className="sub">{info.visa}</p>
+              </>
+            )}
+          </div>
+          <div>
+            {guide && (
+              <>
+                <h3 className="planhead">Around {c.name}</h3>
+                <p className="sub">{guide.gettingAround}</p>
+              </>
+            )}
+            {info && (
+              <>
+                <p className="sub"><b>Pass.</b> {info.pass}</p>
+                <p className="sub"><b>SIM.</b> {info.sim}</p>
+              </>
+            )}
+          </div>
+        </div>
+        <p className="linkrow">
+          <a className="btn" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noreferrer">
+            Maps
+          </a>
+          <a className="btn ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`} target="_blank" rel="noreferrer">
+            Directions
+          </a>
+          <a className="btn ghost" href={advice} target="_blank" rel="noreferrer">
+            {c.country} advice
+          </a>
+        </p>
+      </section>
+
+      <section id="itinerary">
+        <h2>Day plan</h2>
+        <Planner initial={c.slug} />
+      </section>
+
+      <section id="solo">
+        <div className="cols">
+          <div>
+            <h2>Solo</h2>
+            <p className="sub">{c.solo}</p>
+            {info && <p className="sub"><b>Emergency.</b> {info.emergency}</p>}
+          </div>
+          <div>
+            <h2>Scam to skip</h2>
+            <p className="sub">{c.scam}</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="updates">
+        <CountryUpdate country={c.country} />
+      </div>
+
+      <section id="other-cities">
+        <h2>More cities</h2>
+        <div className="citylinks">
+          {others.map((x) => (
+            <Link key={x.slug} href={`/cities/${x.slug}`}>
+              <b>{x.name}</b>
+              <span>{x.country} · {inr(x.perDay)}/day</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
