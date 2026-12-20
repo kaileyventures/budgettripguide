@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LuxuryGuide from '@/components/LuxuryGuide';
 import SafeImage from '@/components/SafeImage';
-import { PriceNote } from '@/components/Locale';
 import { cities, inr } from '@/lib/cities';
 import { luxuryGuide } from '@/lib/luxury';
 import { jsonLd, SITE } from '@/lib/seo';
@@ -74,11 +73,7 @@ export default function LuxuryPage() {
           </nav>
           <p className="hero-eyebrow">4-star and 5-star</p>
           <h1>Luxury, priced per day.</h1>
-          <p className="lede">
-            Every city, both levels. Room, food, private tour and the 3-day total,
-            in your currency.
-          </p>
-          <PriceNote />
+<p className="lede">Room, food, private tour. Per day, in your currency.</p>
           <p className="hero2-cta">
             <a className="btn hero-btn" href="#luxury-cities">See cities</a>
             <Link className="hero-play" href="/#planner"><span aria-hidden="true">→</span> Budget planner</Link>
@@ -92,22 +87,12 @@ export default function LuxuryPage() {
 
       <section id="luxury-cities">
         <div className="sec-head">
-          <h2>All {cities.length} cities</h2>
-          <p className="sub">
-            Estimates per person travelling solo, full room included. Sharing a room
-            cuts the stay part. Check live hotel prices before booking.
-          </p>
+<h2>Cities</h2>
+          <p className="sub">Per person, solo, full room. Flights extra.</p>
         </div>
         <LuxuryGuide />
       </section>
 
-      <section className="band">
-        <div className="band-row">
-          <h2>Budget first?</h2>
-          <p className="sub">The same cities, priced for hostels, street food and local travel.</p>
-          <Link className="btn" href="/#cities">See budget cities</Link>
-        </div>
-      </section>
     </div>
   );
 }
