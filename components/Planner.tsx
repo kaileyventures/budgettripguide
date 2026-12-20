@@ -4,6 +4,7 @@ import { cities } from '@/lib/cities';
 import { guides, type CityGuide } from '@/lib/itineraries';
 import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
+import { extraGuides } from '@/lib/extra';
 import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
 import { Icon, InfoGrid, ScamList } from '@/components/Visual';
@@ -65,9 +66,14 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
   const total = baseTotal + addedPerPerson * people;
   const togglePlace = (name: string) =>
     setAdded((a) => (a.includes(name) ? a.filter((n) => n !== name) : [...a, name]));
-  const plan = useMemo(
-    () => Array.from({ length: days }, (_, i) => guide.days[i % guide.days.length]),
-    [days, guide],
+  const allDays = useMemo(
+    () => [...guide.days, ...(extraGuides[slug]?.days ?? [])],
+    [guide, slug],
+  );
+  const plan = useMemo(() => allDays.slice(0, days), [allDays, days]);
+  const dayImages = useMemo(
+    () => [...(cityPlaces?.dayImages ?? []), ...(extraGuides[slug]?.images ?? [])],
+    [cityPlaces, slug],
   );
   const text =
     `${city.name}, ${city.country} - ${days} days, ${tier}\nTotal estimate ${money(total)} for ${people} traveller(s)` +
@@ -91,7 +97,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
         </div>
         <div>
           <label htmlFor="days">Days: {days}</label>
-          <input id="days" type="range" min={1} max={14} value={days} onChange={(e) => setDays(+e.target.value)} />
+          <input id="days" type="range" min={1} max={10} value={days} onChange={(e) => setDays(+e.target.value)} />
         </div>
         <div>
           <label>Style</label>
@@ -133,7 +139,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
             <div className="dayimg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={cityPlaces?.dayImages[i % (cityPlaces.dayImages.length || 1)] || city.img}
+                src={dayImages[i] || city.img}
                 alt={`${city.name} - ${d.title}`}
                 loading="lazy"
                 decoding="async"
@@ -162,7 +168,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
           </article>
         ))}
       </div>
-      {days > guide.days.length && <p className="meta">Days after day {guide.days.length} repeat earlier days.</p>}
+      
 
       {optional.length > 0 && (
         <div className="addplaces">

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import SafeImage from '@/components/SafeImage';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { stayLinks, type StayCity } from '@/lib/stay';
 import { HomeSwitcher, useLocale } from '@/components/Locale';
 
@@ -67,24 +67,44 @@ const FILTERS = ['All', 'India', 'International', 'Hidden gems', 'Luxury'];
 export function CityGrid({ cities }: { cities: GridCity[] }) {
   const { money } = useLocale();
   const [f, setF] = useState('All');
-  const [showAll, setShowAll] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 860px)');
+    const update = () => setPageSize(mq.matches ? 8 : 12);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   const list = cities.filter((c) =>
     f === 'All'
     || c.region === f
     || (f === 'Hidden gems' && c.hidden)
     || (f === 'Luxury' && c.luxuryPerDay > 12000));
+  const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+  const safePage = Math.min(page, pageCount);
+  const start = (safePage - 1) * pageSize;
+  const pageCities = list.slice(start, start + pageSize);
+  const go = (next: number) => {
+    setPage(Math.min(pageCount, Math.max(1, next)));
+    gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const pages = Array.from({ length: pageCount }, (_, i) => i + 1).filter(
+    (n) => n === 1 || n === pageCount || Math.abs(n - safePage) <= 1,
+  );
   return (
     <>
       <div className="filters" role="group" aria-label="Filter cities">
         {FILTERS.map((x) => (
-          <button key={x} className={f === x ? 'on' : ''} onClick={() => { setF(x); setShowAll(false); }}>
+          <button key={x} className={f === x ? 'on' : ''} onClick={() => { setF(x); setPage(1); }}>
             {x}
           </button>
         ))}
       </div>
-      <div className={`grid${showAll ? ' show-all' : ''}`}>
-        {list.map((c, i) => (
-          <article className={`card${i >= 8 ? ' card-extra' : ''}`} key={c.slug}>
+      <div className="grid city-grid" ref={gridRef}>
+        {pageCities.map((c) => (
+          <article className="card" key={c.slug}>
             <Link className="cardlink" href={`/cities/${c.slug}`}>
               <SafeImage src={c.img} alt={`${c.name}, ${c.country} budget trip guide`} width={800} height={520} sizes="(max-width: 760px) 96px, (max-width: 1200px) 33vw, 25vw" loading="lazy" />
               <div className="pad">
@@ -101,10 +121,18 @@ export function CityGrid({ cities }: { cities: GridCity[] }) {
           </article>
         ))}
       </div>
-      {list.length > 8 && (
-        <button type="button" className="view-all-cities" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Show fewer cities' : `View all ${list.length} cities`}
-        </button>
+      {list.length > pageSize && (
+        <nav className="pagination" aria-label="City pages">
+          <button type="button" onClick={() => go(safePage - 1)} disabled={safePage === 1} aria-label="Previous page">←</button>
+          {pages.map((n, i) => (
+            <span key={n} className="pagination-item">
+              {i > 0 && n - pages[i - 1] > 1 && <span className="pagination-gap" aria-hidden="true">…</span>}
+              <button type="button" className={n === safePage ? 'on' : ''} aria-current={n === safePage ? 'page' : undefined} aria-label={`Page ${n}`} onClick={() => go(n)}>{n}</button>
+            </span>
+          ))}
+          <button type="button" onClick={() => go(safePage + 1)} disabled={safePage === pageCount} aria-label="Next page">→</button>
+          <span className="pagination-range">{start + 1}–{Math.min(start + pageSize, list.length)} of {list.length}</span>
+        </nav>
       )}
       {list.length === 0 && <p className="sub" style={{ marginTop: 20 }}>None yet.</p>}
     </>
