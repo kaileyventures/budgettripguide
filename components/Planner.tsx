@@ -6,7 +6,8 @@ import { practical, type Practical } from '@/lib/practical';
 import { places } from '@/lib/places';
 import Select from '@/components/Select';
 import { StayRow } from '@/components/Chrome';
-import { Icon, InfoGrid } from '@/components/Visual';
+import { Icon, InfoGrid, ScamList } from '@/components/Visual';
+import { scams } from '@/lib/scams';
 import { FALLBACK_IMG } from '@/components/SafeImage';
 import { useLocale } from '@/components/Locale';
 import { simText, visaText } from '@/lib/locale';
@@ -78,7 +79,7 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
     (addedPlaces.length
       ? '\n\nAdded places:\n' + addedPlaces.map((pl) => `- ${pl.name} (${pl.free ? 'Free' : money(pl.cost) + ' estimate per person'}, ${pl.time})`).join('\n')
       : '') +
-    `\n\nStay: ${convert(tier === 'Budget' ? guide.stay.budget : guide.stay.comfort)}\nFood: ${convert(tier === 'Budget' ? guide.food.budget : guide.food.comfort)}\nGetting around: ${convert(guide.gettingAround)}\nVisa: ${convert(visaText(home, city.country, info.visa))}\nAirport: ${convert(info.airport)}\nSIM: ${convert(simText(home, city.country, info.sim))}\nEmergency: ${convert(info.emergency)}`;
+    `\n\nStay: ${convert(tier === 'Budget' ? guide.stay.budget : guide.stay.comfort)}\nFood: ${convert(tier === 'Budget' ? guide.food.budget : guide.food.comfort)}\nGetting around: ${convert(guide.gettingAround)}\nVisa: ${convert(visaText(home, city.country, info.visa))}\nAirport: ${convert(info.airport)}\nSIM: ${convert(simText(home, city.country, info.sim))}\nEmergency: ${convert(info.emergency)}\n\nScams to skip in ${city.name}:\n${(scams[city.slug] ?? []).map((x) => `- ${x.title}: ${x.text}`).join('\n')}`;
 
   return (
     <div className="panel" id="planner">
@@ -229,8 +230,8 @@ export default function Planner({ initial = 'bangkok', compact = false }: { init
         { icon: 'bag', label: 'Pack', text: info.packing },
         { icon: 'alert', label: 'Emergency', text: info.emergency },
         { icon: 'user', label: 'Solo', text: city.solo },
-        { icon: 'shield', label: 'Scam to skip', text: city.scam },
       ]} />
+      <ScamList cityName={city.name} items={scams[city.slug] ?? []} />
       </>)}
 
       <p className="plan-actions">

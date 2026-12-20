@@ -66,3 +66,21 @@ export function InfoGrid({ items }: { items: InfoItem[] }) {
     </div>
   );
 }
+
+export function ScamList({ cityName, items }: { cityName: string; items: { title: string; text: string }[] }) {
+  const { text } = useLocale();
+  if (!items.length) return null;
+  return (
+    <div className="scambox">
+      <h3 className="planhead">Scams to skip in {cityName}</h3>
+      <ul className="scamrows">
+        {items.map((s) => (
+          <li key={s.title}>
+            <span className="info-icon"><Icon name="shield" /></span>
+            <span><b>{s.title}</b><small>{text(s.text)}</small></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
