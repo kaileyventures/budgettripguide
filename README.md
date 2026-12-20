@@ -46,7 +46,7 @@ the site points you to the official source to confirm before you travel.
 | **Cost per day, up front** | Every city is priced per person per day, split into stay, food, local travel and activities. Totals for 2, 3 and 5 days sit next to the luxury price for the same trip. |
 | **Itinerary maker** | Pick a city, 1 to 14 days, Budget / Comfort / Luxury, traveller count and interests. Each day has a morning, afternoon and evening plan with real places, transport, food and a cost estimate. Copy the plan or download it as text. |
 | **Add extra places** | Six optional places per city as tap cards. Places that cost nothing come first, paid ones show an estimate, and the trip total updates as you tap. |
-| **Hidden gems** | 16 of the 28 cities are smaller places most guides skip, from Bundi and Majuli in India to Pai, Ella, Tbilisi and Chefchaouen abroad. Same detailed planning as the big cities. |
+| **Hidden gems** | 17 of the 49 cities are smaller places most guides skip, from Bundi and Majuli in India to Pai, Ella, Tbilisi and Chefchaouen abroad. Same detailed planning as the big cities. |
 | **Stay search** | Hostels, dorms, guesthouses and budget hotels as area + type + realistic price range, with search links to Hostelworld, Booking.com and Agoda, plus Goibibo for India. The tip on every city page: pick pay at property, skip prepaid. |
 | **Live currency** | Prices follow the visitor. Country is detected from Cloudflare, so a visitor in the USA sees dollars and US passport notes, a visitor in India sees rupees and Indian passport notes. A searchable country switcher in the top bar overrides it, with 205 countries and 150 currencies. Daily exchange rates convert the INR estimates, with a clearly labelled saved rate if the live feed is down. |
 | **Before you go** | Visa checklist for Indian passports, airport to city options with prices, SIM and eSIM notes, transport passes, packing notes and real emergency numbers, per city. |
@@ -77,7 +77,7 @@ runtime: currency rates and official travel updates.
 ```mermaid
 flowchart TD
     subgraph Data["lib/ - typed content, single source of truth"]
-        C[cities.ts<br/>28 cities, per day costs]
+        C[cities.ts<br/>49 cities, per day costs]
         I[itineraries.ts<br/>day by day plans]
         P[places.ts<br/>optional places]
         PR[practical.ts<br/>visa, SIM, airport, emergency]
@@ -186,7 +186,7 @@ flowchart TD
 
 ## Built to be found
 
-- Next.js App Router with static generation for the home page and all 28
+- Next.js App Router with static generation for the home page and all 49
   city pages
 - Unique title and description per page, canonical URLs, Open Graph and
   Twitter cards
