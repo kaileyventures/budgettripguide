@@ -846,3 +846,40 @@ footer nav a:hover{transform:translateX(4px)}
  .lux-tiers{grid-template-columns:1fr}
  .lux-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}
 }
+
+/* Header actions: currency + theme together on the right, compact, one line */
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.nav-actions .home-switch{margin-left:0;flex:none}
+.nav-actions .home-switch .select-btn{height:38px;padding:0 12px;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.nav-actions .home-switch .select-value{white-space:nowrap;overflow:visible}
+.nav-actions .home-switch .select-chev{width:14px;height:14px}
+.nav-actions .toggle{margin-left:0;width:38px;height:38px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%}
+.nav-actions .toggle svg{display:block}
+.brand{white-space:nowrap;flex:none}
+.select-menu{display:flex;flex-direction:column;overflow:hidden;padding:6px}
+.select-search{flex:none;width:100%;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+.select-search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.select-list{min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+.select-list::-webkit-scrollbar{width:8px}
+.select-list::-webkit-scrollbar-track{background:transparent}
+.select-list::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid var(--surface);border-radius:99px}
+.select-empty{padding:12px;color:var(--muted);font-size:14px}
+.home-switch .select-menu{right:0;left:auto;width:min(320px,calc(100vw - 28px));min-width:0;max-height:min(420px,calc(100dvh - 90px))}
+@media(max-width:860px){
+ .nav{gap:10px}
+ .nav-actions{gap:7px}
+ .home-switch .select-menu{width:min(320px,calc(100vw - 28px))}
+ .select-menu{width:min(320px,calc(100vw - 36px))}
+}
+@media(max-width:480px){
+ .nav{gap:8px;height:58px}
+ .brand{font-size:17px}
+ .nav-actions{gap:6px}
+ .nav-actions .home-switch .select-btn{height:36px;padding:0 9px;font-size:12.5px;gap:4px}
+ .nav-actions .toggle{width:36px;height:36px}
+}
+@media(max-width:360px){
+ .wrap{padding:0 12px}
+ .brand{font-size:15.5px}
+ .nav-actions .home-switch .select-btn{padding:0 7px;font-size:12px}
+}
