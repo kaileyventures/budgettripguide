@@ -1,5 +1,5 @@
 import Link from 'next/link';import Image from 'next/image';import {cities,inr} from '@/lib/cities';import Planner from '@/components/Planner';import Currency from '@/components/Currency';import {CityGrid,Checklist} from '@/components/Chrome';import Updates from '@/components/Updates';
-export const revalidate=86400;
+
 export default function Home(){const agra=cities.find(c=>c.slug==='agra')!;
  return <div className="wrap">
  <div className="hero"><div><h1>Travel far. Spend like you mean it.</h1>
