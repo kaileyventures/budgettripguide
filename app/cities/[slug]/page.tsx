@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { cities, inr } from '@/lib/cities';
 import { guides } from '@/lib/itineraries';
 import { practical } from '@/lib/practical';
-import { Header, Footer } from '@/components/Chrome';
+import { Header } from '@/components/Chrome';
 
 export function generateStaticParams() {
   return cities.map((city) => ({ slug: city.slug }));
@@ -26,7 +26,6 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const guide = guides[city.slug];
   const info = practical[city.slug];
   const others = cities.filter((item) => item.slug !== city.slug).slice(0, 6);
-
   return (
     <>
       <Header />
@@ -34,69 +33,61 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <section className="section">
           <p className="eyebrow">{city.country} · {city.region} · Best: {city.best}</p>
           <h1>{city.name} on {inr(city.perDay)} a day</h1>
-          <p className="meta">{city.blurb}</p>
-          <div className="grid">
-            <div className="card"><h3>Stay</h3><p>{inr(city.stay)} a night</p></div>
-            <div className="card"><h3>Food</h3><p>{inr(city.food)} a day</p></div>
-            <div className="card"><h3>Getting around</h3><p>{inr(city.travel)} a day</p></div>
-            <div className="card"><h3>Activities</h3><p>{inr(city.act)} a day</p></div>
+          <p className="lede">{city.blurb}</p>
+          <div className="stats">
+            <div><strong>{inr(city.stay)}</strong><span>Stay / night</span></div>
+            <div><strong>{inr(city.food)}</strong><span>Food / day</span></div>
+            <div><strong>{inr(city.transport)}</strong><span>Transport / day</span></div>
+            <div><strong>{inr(city.activities)}</strong><span>Activities / day</span></div>
           </div>
-          <p className="meta">Currency: {city.currency} · A comfortable trip runs about {inr(city.luxuryPerDay)} a day.</p>
+          <h2>Highlights</h2>
+          <ul>{city.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
-
-        <section className="section">
-          <h2>Three days in {city.name}</h2>
-          <div className="grid">
-            {city.days.map((day, index) => (
-              <div className="card" key={day}><h3>Day {index + 1}</h3><p>{day}</p></div>
-            ))}
-          </div>
-        </section>
-
         {guide && (
           <section className="section">
-            <h2>{guide.title}</h2>
-            <p className="meta">{guide.intro}</p>
-            {guide.sections.map((section) => (
-              <div className="card" key={section.h}>
-                <h3>{section.h}</h3>
-                <p>{section.p}</p>
-              </div>
+            <h2>Where to stay, eat and get around</h2>
+            <p>{guide.stay}</p>
+            <p>{guide.food}</p>
+            <p>{guide.gettingAround}</p>
+            <h2>Day by day</h2>
+            {guide.days.map((day) => (
+              <article key={day.title}>
+                <h3>{day.title}</h3>
+                <p><strong>Morning:</strong> {day.morning}</p>
+                <p><strong>Afternoon:</strong> {day.afternoon}</p>
+                <p><strong>Evening:</strong> {day.evening}</p>
+                <p><strong>Transport:</strong> {day.transport}</p>
+                <p><strong>Food:</strong> {day.food}</p>
+                <p><strong>Cost:</strong> {day.cost}</p>
+              </article>
             ))}
           </section>
         )}
-
         {info && (
           <section className="section">
-            <h2>Practical details</h2>
-            <div className="grid">
-              <div className="card"><h3>Getting there</h3><p>{info.gettingThere}</p></div>
-              <div className="card"><h3>Where to stay</h3><p>{info.whereToStay}</p></div>
-              <div className="card"><h3>Getting around</h3><p>{info.gettingAround}</p></div>
-              <div className="card"><h3>Money</h3><p>{info.money}</p></div>
-            </div>
+            <h2>Practical information</h2>
+            <p><strong>Lodging:</strong> {info.lodging}</p>
+            <p><strong>Transport pass:</strong> {info.pass}</p>
+            <p><strong>SIM / eSIM:</strong> {info.sim}</p>
+            <p><strong>Visa:</strong> {info.visa}</p>
+            <p><strong>Airport:</strong> {info.airport}</p>
+            <p><strong>Emergency:</strong> {info.emergency}</p>
+            <h3>Food spots</h3>
+            <ul>{info.foodSpots.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h3>Packing</h3>
+            <ul>{info.packing.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         )}
-
         <section className="section">
-          <h2>Solo notes and watch-outs</h2>
-          <div className="card"><h3>Travelling solo</h3><p>{city.solo}</p></div>
-          <div className="card"><h3>Watch out</h3><p>{city.scam}</p></div>
-          <p><Link href="/">Back to the planner</Link></p>
-        </section>
-
-        <section className="section">
-          <h2>More cities</h2>
-          <div className="chips">
+          <h2>More budget cities</h2>
+          <ul>
             {others.map((item) => (
-              <Link className="chip" href={`/cities/${item.slug}`} key={item.slug}>
-                {item.name} · {inr(item.perDay)}/day
-              </Link>
+              <li key={item.slug}><Link href={`/cities/${item.slug}`}>{item.name}, {item.country} — {inr(item.perDay)} a day</Link></li>
             ))}
-          </div>
+          </ul>
         </section>
       </main>
-      <Footer />
+      <footer className="section"><p>BudgetTripGuide — realistic daily budgets, checked before you book.</p></footer>
     </>
   );
 }
