@@ -4,13 +4,13 @@ import LuxuryGuide from '@/components/LuxuryGuide';
 import SafeImage from '@/components/SafeImage';
 import { cities, inr } from '@/lib/cities';
 import { luxuryGuide } from '@/lib/luxury';
-import { jsonLd, SITE } from '@/lib/seo';
+import { CONTENT_UPDATED, jsonLd, ORGANIZATION, SITE } from '@/lib/seo';
 
 const url = `${SITE}/luxury`;
 const bali = cities.find((c) => c.slug === 'bali') ?? cities[0];
 const title = 'Luxury Trip Guide: 4-Star and 5-Star Cost Per Day';
 const description =
-  '4-star and 5-star luxury trip cost per day for 49 cities in India and abroad. Room, food, private tour, 3-day total and hotel search links, shown in your currency.';
+  '4-star and 5-star luxury cost per day for 49 cities. Room, food, private tour, 3-day total and hotel links, in your currency.';
 
 export const metadata: Metadata = {
   title,
@@ -36,9 +36,12 @@ export default function LuxuryPage() {
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
+      ORGANIZATION,
       {
         '@type': 'WebPage', '@id': `${url}#page`, url, name: title,
-        description, inLanguage: 'en-IN',
+        description, inLanguage: 'en-IN', dateModified: CONTENT_UPDATED,
+        isPartOf: { '@id': `${SITE}/#website` },
+        publisher: { '@id': `${SITE}/#organization` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
       {
