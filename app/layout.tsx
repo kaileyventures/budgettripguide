@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'cheap travel India', 'international budget trip', 'solo travel tips',
     'hostel budget', 'currency converter',
   ],
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', 'x-default': '/' } },
   openGraph: {
     title: 'BudgetTripGuide: Budget Trip Cost Per Day',
     description: 'Daily budget, day plans, stay links and currency rates for 49 cities.',

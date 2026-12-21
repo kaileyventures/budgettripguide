@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { jsonLd, SITE } from '@/lib/seo';
+import { CONTENT_UPDATED, jsonLd, ORGANIZATION, SITE } from '@/lib/seo';
 import SafeImage from '@/components/SafeImage';
 import { cities, inr } from '@/lib/cities';
 import Planner from '@/components/Planner';
@@ -30,11 +30,22 @@ export default function Home() {
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
+      ORGANIZATION,
       {
         '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE,
         name: 'BudgetTripGuide',
         description: 'Budget trip cost per day for cities in India and abroad.',
         inLanguage: 'en-IN',
+        publisher: { '@id': `${SITE}/#organization` },
+      },
+      {
+        '@type': 'WebPage', '@id': `${SITE}/#page`, url: SITE,
+        name: 'BudgetTripGuide: Budget Trip Cost Per Day, India and Abroad',
+        description:
+          'Daily budget for 49 cities in India and abroad, with day plans, stay links and currency rates.',
+        inLanguage: 'en-IN', dateModified: CONTENT_UPDATED,
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#organization` },
       },
       {
         '@type': 'ItemList', name: 'Budget cities priced per day',
