@@ -210,10 +210,17 @@ flowchart TD
   city pages
 - Unique title and description per page, canonical URLs, Open Graph and
   Twitter cards
-- `sitemap.xml` with image entries and `robots.txt`, both generated from the
-  city data
-- `WebSite`, `ItemList`, `TouristDestination` and `BreadcrumbList`
-  structured data that matches what is visible on the page
+- `sitemap.xml` with image entries and honest `lastModified` dates, plus
+  `robots.txt`, both generated from the city data. Search and AI answer
+  crawlers (GPTBot, ClaudeBot, PerplexityBot and friends) are allowed on
+  every public page, only `/api/` is closed
+- `llms.txt` for AI answer engines, generated from the same city data, so
+  the prices an AI quotes match the pages
+- `Organization`, `WebSite`, `WebPage`, `ItemList`, `TouristDestination`,
+  `TouristTrip` and `BreadcrumbList` structured data that matches what is
+  visible on the page. No fake ratings or reviews in schema either
+- Pagination pages are real links (`/?page=2`, `/luxury?page=2`), so every
+  city card is reachable by a crawler, not just the first page
 - Semantic HTML, one heading order, descriptive image alt text
 
 ## Stack
@@ -257,7 +264,7 @@ npm run deploy    # build with OpenNext, then deploy
 ## Project layout
 
 ```text
-app/          home, luxury page, city pages, sitemap, robots, manifest, /api/updates, /api/geo
+app/          home, luxury page, city pages, sitemap, robots, llms.txt, manifest, /api/updates, /api/geo
 components/   planner, currency, locale, luxury guide, updates, hero, chrome, image fallback
 lib/          cities, itineraries, places, practical info, scams, luxury, locale, stay links, updates
 assets/       fallback photo and app icons, imported so they ship with the build
