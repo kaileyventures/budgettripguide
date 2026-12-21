@@ -55,7 +55,10 @@ export default function LuxuryGuide() {
   }, []);
 
   // City pages link here as /luxury#slug. Open the page that city sits on.
+  // Pagination links are /luxury?page=2 so crawlers reach every card.
   useEffect(() => {
+    const n = Number(new URLSearchParams(location.search).get('page'));
+    if (n > 1) setPage(n);
     const slug = location.hash.slice(1);
     const i = cities.findIndex((c) => c.slug === slug);
     if (i < 0) return;
@@ -79,10 +82,15 @@ export default function LuxuryGuide() {
   const safePage = Math.min(page, pageCount);
   const start = (safePage - 1) * pageSize;
   const pageCities = list.slice(start, start + pageSize);
-  const go = (next: number) => {
-    setPage(Math.min(pageCount, Math.max(1, next)));
+  const go = (next: number) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    const n = Math.min(pageCount, Math.max(1, next));
+    setPage(n);
+    history.replaceState(null, '', n > 1 ? `/luxury?page=${n}#luxury-cities` : '/luxury#luxury-cities');
     gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  const pageHref = (n: number) =>
+    (n > 1 ? `/luxury?page=${n}#luxury-cities` : '/luxury#luxury-cities');
   const pages = Array.from({ length: pageCount }, (_, i) => i + 1).filter(
     (n) => n === 1 || n === pageCount || Math.abs(n - safePage) <= 1,
   );
@@ -155,16 +163,20 @@ export default function LuxuryGuide() {
       {list.length === 0 && <p className="sub">No city matches. Clear the search.</p>}
       {list.length > pageSize && (
         <nav className="pagination" aria-label="Luxury city pages">
-          <button type="button" onClick={() => go(safePage - 1)} disabled={safePage === 1} aria-label="Previous page">←</button>
+          {safePage === 1
+            ? <span className="pagination-off" aria-hidden="true">←</span>
+            : <a href={pageHref(safePage - 1)} onClick={go(safePage - 1)} aria-label="Previous page" rel="prev">←</a>}
           {pages.map((n, i) => (
             <span key={n} className="pagination-item">
               {i > 0 && n - pages[i - 1] > 1 && <span className="pagination-gap" aria-hidden="true">…</span>}
-              <button type="button" className={n === safePage ? 'on' : ''}
+              <a href={pageHref(n)} className={n === safePage ? 'on' : ''}
                 aria-current={n === safePage ? 'page' : undefined}
-                aria-label={`Page ${n}`} onClick={() => go(n)}>{n}</button>
+                aria-label={`Page ${n}`} onClick={go(n)}>{n}</a>
             </span>
           ))}
-          <button type="button" onClick={() => go(safePage + 1)} disabled={safePage === pageCount} aria-label="Next page">→</button>
+          {safePage === pageCount
+            ? <span className="pagination-off" aria-hidden="true">→</span>
+            : <a href={pageHref(safePage + 1)} onClick={go(safePage + 1)} aria-label="Next page" rel="next">→</a>}
           <span className="pagination-range">{start + 1}–{Math.min(start + pageSize, list.length)} of {list.length}</span>
         </nav>
       )}
