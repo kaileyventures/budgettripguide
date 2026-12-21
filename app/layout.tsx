@@ -62,6 +62,7 @@ export const metadata: Metadata = {
     index: true, follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
+  verification: { google: 'eWhYw96XHJlIogjeAK5qXHkMuZmgNobS2DjZV17Ldxs' },
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'BudgetTripGuide', statusBarStyle: 'default' },
